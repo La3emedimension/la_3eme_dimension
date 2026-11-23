@@ -4,6 +4,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Icon from "../../components/Icon.astro";
 import FocalCalculator from "../../components/FocalCalculator.astro";
 import StarMap from "../../components/StarMap.astro";
+import GameLauncher from "../../components/GameLauncher.astro";
 import MoonMap from "../../components/MoonMap.astro";
 import Lightbox from "../../components/Lightbox.astro";
 import { localePath, type Locale } from '../../i18n';
@@ -38,7 +39,8 @@ const needsStarMap = entrySlug === 'carte-du-ciel-interactive';
 const needsMoonMap = entrySlug === 'observer-la-lune-carte-interactive';
 const isSergePortrait = entrySlug === 'portrait-trouvelot';
 const isFlorianPortrait = entrySlug === 'portrait-webb';
-const hideTopHeroImage = entrySlug === 'pedagogie-lumi';
+// Pas d'image en tête quand l'article commence par son propre visuel (le jeu de collimation est intégré dans la page)
+const hideTopHeroImage = entrySlug === 'pedagogie-lumi' || entrySlug === 'jeu-collimation-telescope';
 
 const pageUrl = `https://la3emedim.fr/blog/${entrySlug}/`;
 const blogPostSchema = {
@@ -192,6 +194,7 @@ const formatDate = (date: Date) => {
 
       <main class="blog-content">
         <Content />
+        {entrySlug === 'jeu-collimation-telescope' && <GameLauncher closeLabel="Fermer le jeu" />}
       </main>
 
       {needsCalculator && (

@@ -3,6 +3,7 @@ import { getCollection, render } from "astro:content";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Icon from "../../../components/Icon.astro";
 import Lightbox from "../../../components/Lightbox.astro";
+import GameLauncher from "../../../components/GameLauncher.astro";
 import { localePath, type Locale } from '../../../i18n';
 import { getSlugWithoutLocale } from '../../../lib/collections';
 
@@ -32,7 +33,8 @@ const { Content } = await render(entry);
 const entrySlug = getSlugWithoutLocale(entry.id, locale);
 const isSergePortrait = entrySlug === 'portrait-trouvelot';
 const isFlorianPortrait = entrySlug === 'portrait-webb';
-const hideTopHeroImage = entrySlug === 'pedagogie-lumi';
+// Pas d'image en tête quand l'article commence par son propre visuel (le jeu de collimation est intégré dans la page)
+const hideTopHeroImage = entrySlug === 'pedagogie-lumi' || entrySlug === 'jeu-collimation-telescope';
 
 const formatDate = (date: Date) => {
   return date.toLocaleDateString("en-GB", {
@@ -83,6 +85,7 @@ const formatDate = (date: Date) => {
 
       <main class="blog-content">
         <Content />
+        {entrySlug === 'jeu-collimation-telescope' && <GameLauncher closeLabel="Close the game" closeText="Close" />}
       </main>
 
       <footer class="blog-footer">

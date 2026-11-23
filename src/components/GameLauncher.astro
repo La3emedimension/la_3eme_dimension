@@ -1,0 +1,154 @@
+---
+// Lance un jeu HTML en pleine page, par-dessus l'article.
+// Dans le Markdown : <div class="game-launch" data-game-launcher data-src="/jeux/…/index.html"> … <button data-game-open> … </div>
+// Le jeu n'est chargé qu'au clic. Fermeture : bouton, touche Échap ou bouton « retour » du téléphone.
+interface Props {
+  closeLabel?: string;
+  closeText?: string;
+}
+const { closeLabel = 'Fermer le jeu', closeText = 'Fermer' } = Astro.props;
+---
+
+<div class="game-overlay" data-game-overlay hidden role="dialog" aria-modal="true" aria-label="Jeu">
+  <!-- barre au-dessus du jeu : le bouton ne recouvre jamais les commandes du jeu -->
+  <div class="game-bar">
+    <button type="button" class="game-close" data-game-close aria-label={closeLabel}>✕ {closeText}</button>
+  </div>
+</div>
+
+<style>
+  :global(.game-launch) {
+    position: relative;
+    cursor: pointer;
+    margin: 2rem 0;
+    border-radius: 1rem;
+    overflow: hidden;
+    background: #14112a;
+    box-shadow: var(--shadow-md);
+  }
+
+  :global(.blog-content .game-launch img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+    image-rendering: pixelated;
+  }
+
+  :global(.game-launch [data-game-open]) {
+    position: absolute;
+    left: 50%;
+    bottom: 1.5rem;
+    transform: translateX(-50%);
+    padding: 1rem 2rem;
+    font: 700 1.15rem/1 var(--font-brand, inherit);
+    color: #fff;
+    /* !important : le site impose un fond gris à tous les boutons */
+    background: #5b4a9b !important;
+    border: 0;
+    border-radius: 0.75rem;
+    box-shadow: 0 5px 0 #33295e, 0 10px 25px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  :global(.game-launch [data-game-open]:hover) { background: #6c59b5 !important; }
+  :global(.game-launch [data-game-open]:active) { transform: translate(-50%, 3px); box-shadow: 0 2px 0 #33295e; }
+  :global(.game-launch [data-game-open]:focus-visible) { outline: 3px solid #7fe3ff; outline-offset: 3px; }
+
+  @media (max-width: 600px) {
+    :global(.game-launch [data-game-open]) { bottom: 0.9rem; padding: 0.85rem 1.4rem; font-size: 1rem; }
+  }
+
+  .game-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    flex-direction: column;
+    background: #14112a;
+  }
+
+  .game-overlay[hidden] { display: none; }
+
+  .game-overlay :global(iframe) {
+    display: block;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    border: 0;
+  }
+
+  .game-bar {
+    flex: none;
+    display: flex;
+    justify-content: flex-end;
+    padding: max(0.4rem, env(safe-area-inset-top)) max(0.6rem, env(safe-area-inset-right)) 0.4rem 0.6rem;
+    background: #0b0918;
+  }
+
+  .game-close {
+    min-height: 2.5rem;
+    padding: 0.4rem 1rem;
+    font: 600 0.95rem/1 var(--font-brand, inherit);
+    color: #fff;
+    background: #2a2357 !important;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .game-close:hover { background: #3a3075 !important; }
+
+  .game-close:focus-visible { outline: 3px solid #7fe3ff; outline-offset: 2px; }
+
+  /* la page derrière ne défile plus pendant la partie */
+  :global(html.game-open), :global(html.game-open body) { overflow: hidden; }
+</style>
+
+<script>
+  const overlay = document.querySelector<HTMLElement>('[data-game-overlay]');
+  const closeBtn = overlay?.querySelector<HTMLButtonElement>('[data-game-close]');
+  let opener: HTMLElement | null = null;
+
+  const teardown = () => {
+    if (!overlay || overlay.hidden) return;
+    overlay.querySelector('iframe')?.remove(); // arrête la musique et libère la mémoire
+    overlay.hidden = true;
+    document.documentElement.classList.remove('game-open');
+    opener?.focus();
+  };
+
+  const open = (src: string, title: string, btn: HTMLElement) => {
+    if (!overlay) return;
+    opener = btn;
+    const iframe = document.createElement('iframe');
+    iframe.src = src;
+    iframe.title = title;
+    // web-share et clipboard-write : le partage du score fonctionne aussi depuis l'article
+    iframe.allow = 'autoplay; fullscreen; web-share; clipboard-write';
+    overlay.append(iframe);
+    overlay.hidden = false;
+    document.documentElement.classList.add('game-open');
+    // une entrée d'historique : le bouton « retour » du téléphone ferme le jeu au lieu de quitter l'article
+    history.pushState({ gameOpen: true }, '');
+    iframe.addEventListener('load', () => iframe.focus(), { once: true });
+  };
+
+  // fermer = revenir en arrière dans l'historique, ce qui déclenche popstate
+  const close = () => {
+    if (history.state?.gameOpen) history.back();
+    else teardown();
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-game-launcher]').forEach((box) => {
+    const btn = box.querySelector<HTMLElement>('[data-game-open]');
+    // toute l'image est cliquable, pas seulement le bouton
+    box.addEventListener('click', () => open(box.dataset.src!, box.dataset.title || 'Jeu', btn || box));
+  });
+  closeBtn?.addEventListener('click', close);
+  addEventListener('popstate', teardown);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && overlay && !overlay.hidden) close(); });
+</script>
