@@ -49,7 +49,7 @@ The game then follows the four steps of a real collimation:
 3. **The defocused star**: the secondary's shadow must be centered in the disk.
 4. **The Airy disk**: in focus and at high power, a sharp point inside a thin, even ring means perfect collimation.
 
-Each step is scored on the number of moves you use, and the game keeps your best score for each telescope and tool combination. At the end, the "Share my score" button lets you send it to friends or post it on social media.
+Each step is scored on the number of moves you use, and the game keeps your best score for each telescope and tool combination. At the end, the "Share my score" button creates an image of your result, ready to post on social media or send to friends.
 
 ## What the game teaches
 

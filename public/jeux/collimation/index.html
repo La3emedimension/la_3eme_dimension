@@ -154,7 +154,9 @@ kbd{font:inherit;background:#2a2357;border-radius:4px;padding:0 6px;color:#fff}
 #fiche{position:fixed;inset:0;z-index:10;background:#0b0918d9;display:grid;place-items:center;padding:14px}
 #fiche[hidden]{display:none}
 #shareBox{position:fixed;inset:0;z-index:10;background:#0b0918d9;display:grid;place-items:center;padding:14px}#shareBox[hidden]{display:none}
+#shareImg{display:block;width:min(100%,360px);height:auto;margin:0 auto 12px;image-rendering:pixelated;border:3px solid #3e3380}
 #shareTxt{background:#0e0b22;border:2px solid #3e3380;padding:10px 12px;margin:0 0 12px;color:#ece8ff}
+.slinks a.dl{background:#d08a1f;box-shadow:0 4px 0 #7a4f0e}
 .slinks{display:flex;flex-wrap:wrap;gap:8px}.slinks a,.slinks button{font:13px/1 "Press Start 2P",monospace;min-height:44px;display:inline-flex;align-items:center;padding:10px 12px;background:var(--btn);color:#fff;border:0;border-radius:8px;box-shadow:0 4px 0 var(--btnD);cursor:pointer;text-decoration:none}
 .slinks a:focus-visible,.slinks button:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
 .card{width:min(660px,100%);max-height:calc(100dvh - 28px);overflow:auto;background:#1d1840;border:3px solid #fff;box-shadow:0 0 0 3px #1d1840,8px 8px 0 #000;padding:clamp(14px,3vw,24px);position:relative}
@@ -213,8 +215,9 @@ html[lang=en] .lang-fr{display:none}html:not([lang=en]) .lang-en{display:none}
 <div class="card">
 <button class="close" id="closeShare" type="button" aria-label="Fermer" data-en-label="Close">✕</button>
 <h2 id="shareT" data-en="Share my score">Partager mon score</h2>
+<img id="shareImg" alt="Image de ton score à partager" data-en-alt="Your score image to share" width="1024" height="1024">
 <p id="shareTxt"></p>
-<div class="slinks"><button type="button" id="copyShare" data-en="COPY">COPIER</button><a id="shFb" target="_blank" rel="noopener">FACEBOOK</a><a id="shX" target="_blank" rel="noopener">X (TWITTER)</a><a id="shLi" target="_blank" rel="noopener">LINKEDIN</a><a id="shWa" target="_blank" rel="noopener">WHATSAPP</a></div>
+<div class="slinks"><a id="shDl" class="dl" download="collimation-score.png">TELECHARGER L'IMAGE</a><button type="button" id="copyShare" data-en="COPY">COPIER</button><a id="shFb" target="_blank" rel="noopener">FACEBOOK</a><a id="shX" target="_blank" rel="noopener">X (TWITTER)</a><a id="shLi" target="_blank" rel="noopener">LINKEDIN</a><a id="shWa" target="_blank" rel="noopener">WHATSAPP</a></div>
 </div>
 </div>
 <div id="fiche" hidden role="dialog" aria-modal="true" aria-labelledby="ficheT">
@@ -409,31 +412,55 @@ function validate(){
   say([`${L('Bravo !','Well done!')} ${'★'.repeat(st)}${'☆'.repeat(3-st)}  +${pts} points.`,LESSON[lvId()]],()=>{S.li++;S.li>=LV.length?end():startLevel()})}
  else{S.score=Math.max(0,S.score-50);blip(140,.25,'sawtooth',.05);say([L("Pas encore ! −50 points. ","Not yet! −50 points. ")+tr(hint)])}
 }
-function shareScore(){
- const url=LANG==='en'?'https://la3emedim.fr/en/blog/jeu-collimation-telescope/':'https://la3emedim.fr/blog/jeu-collimation-telescope/';
+/* ---------- partage du score ---------- */
+const SHARE_URL=()=>LANG==='en'?'https://la3emedim.fr/en/blog/jeu-collimation-telescope/':'https://la3emedim.fr/blog/jeu-collimation-telescope/';
+function shareText(){
  const scope=S.scope==='newton'?L('un Newton industriel 200/1000','an industrial 200/1000 Newtonian'):L('un Smallest 150/750','a Smallest 150/750');
  const tool={laser:L('au laser','with a laser'),cheshire:L('au cheshire','with a cheshire'),reego:L('au R.E.E.G.O.','with a R.E.E.G.O.')}[S.tool]||'';
- const text=L(`J'ai obtenu ${S.score} points (${({'MAITRE OPTICIEN':'maître opticien','ASTRONOME CONFIRME':'astronome confirmé','COLLIMATEUR APPLIQUE':'collimateur appliqué','APPRENTI':'apprenti'})[rank(S.score)]}) au jeu Collimation en réglant ${scope} ${tool}. À toi de jouer !`,
-   `I scored ${S.score} points (${tr(rank(S.score)).toLowerCase()}) in the Collimation game, aligning ${scope} ${tool}. Your turn!`);
- blip(660,.05);
- /* téléphone : menu de partage du système (WhatsApp, Instagram, Messages…) */
- if(navigator.share){navigator.share({title:'Collimation',text,url}).catch(e=>{if(e&&e.name!=='AbortError')openShareBox(text,url)});return}
+ const rk=LANG==='en'?tr(rank(S.score)).toLowerCase():({'MAITRE OPTICIEN':'maître opticien','ASTRONOME CONFIRME':'astronome confirmé','COLLIMATEUR APPLIQUE':'collimateur appliqué','APPRENTI':'apprenti'})[rank(S.score)];
+ return L(`J'ai obtenu ${S.score} points (${rk}) au jeu Collimation en réglant ${scope} ${tool}. À toi de jouer !`,
+   `I scored ${S.score} points (${rk}) in the Collimation game, aligning ${scope} ${tool}. Your turn!`)}
+/* image carrée 1024×1024 pour les réseaux : l'écran de fin redessiné en pixel art, avec l'adresse du site en bas */
+function shareCanvas(){
+ const c=document.createElement('canvas');c.width=256;c.height=256;
+ const x=c.getContext('2d');x.imageSmoothingEnabled=false;
+ const keep=g;g=x;
+ try{P(0,0,256,256,'#14112a');drawEnd();P(0,224,256,32,'#1d1840');P(0,224,256,2,'#7f72c9');
+  txt(L('JOUE SUR LA3EMEDIM.FR','PLAY AT LA3EMEDIM.FR'),128,236,'#7fe3ff',8,'center')}
+ finally{g=keep}
+ const big=document.createElement('canvas');big.width=big.height=1024;
+ const b=big.getContext('2d');b.imageSmoothingEnabled=false;b.drawImage(c,0,0,1024,1024);return big}
+/* préparé dès l'écran de fin : au clic, le menu de partage du téléphone doit s'ouvrir sans attendre */
+let SHARE=null;
+function prepareShare(){
+ const big=shareCanvas(),lang=LANG,dataURL=big.toDataURL('image/png');SHARE={lang,dataURL,file:null};
+ big.toBlob(bl=>{if(bl&&SHARE&&SHARE.lang===lang)SHARE.file=new File([bl],'collimation-score.png',{type:'image/png'})},'image/png')}
+function shareScore(){
+ if(!SHARE||SHARE.lang!==LANG)prepareShare();
+ const url=SHARE_URL(),text=shareText();blip(660,.05);
+ /* téléphone : l'image part directement dans le menu de partage (Instagram, WhatsApp, Messages…) */
+ const f=SHARE.file;
+ if(f&&navigator.canShare&&navigator.canShare({files:[f]})){
+  navigator.share({files:[f],title:'Collimation',text:text+' '+url}).catch(e=>{if(e&&e.name!=='AbortError')openShareBox(text,url)});return}
  openShareBox(text,url)}
 function openShareBox(text,url){
  const box=document.getElementById('shareBox'),e=encodeURIComponent;
+ if(!SHARE||SHARE.lang!==LANG)prepareShare();
+ document.getElementById('shareImg').src=SHARE.dataURL;
+ const dl=document.getElementById('shDl');dl.href=SHARE.dataURL;dl.textContent=L("TELECHARGER L'IMAGE",'DOWNLOAD THE IMAGE');
  document.getElementById('shareTxt').textContent=text+' '+url;
  document.getElementById('shFb').href='https://www.facebook.com/sharer/sharer.php?u='+e(url);
  document.getElementById('shX').href='https://twitter.com/intent/tweet?text='+e(text)+'&url='+e(url);
  document.getElementById('shLi').href='https://www.linkedin.com/sharing/share-offsite/?url='+e(url);
  document.getElementById('shWa').href='https://wa.me/?text='+e(text+' '+url);
- const cp=document.getElementById('copyShare');cp.textContent=L('COPIER','COPY');
+ const cp=document.getElementById('copyShare');cp.textContent=L('COPIER LE TEXTE','COPY THE TEXT');
  cp.onclick=()=>{const done=()=>{cp.textContent=L('COPIÉ !','COPIED!');blip(880,.05)};try{navigator.clipboard.writeText(text+' '+url).then(done,()=>{})}catch(err){}};
  box.hidden=false;document.getElementById('closeShare').focus()}
 {const box=document.getElementById('shareBox'),hide=()=>{box.hidden=true};
  document.getElementById('closeShare').onclick=hide;
  box.addEventListener('click',e=>{if(e.target===box)hide()});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)hide()})}
-function end(){S.scene='end';let best=0;try{best=+localStorage.getItem('collim-best-'+S.scope+'-'+S.tool)||0;if(S.score>best)localStorage.setItem('collim-best-'+S.scope+'-'+S.tool,S.score)}catch(e){}S.best=Math.max(best,S.score);renderPad();jingle([392,523,659,784,659,1047])}
+function end(){S.scene='end';let best=0;try{best=+localStorage.getItem('collim-best-'+S.scope+'-'+S.tool)||0;if(S.score>best)localStorage.setItem('collim-best-'+S.scope+'-'+S.tool,S.score)}catch(e){}S.best=Math.max(best,S.score);renderPad();jingle([392,523,659,784,659,1047]);SHARE=null;setTimeout(prepareShare,400)}
 const rank=s=>(s=s*4/LV.length)>=3500?'MAITRE OPTICIEN':s>=2800?'ASTRONOME CONFIRME':s>=2000?'COLLIMATEUR APPLIQUE':'APPRENTI';
 
 /* ---------- dialog ---------- */

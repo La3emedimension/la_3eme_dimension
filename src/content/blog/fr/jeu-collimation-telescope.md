@@ -49,7 +49,7 @@ La partie suit ensuite les quatre étapes d'une vraie collimation :
 3. **L'étoile défocalisée** : l'ombre du secondaire doit être bien centrée dans le disque.
 4. **La tache d'Airy** : au point et à fort grossissement, un point net entouré d'un anneau fin et régulier signe une collimation parfaite.
 
-Chaque étape est notée selon le nombre de coups utilisés, et le jeu garde votre meilleur score pour chaque combinaison télescope et outil. À la fin, le bouton « Partager mon score » permet de l'envoyer à vos amis ou sur vos réseaux.
+Chaque étape est notée selon le nombre de coups utilisés, et le jeu garde votre meilleur score pour chaque combinaison télescope et outil. À la fin, le bouton « Partager mon score » crée une image de votre résultat, prête à publier sur vos réseaux ou à envoyer à vos amis.
 
 ## Ce que le jeu apprend
 
