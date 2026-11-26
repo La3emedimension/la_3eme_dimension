@@ -281,8 +281,8 @@
           "href": "https://buy.stripe.com/4gMdRbbnQ99h8Q302867S0g"
         },
         "heroImage": {
-          "src": "/assets/ert_montauban7.jpg",
-          "alt": "Lumi educational refractor kit, assembled, on a railing in Montauban"
+          "src": "/assets/lumi-2026-1.jpg",
+          "alt": "Lumi educational refractor kit, assembled, next to models of the Moon and Saturn and an observing notebook"
         },
         "heroAnimation": {
           "src": "/assets/lumi-saut.webp",
@@ -595,6 +595,36 @@
         "title": "Project gallery",
         "images": [
           {
+            "src": "/assets/lumi-2026-2.jpg",
+            "alt": "Cap of the Lumi refractor, engraved with the Lumi logo",
+            "caption": "The cap engraved with the Lumi logo"
+          },
+          {
+            "src": "/assets/lumi-2026-3.jpg",
+            "alt": "Front view of the Lumi refractor's optical tube",
+            "caption": "The front of the optical tube"
+          },
+          {
+            "src": "/assets/lumi-2026-4.jpg",
+            "alt": "Close-up of the Lumi refractor's focuser and its knob",
+            "caption": "The focuser and its knob"
+          },
+          {
+            "src": "/assets/lumi-2026-5.jpg",
+            "alt": "Close-up of the Lumi refractor's tube, in yellow, blue and pink parts",
+            "caption": "The tube, made of coloured additive-manufactured parts"
+          },
+          {
+            "src": "/assets/lumi-2026-6.jpg",
+            "alt": "20 mm eyepiece fitted on the Lumi refractor",
+            "caption": "The 20 mm eyepiece"
+          },
+          {
+            "src": "/assets/lumi-2026-7.jpg",
+            "alt": "Parts of the Lumi refractor before assembly",
+            "caption": "The kit's parts before assembly"
+          },
+          {
             "src": "/assets/draw-ert.png",
             "alt": "Technical diagram of the Lumi refractor",
             "caption": "Detailed assembly diagram - each module has only one assembly direction"
@@ -673,41 +703,6 @@
             "src": "/assets/ert_montauban14.jpeg",
             "alt": "Child looking through the eyepiece of the Lumi refractor",
             "caption": "The Lumi refractor during an astronomical evening in Montauban"
-          },
-          {
-            "src": "/assets/ertcolor1.jpeg",
-            "alt": "Lumi refractor color variant 1",
-            "caption": "Color variant for the Lumi astronomical refractor"
-          },
-          {
-            "src": "/assets/ertcolor2.jpeg",
-            "alt": "Lumi refractor color variant 2",
-            "caption": "Customization possible with different print colors"
-          },
-          {
-            "src": "/assets/ertcolor3.jpeg",
-            "alt": "Lumi refractor color variant 3",
-            "caption": "Color customization example for the educational project"
-          },
-          {
-            "src": "/assets/ertcolor4.jpeg",
-            "alt": "Lumi refractor color variant 4",
-            "caption": "Diversity of available color options"
-          },
-          {
-            "src": "/assets/ertcolor5.jpeg",
-            "alt": "Lumi refractor color variant 5",
-            "caption": "Visual rendering with another color palette"
-          },
-          {
-            "src": "/assets/ertcolor6.jpeg",
-            "alt": "Lumi refractor color variant 6",
-            "caption": "Adaptation possible according to educational preferences"
-          },
-          {
-            "src": "/assets/ertcolor7.jpeg",
-            "alt": "Lumi refractor color variant 7",
-            "caption": "Last color variant to complete the collection"
           }
         ],
         "background": "light"

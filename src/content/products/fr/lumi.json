@@ -285,8 +285,8 @@
           "href": "https://buy.stripe.com/4gMdRbbnQ99h8Q302867S0g"
         },
         "heroImage": {
-          "src": "/assets/ert_montauban7.jpg",
-          "alt": "Lunette astronomique en kit Lumi assemblée, posée sur une rambarde à Montauban"
+          "src": "/assets/lumi-2026-1.jpg",
+          "alt": "Lunette astronomique en kit Lumi assemblée, à côté de maquettes de la Lune et de Saturne et d'un carnet d'observation"
         },
         "heroAnimation": {
           "src": "/assets/lumi-saut.webp",
@@ -614,6 +614,36 @@
         "title": "Galerie du projet",
         "images": [
           {
+            "src": "/assets/lumi-2026-2.jpg",
+            "alt": "Bouchon de la lunette astronomique Lumi, gravé du logo Lumi",
+            "caption": "Le bouchon gravé du logo Lumi"
+          },
+          {
+            "src": "/assets/lumi-2026-3.jpg",
+            "alt": "Vue de l'avant du tube optique de la lunette astronomique Lumi",
+            "caption": "L'avant du tube optique"
+          },
+          {
+            "src": "/assets/lumi-2026-4.jpg",
+            "alt": "Détail du porte-oculaire de la lunette astronomique Lumi et de sa molette",
+            "caption": "Le porte-oculaire et sa molette"
+          },
+          {
+            "src": "/assets/lumi-2026-5.jpg",
+            "alt": "Détail du tube de la lunette astronomique Lumi, pièces jaunes, bleues et roses",
+            "caption": "Le tube, en pièces de couleur issues de la fabrication additive"
+          },
+          {
+            "src": "/assets/lumi-2026-6.jpg",
+            "alt": "Oculaire de 20 mm monté sur la lunette astronomique Lumi",
+            "caption": "L'oculaire de 20 mm"
+          },
+          {
+            "src": "/assets/lumi-2026-7.jpg",
+            "alt": "Pièces de la lunette astronomique Lumi avant assemblage",
+            "caption": "Les pièces du kit avant assemblage"
+          },
+          {
             "src": "/assets/ert_montauban1.jpeg",
             "alt": "Enfant observant dans l'oculaire de la lunette astronomique Lumi, au bord du Tarn à Montauban",
             "caption": "Observation avec la lunette Lumi à Montauban"
@@ -682,41 +712,6 @@
             "src": "/assets/ert_montauban14.jpeg",
             "alt": "Enfant observant dans l'oculaire de la lunette astronomique Lumi",
             "caption": "La lunette Lumi lors d'une soirée astronomique à Montauban"
-          },
-          {
-            "src": "/assets/ertcolor1.jpeg",
-            "alt": "Lunette astronomique Lumi dans une variante de couleur (1)",
-            "caption": "Variante de couleur pour la lunette astronomique Lumi"
-          },
-          {
-            "src": "/assets/ertcolor2.jpeg",
-            "alt": "Lunette astronomique Lumi dans une variante de couleur (2)",
-            "caption": "Personnalisation possible avec différentes couleurs"
-          },
-          {
-            "src": "/assets/ertcolor3.jpeg",
-            "alt": "Lunette astronomique Lumi dans une variante de couleur (3)",
-            "caption": "Exemple de customisation de couleur pour le projet éducatif"
-          },
-          {
-            "src": "/assets/ertcolor4.jpeg",
-            "alt": "Lunette astronomique Lumi dans une variante de couleur (4)",
-            "caption": "Diversité des options de couleurs disponibles"
-          },
-          {
-            "src": "/assets/ertcolor5.jpeg",
-            "alt": "Lunette astronomique Lumi dans une variante de couleur (5)",
-            "caption": "Rendu visuel avec une autre palette de couleurs"
-          },
-          {
-            "src": "/assets/ertcolor6.jpeg",
-            "alt": "Lunette astronomique Lumi dans une variante de couleur (6)",
-            "caption": "Possibilité d'adaptation selon les préférences éducatives"
-          },
-          {
-            "src": "/assets/ertcolor7.jpeg",
-            "alt": "Lunette astronomique Lumi dans une variante de couleur (7)",
-            "caption": "Dernière variante de couleur pour compléter la collection"
           }
         ],
         "background": "light"

@@ -74,7 +74,28 @@ const logoImageDimensions = await getImageDimensions(logoImage);
 			)}
 			{(primaryCta || secondaryCta || afterCtaNote) && (
 				<div class="hero-cta">
-					{primaryCta && (
+					{primaryCta && heroAnimation && (
+						/* la Lumi saute sur le bouton : l'animation a la même largeur que le bouton */
+						<div class="cta-primary-wrap">
+							<img
+								src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+								data-src={heroAnimation.src}
+								alt={heroAnimation.alt}
+								class="hero-animation"
+								width={heroAnimationDimensions?.width}
+								height={heroAnimationDimensions?.height}
+								style={heroAnimationDimensions ? `aspect-ratio: ${heroAnimationDimensions.width} / ${heroAnimationDimensions.height}` : undefined}
+							/>
+							<a
+								href={primaryCta.href}
+								class="cta-primary"
+								{...isExternalLink(primaryCta.href) && { target: '_blank', rel: 'noopener noreferrer' }}
+							>
+								{primaryCta.text}
+							</a>
+						</div>
+					)}
+					{primaryCta && !heroAnimation && (
 						<a
 							href={primaryCta.href}
 							class="cta-primary"
@@ -98,17 +119,6 @@ const logoImageDimensions = await getImageDimensions(logoImage);
 		</div>
 		{heroImage && (
 			<div class="hero-visual">
-				{heroAnimation && (
-					<img
-						src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-						data-src={heroAnimation.src}
-						alt={heroAnimation.alt}
-						class="hero-animation"
-						width={heroAnimationDimensions?.width}
-						height={heroAnimationDimensions?.height}
-						style={heroAnimationDimensions ? `aspect-ratio: ${heroAnimationDimensions.width} / ${heroAnimationDimensions.height}` : undefined}
-					/>
-				)}
 				<div class="hero-media">
 					<div class="hero-image-wrapper">
 						<img
@@ -380,14 +390,33 @@ const logoImageDimensions = await getImageDimensions(logoImage);
 		width: 100%;
 	}
 
-	/* transparent looping animation; pulled down so the Lumi walks over the top of the photo */
+	/* bouton « Commander » surmonté de l'animation : le conteneur prend la largeur du bouton */
+	.cta-primary-wrap {
+		display: inline-flex;
+		flex-direction: column;
+		/* le haut de l'animation est vide (place du saut) : on le remonte vers les badges */
+		margin-top: -1rem;
+	}
+
+	.hero-product--animated .hero-description {
+		margin-bottom: 1rem;
+	}
+
+	.hero-product--animated .hero-features {
+		margin-bottom: 0.75rem;
+	}
+
+	/* animation transparente en boucle, aussi large que le bouton :
+	   le bas de l'image (le « sol » de l'animation) touche le haut du bouton, la Lumi saute dessus.
+	   width 0 + min-width 100 % : l'image suit la largeur du bouton sans l'élargir */
 	.hero-animation {
 		display: block;
 		position: relative;
 		z-index: 2;
-		width: 100%;
+		width: 0;
+		min-width: 100%;
 		height: auto;
-		margin-bottom: calc(-8% + 25px);
+		margin-bottom: -2.5%;
 		pointer-events: none;
 	}
 
