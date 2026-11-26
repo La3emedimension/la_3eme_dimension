@@ -5,9 +5,9 @@
   },
   "carouselVideoSrc": "/assets/Carroussel.webm",
   "shopImage": {
-    "src": "/assets/Lumipyrénée.jpg",
-    "alt": "Lunette astronomique en kit Lumi en observation dans les Pyrénées",
-    "objectPosition": "center 80%"
+    "src": "/assets/lumi-2026-1.jpg",
+    "alt": "Lunette astronomique en kit Lumi assemblée, à côté de maquettes de la Lune et de Saturne et d'un carnet d'observation",
+    "objectPosition": "center 40%"
   },
   "seoTitle": "Lunette astronomique en kit pédagogique | Lumi",
   "seoDescription": "Lunette astronomique pédagogique à assembler soi-même : on comprend l'optique en la montant, puis on observe la Lune et Jupiter. Fabriquée en France, 219 €.",
