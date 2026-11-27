@@ -40,7 +40,7 @@ const needsMoonMap = entrySlug === 'observer-la-lune-carte-interactive';
 const isSergePortrait = entrySlug === 'portrait-trouvelot';
 const isFlorianPortrait = entrySlug === 'portrait-webb';
 // Pas d'image en tête quand l'article commence par son propre visuel (le jeu de collimation est intégré dans la page)
-const hideTopHeroImage = entrySlug === 'pedagogie-lumi' || entrySlug === 'jeu-collimation-telescope';
+const hideTopHeroImage = entrySlug === 'pedagogie-lumi' || entrySlug === 'jeu-collimation-telescope' || entrySlug === 'jeu-lumi-astronomie';
 
 const pageUrl = `https://la3emedim.fr/blog/${entrySlug}/`;
 const blogPostSchema = {
@@ -194,7 +194,7 @@ const formatDate = (date: Date) => {
 
       <main class="blog-content">
         <Content />
-        {entrySlug === 'jeu-collimation-telescope' && <GameLauncher closeLabel="Fermer le jeu" />}
+        {(entrySlug === 'jeu-collimation-telescope' || entrySlug === 'jeu-lumi-astronomie') && <GameLauncher closeLabel="Fermer le jeu" />}
       </main>
 
       {needsCalculator && (
