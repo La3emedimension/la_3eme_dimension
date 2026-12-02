@@ -60,7 +60,10 @@ const shopStructuredData = {
 		<div class="shipping-notice-card" role="dialog" aria-modal="true" aria-labelledby="shipping-notice-title">
 			<button type="button" class="shipping-notice-close" aria-label="Fermer">&times;</button>
 			<p id="shipping-notice-title" class="shipping-notice-text">
-				🎄 Commandez avant le 1er décembre 2026 pour être sûr de recevoir votre commande avant Noël.
+				🎄 Livraison avant Noël possible pour toute commande passée avant le 14 décembre.
+			</p>
+			<p class="shipping-notice-text">
+				Dans la limite des stocks disponibles : les quantités sont limitées, alors ne tardez pas trop !
 			</p>
 			<button type="button" class="shipping-notice-cta shipping-notice-dismiss">Voir les produits</button>
 		</div>
@@ -765,7 +768,7 @@ const shopStructuredData = {
 <script>
 document.addEventListener('DOMContentLoaded', function() {
 	const notice = document.getElementById('shipping-delay-notice');
-	const noticeStorageKey = 'christmasNoticeDismissed';
+	const noticeStorageKey = 'christmasNotice14DecDismissed';
 
 	if (notice && !sessionStorage.getItem(noticeStorageKey)) {
 		notice.hidden = false;
