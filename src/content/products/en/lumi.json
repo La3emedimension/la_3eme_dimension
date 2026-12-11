@@ -351,6 +351,14 @@
         "items": [
           {
             "kind": "Magazine",
+            "source": "Science & Vie #1311",
+            "date": "December 2026",
+            "text": "Lumi featured in the Technofolies section, dedicated to technical and innovative objects.",
+            "href": "/en/blog/lumi-science-et-vie-1311-technofolies/",
+            "linkText": "Read the article"
+          },
+          {
+            "kind": "Magazine",
             "source": "Ciel & Espace #608",
             "date": "August 2026",
             "text": "“Lumi, la lunette en kit”: a full review by Jean-Luc Dauvergne, with a 10% discount code for readers.",

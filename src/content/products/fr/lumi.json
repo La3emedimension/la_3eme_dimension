@@ -360,6 +360,13 @@
         "items": [
           {
             "kind": "Magazine",
+            "source": "Science & Vie n°1311",
+            "date": "Décembre 2026",
+            "text": "La Lumi présentée dans la rubrique Technofolies, consacrée aux objets techniques et innovants.",
+            "href": "/blog/lumi-science-et-vie-1311-technofolies/"
+          },
+          {
+            "kind": "Magazine",
             "source": "Ciel & Espace n°608",
             "date": "Août 2026",
             "text": "« Lumi, la lunette en kit » : un test complet par Jean-Luc Dauvergne, avec un code de réduction de 10 % pour les lecteurs.",

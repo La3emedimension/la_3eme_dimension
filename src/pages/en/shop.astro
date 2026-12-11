@@ -62,7 +62,8 @@ const shopStructuredData = {
 				🎄 Christmas delivery available for orders placed before December 14.
 			</p>
 			<p class="shipping-notice-text">
-				While stocks last: quantities are limited, so don't wait too long!
+				<span class="shipping-notice-stock"><span class="shipping-notice-stock-dot" aria-hidden="true"></span>Only 4 Lumi left in stock</span><br />
+				While stocks last, so don't wait too long!
 			</p>
 			<button type="button" class="shipping-notice-cta shipping-notice-dismiss">Browse the products</button>
 		</div>
@@ -223,6 +224,39 @@ const shopStructuredData = {
 		line-height: 1.6;
 		color: var(--gray-100);
 		text-align: center;
+	}
+
+	.shipping-notice-stock {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin-bottom: 0.6rem;
+		padding: 0.35rem 0.85rem;
+		font-size: var(--text-sm);
+		font-weight: 600;
+		color: var(--gray-0, #fff);
+		background: rgba(255, 255, 255, 0.12);
+		border: 1px solid rgba(255, 255, 255, 0.25);
+		border-radius: 999px;
+	}
+
+	.shipping-notice-stock-dot {
+		width: 0.5rem;
+		height: 0.5rem;
+		border-radius: 50%;
+		background: #ff5a4f;
+		box-shadow: 0 0 0 0 rgba(255, 90, 79, 0.6);
+		animation: shipping-stock-pulse 1.8s ease-out infinite;
+	}
+
+	@keyframes shipping-stock-pulse {
+		0% { box-shadow: 0 0 0 0 rgba(255, 90, 79, 0.6); }
+		70% { box-shadow: 0 0 0 0.5rem rgba(255, 90, 79, 0); }
+		100% { box-shadow: 0 0 0 0 rgba(255, 90, 79, 0); }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.shipping-notice-stock-dot { animation: none; }
 	}
 
 	.shipping-notice-text + .shipping-notice-text {
