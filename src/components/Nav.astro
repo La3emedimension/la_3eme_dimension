@@ -38,9 +38,8 @@ function isActivePath(href: string): boolean {
 ---
 <nav>
 	<div class="menu-header">
-		<a href={localePath('/', locale)} class="site-title">
-			<svg id="Calque_2" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 502.07 559.34"><defs><style>.cls-1{fill:#129DE2;}</style></defs><g id="Calque_1-2"><path class="cls-1" d="M501.96,104.62c.08-1.52.11-3.01.11-4.52,0-55.29-44.83-100.1-100.13-100.1s-100.1,44.81-100.1,100.1c0,1.32.03,2.65.08,3.97h-.08v355.17c0,55.29,44.81,100.1,100.1,100.1s100.13-44.81,100.13-100.1c0-1.52-.03-3.01-.11-4.52V104.62ZM402.15,526.2c-33.78,0-61.17-27.39-61.17-61.17s27.39-61.17,61.17-61.17c21.45,0,40.32,11.04,51.24,27.75,6.28,9.61,9.93,21.09,9.93,33.42,0,33.78-27.39,61.17-61.17,61.17Z"/><circle class="cls-1" cx="137.06" cy="416.74" r="137.06"/></g></svg>
-			La 3ème dimension
+		<a href={localePath('/', locale)} class="site-title" aria-label="La 3ème dimension">
+			<span class="site-title-top" aria-hidden="true">La 3ème</span><span class="site-title-bottom" aria-hidden="true"><svg class="site-title-logo" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 502.07 559.34"><g id="Calque_1-2"><path d="M501.96,104.62c.08-1.52.11-3.01.11-4.52,0-55.29-44.83-100.1-100.13-100.1s-100.1,44.81-100.1,100.1c0,1.32.03,2.65.08,3.97h-.08v355.17c0,55.29,44.81,100.1,100.1,100.1s100.13-44.81,100.13-100.1c0-1.52-.03-3.01-.11-4.52V104.62ZM402.15,526.2c-33.78,0-61.17-27.39-61.17-61.17s27.39-61.17,61.17-61.17c21.45,0,40.32,11.04,51.24,27.75,6.28,9.61,9.93,21.09,9.93,33.42,0,33.78-27.39,61.17-61.17,61.17Z"/><circle cx="137.06" cy="416.74" r="137.06"/></g></svg>imension</span>
 		</a>
 		<menu-button>
 			<template>
@@ -180,14 +179,36 @@ function isActivePath(href: string): boolean {
 		padding: 1.5rem 1.5rem 0.75rem;
 	}
 
+	/* Logotype : « La 3ème » sur la 1re ligne, « imension » sur la 2e ;
+	   le logo remplace le « d » : son rond passe sous la fin de « La 3ème »,
+	   sa barre dépasse au-dessus de la 1re ligne. Cotes relevées sur la maquette. */
 	.site-title {
-		display: flex;
-		gap: 0.5rem;
-		align-items: center;
-		line-height: 1.1;
+		display: grid;
+		grid-template-columns: auto auto;
+		align-self: center;
+		line-height: 1.14;
+		white-space: nowrap;
 		color: var(--gray-0);
 		text-decoration: none;
 		font-weight: 700;
+	}
+
+	.site-title-top {
+		grid-row: 1;
+		grid-column: 1;
+	}
+
+	.site-title-bottom {
+		grid-row: 2;
+		grid-column: 2;
+	}
+
+	.site-title-logo {
+		height: 2.235em;
+		width: auto;
+		vertical-align: -0.157em;
+		/* la marge haute négative empêche le logo d'agrandir la 2e ligne */
+		margin: -1.3em 0.275em 0 -0.9em;
 	}
 
 	.menu-button {
