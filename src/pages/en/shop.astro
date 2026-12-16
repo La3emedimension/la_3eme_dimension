@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ScrollIndicator from '../../components/ScrollIndicator.astro';
 import ContactCTA from '../../components/ContactCTA.astro';
 import { useTranslations, localePath, type Locale } from '../../i18n';
 import { getLocalizedDataCollection, getSlugWithoutLocale } from '../../lib/collections';
@@ -137,6 +138,7 @@ const shopStructuredData = {
 
 		<ContactCTA locale={locale} />
 	</div>
+	<ScrollIndicator />
 </BaseLayout>
 
 <style>
