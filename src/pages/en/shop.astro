@@ -57,19 +57,6 @@ const shopStructuredData = {
 	keywords="3d printing shop, portable telescope, travel accessory, educational instrument, smallest telescope, backpack hook, astronomical eyepiece, toulouse"
 	structuredData={shopStructuredData}
 >
-	<div id="shipping-delay-notice" class="shipping-notice-overlay" hidden>
-		<div class="shipping-notice-card l3-rose" role="dialog" aria-modal="true" aria-labelledby="shipping-notice-title">
-			<button type="button" class="shipping-notice-close" aria-label="Close">&times;</button>
-			<p id="shipping-notice-title" class="shipping-notice-text">
-				🎄 Christmas delivery available for orders placed before December 17.
-			</p>
-			<p class="shipping-notice-text">
-				<span class="shipping-notice-stock"><span class="shipping-notice-stock-dot" aria-hidden="true"></span>Only 2 Lumi left in stock</span><br />
-				While stocks last, so don't wait too long!
-			</p>
-			<button type="button" class="shipping-notice-cta shipping-notice-dismiss l3-barre l3-barre--sombre">Browse the products</button>
-		</div>
-	</div>
 
 	<Boutique locale={locale}>
 	</Boutique>
@@ -79,101 +66,7 @@ const shopStructuredData = {
 	
 </BaseLayout>
 
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-	const notice = document.getElementById('shipping-delay-notice');
-	const noticeStorageKey = 'christmasNotice17DecDismissed';
-
-	if (notice && !sessionStorage.getItem(noticeStorageKey)) {
-		notice.hidden = false;
-
-		const dismissNotice = () => {
-			if (notice.hidden || notice.classList.contains('is-closing')) return;
-			notice.classList.add('is-closing');
-			window.setTimeout(() => {
-				notice.hidden = true;
-				notice.classList.remove('is-closing');
-				sessionStorage.setItem(noticeStorageKey, '1');
-			}, 250);
-		};
-
-		notice.querySelector('.shipping-notice-close')?.addEventListener('click', dismissNotice);
-		notice.querySelector('.shipping-notice-dismiss')?.addEventListener('click', dismissNotice);
-		notice.addEventListener('click', (e) => {
-			if (e.target === notice) dismissNotice();
-		});
-		document.addEventListener('keydown', (e) => {
-			if (e.key === 'Escape' && !notice.hidden) dismissNotice();
-		});
-	}
-
-});
-</script>
-
 <style>
-	.shipping-notice-overlay {
-		position: fixed;
-		inset: 0;
-		z-index: 1000;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		padding: 1.5rem;
-		background: rgba(17, 17, 18, 0.6);
-	}
-	.shipping-notice-overlay[hidden] { display: none; }
-	.shipping-notice-overlay.is-closing { opacity: 0; }
-	@media (prefers-reduced-motion: no-preference) {
-		.shipping-notice-overlay { transition: opacity .25s ease; }
-	}
-	.shipping-notice-card {
-		position: relative;
-		max-width: 30rem;
-		width: 100%;
-		display: flex;
-		flex-direction: column;
-		gap: 16px;
-		padding: 36px var(--marge) 0;
-		border: 1px solid var(--ligne);
-		overflow: hidden;
-	}
-	.shipping-notice-text { font-weight: 700; font-size: 19px; line-height: 1.35; }
-	.shipping-notice-text + .shipping-notice-text { font-weight: 600; font-size: 16px; }
-	.shipping-notice-close {
-		position: absolute;
-		top: 8px;
-		right: 8px;
-		width: 40px;
-		height: 40px;
-		border: 0;
-		background: transparent;
-		color: #FFFFFF;
-		font-size: 28px;
-		cursor: pointer;
-	}
-	.shipping-notice-stock {
-		display: inline-flex;
-		align-items: center;
-		gap: 10px;
-		font-weight: 800;
-	}
-	.shipping-notice-stock-dot {
-		position: relative;
-		width: 10px;
-		height: 10px;
-		background: #FFFFFF;
-		border-radius: 50%;
-		animation: shipping-stock-pulse 1.8s ease-out infinite;
-	}
-	@keyframes shipping-stock-pulse {
-		0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.8); }
-		70% { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); }
-		100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.shipping-notice-stock-dot { animation: none; }
-	}
-	.shipping-notice-cta { margin: 8px calc(-1 * var(--marge)) 0; width: calc(100% + 2 * var(--marge)); }
 
 	.temoignage .photo-case { --base: 380px; min-height: 340px; }
 	.temoignage .photo-case img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

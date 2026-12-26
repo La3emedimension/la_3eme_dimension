@@ -22,19 +22,22 @@ function isActivePath(href: string): boolean {
 	return path === href || path.startsWith(href);
 }
 ---
-<header class="entete l3-rangee">
+<header class="entete l3-rangee" data-entete>
 	<div class="l3-case case-logo">
 		<a href={localePath('/', locale)} class="logo" aria-label={locale === 'en' ? 'La 3ème Dimension, home' : 'La 3ème Dimension, accueil'}>
 			<img src="/assets/refonte/logo-la3emedimension.webp" alt="La 3ème Dimension" width="168" height="38" />
 		</a>
 	</div>
 	<div class="l3-case case-liens">
-		<nav aria-label={locale === 'en' ? 'Main navigation' : 'Navigation principale'}>
+		<nav id="menu-principal" aria-label={locale === 'en' ? 'Main navigation' : 'Navigation principale'}>
 			{textLinks.map(({ label, href }) => (
 				<a href={href} aria-current={isActivePath(href) ? 'page' : undefined}>{label}</a>
 			))}
-			<LanguageSelector locale={locale} />
 		</nav>
+		<LanguageSelector locale={locale} />
+		<button type="button" class="burger" aria-controls="menu-principal" aria-expanded="false" data-ouvrir={locale === 'en' ? 'Open the menu' : 'Ouvrir le menu'} data-fermer={locale === 'en' ? 'Close the menu' : 'Fermer le menu'} aria-label={locale === 'en' ? 'Open the menu' : 'Ouvrir le menu'}>
+			<span></span><span></span><span></span>
+		</button>
 	</div>
 </header>
 
@@ -64,13 +67,83 @@ function isActivePath(href: string): boolean {
 		display: block;
 	}
 
-	nav {
+	.case-liens {
 		display: flex;
 		justify-content: flex-end;
 		align-items: center;
 		gap: clamp(14px, 2.6vw, 38px);
 		min-height: 72px;
 		padding: 0 var(--marge);
+	}
+
+	nav {
+		display: flex;
+		align-items: center;
+		gap: clamp(14px, 2.6vw, 38px);
+	}
+
+	/* Bouton menu (mobile seulement) : trois traits qui deviennent une croix */
+	.burger {
+		display: none;
+		position: relative;
+		width: 44px;
+		height: 44px;
+		padding: 0;
+		border: 1px solid var(--ligne);
+		background: transparent;
+		color: #FFFFFF;
+		cursor: pointer;
+	}
+	.burger span {
+		position: absolute;
+		left: 11px;
+		right: 11px;
+		height: 2px;
+		background: currentColor;
+	}
+	.burger span:nth-child(1) { top: 14px; }
+	.burger span:nth-child(2) { top: 21px; }
+	.burger span:nth-child(3) { top: 28px; }
+	.burger[aria-expanded='true'] span:nth-child(1) { top: 21px; transform: rotate(45deg); }
+	.burger[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
+	.burger[aria-expanded='true'] span:nth-child(3) { top: 21px; transform: rotate(-45deg); }
+	@media (prefers-reduced-motion: no-preference) {
+		.burger span { transition: transform .2s ease, top .2s ease, opacity .2s ease; }
+	}
+
+	@media (max-width: 700px) {
+		.entete { flex-wrap: nowrap; }
+		.case-logo { flex: 1 1 auto; }
+		/* position statique et débordement visible : le menu se déroule sous tout l'en-tête */
+		.case-liens { flex: 0 0 auto; gap: 10px; min-height: 64px; position: static; overflow: visible; }
+		.logo { height: 64px; }
+		.burger { display: block; }
+		/* Sans JavaScript, les liens restent visibles ; avec, ils passent dans le menu déroulant */
+		.entete[data-menu] nav {
+			display: none;
+			position: absolute;
+			top: 100%;
+			left: 0;
+			right: 0;
+			flex-direction: column;
+			align-items: stretch;
+			gap: 0;
+			background: var(--fond);
+			border-top: 1px solid var(--ligne);
+			border-bottom: 1px solid var(--ligne);
+		}
+		.entete[data-menu='ouvert'] nav { display: flex; }
+		.entete[data-menu] nav a:not(.lang-toggle) {
+			min-height: 64px;
+			padding: 0 var(--marge);
+			border-bottom: 1px solid var(--ligne);
+			font-family: var(--font-brand);
+			font-size: 26px;
+			font-weight: 700;
+		}
+		.entete[data-menu] nav a:last-child { border-bottom: 0; }
+		.entete:not([data-menu]) .burger { display: none; }
+		.entete:not([data-menu]) { flex-wrap: wrap; }
 	}
 
 	nav a:not(.lang-toggle) {
@@ -91,3 +164,24 @@ function isActivePath(href: string): boolean {
 		text-decoration-thickness: 2px;
 	}
 </style>
+
+<script>
+	// Menu mobile : le bouton ouvre ou ferme la liste ; Échap ou un clic à côté la referme.
+	document.querySelectorAll<HTMLElement>('[data-entete]').forEach((entete) => {
+		const bouton = entete.querySelector<HTMLButtonElement>('.burger');
+		if (!bouton) return;
+		entete.dataset.menu = 'ferme';
+		const regler = (ouvert: boolean) => {
+			entete.dataset.menu = ouvert ? 'ouvert' : 'ferme';
+			bouton.setAttribute('aria-expanded', String(ouvert));
+			bouton.setAttribute('aria-label', (ouvert ? bouton.dataset.fermer : bouton.dataset.ouvrir) || '');
+		};
+		bouton.addEventListener('click', () => regler(entete.dataset.menu !== 'ouvert'));
+		document.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape' && entete.dataset.menu === 'ouvert') { regler(false); bouton.focus(); }
+		});
+		document.addEventListener('click', (e) => {
+			if (entete.dataset.menu === 'ouvert' && !entete.contains(e.target as Node)) regler(false);
+		});
+	});
+</script>
