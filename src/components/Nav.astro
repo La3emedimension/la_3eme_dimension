@@ -40,6 +40,8 @@ function isActivePath(href: string): boolean {
 		</button>
 	</div>
 </header>
+<!-- Menu replié dès l'affichage (sans attendre le script) : évite que la page saute en mobile -->
+<script is:inline>document.currentScript.previousElementSibling.dataset.menu = 'ferme';</script>
 
 <style>
 	.entete {

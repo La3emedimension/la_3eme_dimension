@@ -1,7 +1,7 @@
 ---
 import { vignette } from '../../lib/vignette';
-// Page Blog de la refonte, commune au français et à l'anglais : article à la une,
-// filtres par rubrique, liste de tous les articles, puis deux outils interactifs mis en avant.
+// Page Blog de la refonte, commune au français et à l'anglais : les thématiques (filtres),
+// puis tous les articles en blocs réguliers comme la boutique (photo, rubrique, titre, description, date).
 import { getLocalizedCollection, getSlugWithoutLocale } from '../../lib/collections';
 import { localePath, type Locale } from '../../i18n';
 
@@ -24,31 +24,18 @@ const articles = (await getLocalizedCollection('blog', locale))
 	.filter(({ data }) => data.draft !== true)
 	.sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
 const slugDe = (id: string) => getSlugWithoutLocale(id, locale);
-const trouve = (slug: string) => articles.find((a) => slugDe(a.id) === slug);
 const rubriques = ORDRE.filter((r) => articles.some((a) => a.data.category === r));
 
 const formatDate = (d: Date) => d.toLocaleDateString(en ? 'en-GB' : 'fr-FR', { year: 'numeric', month: 'long', day: 'numeric' });
 
-const une = trouve('jeu-lumi-astronomie');
-const outils = [
-	{ slug: 'observer-la-lune-carte-interactive', c: 'jaune', titre: en ? 'The Moon, up close' : 'La Lune, de près', texte: en ? 'An interactive map to put a name on the seas and craters.' : 'Une carte interactive pour mettre un nom sur les mers et les cratères.', action: en ? 'Open the map' : 'Ouvrir la carte' },
-	{ slug: 'carte-du-ciel-interactive', c: 'rose', titre: en ? 'What to see tonight' : 'Que voir ce soir', texte: en ? 'The interactive sky chart, for your date and place.' : 'La carte du ciel interactive, pour votre date et votre lieu.', action: en ? 'Open the chart' : 'Ouvrir la carte' },
-	{ slug: 'guide-choisir-telescope-portable-2026', c: 'bleu', titre: en ? 'Choosing a telescope' : 'Choisir son télescope', texte: en ? 'The complete guide to finding an instrument you will actually take out.' : 'Le guide complet pour trouver un instrument qu’on emporte vraiment.', action: en ? 'Read the guide' : 'Lire le guide' },
-].filter((o) => trouve(o.slug));
 
 const t = en ? {
 	titre: 'Blog',
-	intro: 'Guides to observe, games to learn, and the workshop behind the scenes.',
-	uneTexte: 'Learn to point a telescope by playing, with Hubble the owl. Free, in your browser.',
-	jouer: 'Play',
 	filtres: 'Filter articles by topic',
 	tout: 'All',
 	vide: 'No articles yet. Come back soon!',
 } : {
 	titre: 'Blog',
-	intro: 'Des guides pour observer, des jeux pour apprendre, et les coulisses de l’atelier.',
-	uneTexte: 'Apprenez à pointer une lunette en jouant, avec Hubble le hibou. Gratuit, dans le navigateur.',
-	jouer: 'Jouer',
 	filtres: 'Filtrer les articles par rubrique',
 	tout: 'Tout',
 	vide: 'Aucun article pour le moment. Revenez bientôt !',
@@ -58,24 +45,8 @@ const t = en ? {
 <div class="l3-rangee">
 	<div class="l3-case entete" style="--base: 100%">
 		<h1 class="l3-titre">{t.titre}</h1>
-		<p>{t.intro}</p>
 	</div>
 </div>
-
-{une && (
-	<div class="l3-rangee">
-		<a class="l3-case une-image" href={lien(`/blog/${slugDe(une.id)}/`)} tabindex="-1" aria-hidden="true">
-			{une.data.img && <img src={vignette(une.data.img, 1280)} alt="" />}
-		</a>
-		<div class="l3-case une-texte">
-			<div class="l3-rose corps">
-				<h2 class="l3-titre">{en ? 'The Lumi sky game' : 'La Lumi, le jeu du ciel'}</h2>
-				<p>{t.uneTexte}</p>
-			</div>
-			<a class="l3-barre l3-barre--sombre" href={lien(`/blog/${slugDe(une.id)}/`)}><span class="l3-surtitre">{t.jouer}</span><span aria-hidden="true">→</span></a>
-		</div>
-	</div>
-)}
 
 {rubriques.length > 0 && (
 	<div class="filtres l3-rangee" role="group" aria-label={t.filtres} data-filtres>
@@ -89,15 +60,19 @@ const t = en ? {
 {articles.length === 0
 	? <p class="vide">{t.vide}</p>
 	: (
-		<ul class="liste" data-liste>
-			{articles.map((a) => {
+		<ul class="grille l3-rangee" data-liste>
+			{articles.map((a, n) => {
 				const r = a.data.category ? RUBRIQUES[a.data.category] : undefined;
 				return (
-					<li data-rubrique={a.data.category ?? 'autre'}>
-						<a href={lien(`/blog/${slugDe(a.id)}/`)}>
-							<span class="rubrique" style={r ? `color: ${r.c}` : undefined}>{r ? r[locale] : ''}</span>
-							<span class="l3-titre titre">{a.data.title}</span>
-							<time datetime={a.data.publishDate.toISOString()}>{formatDate(a.data.publishDate)}</time>
+					<li class="l3-case" data-rubrique={a.data.category ?? 'autre'}>
+						<a class="carte" href={lien(`/blog/${slugDe(a.id)}/`)}>
+							{a.data.img && <img src={vignette(a.data.img)} alt="" loading={n < 4 ? 'eager' : 'lazy'} decoding="async" width="640" height="427" />}
+							<span class="texte">
+								{r && <span class="rubrique" style={`color: ${r.c}`}>{r[locale]}</span>}
+								<span class="l3-titre nom">{a.data.title}</span>
+								{a.data.description && <span class="desc">{a.data.description}</span>}
+								<time datetime={a.data.publishDate.toISOString()}>{formatDate(a.data.publishDate)}</time>
+							</span>
 						</a>
 					</li>
 				);
@@ -105,48 +80,53 @@ const t = en ? {
 		</ul>
 	)}
 
-{outils.length > 0 && (
-	<div class="l3-rangee">
-		{outils.map((o) => (
-			<div class="l3-case outil">
-				<div class:list={['corps', `l3-${o.c}`]}>
-					<h2 class="l3-titre">{o.titre}</h2>
-					<p>{o.texte}</p>
-				</div>
-				<a class="l3-barre l3-barre--sombre" href={lien(`/blog/${o.slug}/`)}><span class="l3-surtitre">{o.action}</span><span aria-hidden="true">→</span></a>
-			</div>
-		))}
-	</div>
-)}
-
 <style>
 	/* Titre à gauche, phrase courte à droite, alignés sur la même ligne de base */
+	/* Titre seul, à gauche, centré en hauteur dans son bandeau */
 	.entete {
-		padding: clamp(32px, 4vw, 60px) var(--marge) clamp(28px, 3vw, 44px);
 		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		align-items: flex-end;
-		gap: 14px 48px;
+		align-items: center;
+		min-height: clamp(96px, 10vw, 150px);
+		padding: 0 var(--marge);
 	}
+	.entete h1 { margin: 0; line-height: 1; padding-bottom: 0.06em; }
 	h1 { font-size: clamp(44px, 5vw, 76px); }
-	.entete p { max-width: 26em; padding-bottom: 0.5em; font-size: 16px; line-height: 1.5; color: var(--texte-3); }
 
-	.une-image { --base: 480px; flex-grow: 4; min-height: clamp(280px, 36vw, 540px); display: block; }
-	.une-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-	.une-texte, .outil { --base: 360px; display: flex; flex-direction: column; }
-	.une-texte { flex-grow: 3; }
-	.corps {
+	/* Cases : photo en haut, texte dessous, comme les cases de la boutique */
+	.carte {
+		display: flex;
+		flex-direction: column;
+		text-decoration: none;
+		color: #FFFFFF;
+	}
+	.carte img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		background: var(--noir);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.carte img { transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+	}
+	.carte:hover img { transform: scale(1.03); }
+	.carte:hover .nom { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.1em; }
+	.texte {
+		position: relative;
 		flex: 1 1 auto;
 		display: flex;
 		flex-direction: column;
-		justify-content: center;
-		gap: 18px;
-		padding: clamp(36px, 4vw, 64px) var(--marge);
+		gap: 12px;
+		padding: clamp(22px, 2.4vw, 34px) var(--marge);
+		background: var(--fond);
 	}
-	.corps h2 { font-size: clamp(40px, 4.6vw, 68px); }
-	.corps p { max-width: 26em; font-weight: 600; }
-	.outil .corps { justify-content: flex-start; }
+	.nom { font-size: clamp(24px, 2vw, 30px); line-height: 1.04; letter-spacing: -0.03em; }
+	.desc { color: var(--texte-2); }
+	/* Blocs réguliers : titre sur 3 lignes au plus, description sur 2 */
+	.grille .nom { font-size: clamp(21px, 1.75vw, 26px); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+	.grille .desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+	.rubrique { font-size: 15px; font-weight: 700; }
+	time { margin-top: auto; padding-top: 6px; font-size: 15px; color: var(--texte-3); }
 
 	.filtre {
 		--base: 130px;
@@ -162,28 +142,34 @@ const t = en ? {
 	.filtre:hover { background: rgba(255, 255, 255, 0.06); }
 	.filtre[aria-pressed='true'] { background: var(--c); color: var(--noir); }
 
-	.liste { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--ligne); }
-	.liste li + li { border-top: 1px solid var(--ligne); }
-	.liste li[hidden] { display: none; }
-	.liste a {
+	/* Tous les articles : cases de la boutique, quatre par ligne sur grand écran */
+	/* Grille : toutes les cases ont la même largeur et la même hauteur */
+	.grille {
+		list-style: none;
+		margin: 0;
+		padding: 0;
 		display: grid;
-		grid-template-columns: minmax(110px, 9vw) 1fr auto;
-		align-items: baseline;
-		gap: 8px clamp(16px, 2vw, 28px);
-		padding: clamp(18px, 2vw, 26px) var(--marge);
-		color: #FFFFFF;
-		text-decoration: none;
+		grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+		grid-auto-rows: 1fr;
 	}
-	.liste a:hover { background: rgba(255, 255, 255, 0.04); }
-	.liste a:hover .titre { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
-	.rubrique { font-size: 15px; font-weight: 700; }
-	.titre { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.08; letter-spacing: -0.03em; }
-	time { font-size: 15px; color: var(--texte-3); white-space: nowrap; }
-	@media (max-width: 700px) {
-		.liste a { grid-template-columns: 1fr auto; }
-		.titre { grid-column: 1 / -1; grid-row: 2; }
-	}
+	.grille li { display: flex; }
+	.grille .carte { flex: 1 1 auto; }
+	.grille li[hidden] { display: none; }
 	.vide { padding: var(--marge); }
+
+	/* Mobile : articles en ligne compacte (photo à gauche, texte à droite), à la une moins hauts */
+	@media (max-width: 700px) {
+		.carte { flex-direction: row; align-items: stretch; }
+		/* lignes de même hauteur, photo recadrée */
+		.grille { grid-auto-rows: auto; }
+		.carte { height: 150px; }
+		.carte img { flex: 0 0 34%; width: 34%; aspect-ratio: auto; height: 100%; }
+		.texte { gap: 6px; padding: 14px var(--marge) 14px 16px; }
+		.nom, .grille .nom { font-size: 18px; line-height: 1.08; }
+		.desc { display: none !important; }
+		.grille time { font-size: 13px; padding-top: 2px; }
+		.rubrique { font-size: 13px; }
+	}
 </style>
 
 <script>

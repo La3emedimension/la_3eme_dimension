@@ -215,9 +215,9 @@ const formatDate = (d: string) => new Date(d).toLocaleDateString(t.dateLocale, {
     flex-wrap: wrap;
     align-items: center;
     gap: 14px clamp(16px, 2vw, 28px);
-    padding: clamp(44px, 6.5vw, 96px) var(--marge);
+    padding: clamp(24px, 3vw, 44px) var(--marge);
   }
-  .entete h2 { font-size: clamp(46px, 6.6vw, 96px); }
+  .entete h2 { font-size: clamp(40px, 5vw, 72px); }
   .note { color: #E6E6EA; }
   .etoiles { color: var(--ligne); letter-spacing: 0.1em; margin-right: 0.5em; }
   .etoiles .pleine { color: var(--jaune); }
@@ -242,35 +242,46 @@ const formatDate = (d: string) => new Date(d).toLocaleDateString(t.dateLocale, {
   }
   .reviews-carousel.seul { grid-auto-columns: 100%; }
   .avis-case { scroll-snap-align: start; }
+  /* Avis à l'horizontale : photo à gauche, texte à droite (moins haut) */
   figure {
     margin: 0;
     height: 100%;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
   }
   .photo {
     display: block;
-    width: 100%;
-    aspect-ratio: 3 / 2;
+    flex: 0 0 32%;
+    width: 32%;
+    min-height: 260px;
     object-fit: cover;
+    /* la photo suit la hauteur du texte au lieu de l'imposer */
+    contain: size;
   }
   blockquote {
     margin: 0;
     flex: 1 1 auto;
-    padding: clamp(28px, 3.4vw, 50px) var(--marge);
+    min-width: 0;
+    padding: clamp(22px, 2.4vw, 34px) clamp(20px, 2.4vw, 36px);
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    gap: 14px;
   }
   .citation {
-    line-height: 1.02;
-    letter-spacing: -0.035em;
-    font-size: clamp(30px, 3.2vw, 46px);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    font-size: clamp(24px, 2.2vw, 34px);
+  }
+  .texte { font-size: 15px; line-height: 1.5; }
+  /* Mobile : photo au-dessus, en bandeau peu haut */
+  @media (max-width: 760px) {
+    figure { flex-direction: column; }
+    .photo { flex: none; width: 100%; min-height: 0; aspect-ratio: 2 / 1; contain: none; }
   }
   .texte { color: var(--texte-2); }
   .vignettes { display: flex; gap: 1px; flex-wrap: wrap; }
-  .vignettes img { width: 96px; height: 72px; object-fit: cover; }
-  .auteur { margin-top: auto; font-weight: 700; }
+  .vignettes img { width: 72px; height: 54px; object-fit: cover; }
+  .auteur { margin-top: auto; font-weight: 700; font-size: 15px; }
   .auteur .verifie, .auteur .date { font-weight: 400; color: var(--texte-3); }
   .c-rose { color: var(--rose); }
   .c-bleu { color: var(--bleu-texte); }

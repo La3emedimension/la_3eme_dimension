@@ -23,9 +23,8 @@ const reseaux = [
 <aside class="contact l3-rangee" aria-label="Contact">
 	<div class="l3-case question">
 		<div class="l3-rose corps">
-			<p class="l3-surtitre">Contact</p>
 			<h2 class="l3-titre">{t.contact.title}</h2>
-			<p>{en ? 'Tell me what you would like to see and where you observe. I answer myself.' : 'Dites-moi ce que vous aimeriez voir et où vous observez. Je vous réponds moi-même.'}</p>
+			<p>{en ? 'Tell me what you would like to see and where you observe.' : 'Dites-moi ce que vous aimeriez voir et où vous observez.'}</p>
 		</div>
 		<div class="barres">
 			<a class="l3-barre l3-barre--sombre" href="mailto:la3emedim@gmail.com"><span class="l3-surtitre mail">la3emedim@gmail.com</span><span aria-hidden="true">→</span></a>
@@ -53,6 +52,10 @@ const reseaux = [
 		flex: 1 1 auto;
 		display: flex;
 		flex-direction: column;
+		/* titre et phrase centrés dans le bloc rose */
+		justify-content: center;
+		align-items: center;
+		text-align: center;
 		gap: 18px;
 		padding: clamp(36px, 5vw, 72px) var(--marge);
 	}

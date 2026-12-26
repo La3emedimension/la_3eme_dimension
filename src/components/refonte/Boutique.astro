@@ -1,11 +1,12 @@
 ---
-import { vignette, jeuVignettes } from '../../lib/vignette';
+import { vignette } from '../../lib/vignette';
 // Boutique de la refonte, commune au français et à l'anglais.
 // Haut : les trois instruments sur leur couleur. juste dessous : les fiches accessoires et services,
 // tirées des fiches produits (les brouillons ne s'affichent qu'en local).
 import { getLocalizedDataCollection, getSlugWithoutLocale } from '../../lib/collections';
 import { localePath, type Locale } from '../../i18n';
 import VoirEnVrai from './VoirEnVrai.astro';
+import VideoBoucle from './VideoBoucle.astro';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -28,11 +29,11 @@ const prixDe = (slug: string) => {
 };
 
 const instruments = [
-	{ slug: 'lumi', c: 'rose', logo: { src: '/assets/refonte/logo-lumi.webp', w: 1095, h: 579, largeur: '46%' }, img: { src: '/assets/refonte/lumi-detouree.webp', w: 959, h: 920 },
+	{ slug: 'lumi', c: 'rose', logo: { src: '/assets/refonte/logo-lumi.webp', w: 1095, h: 579, largeur: '46%' }, img: { src: '/assets/refonte/lumi-detouree.webp', w: 959, h: 920 }, video: { base: '/assets/Carroussel', poster: '/assets/Carroussel.jpg', label: en ? 'The Lumi telescope, video' : 'La lunette Lumi en vidéo' },
 		lignes: en ? ['The educational telescope', 'Delivered in about 20 days'] : ['La lunette pédagogique', 'Livrée sous 20 jours environ'] },
-	{ slug: 'smallest', c: 'bleu', logo: { src: '/assets/refonte/logo-smallest-jaune.webp', w: 1059, h: 316, largeur: '54%' }, img: { src: '/assets/refonte/smallest-detoure.webp', w: 1112, h: 736 },
+	{ slug: 'smallest', c: 'bleu', logo: { src: '/assets/refonte/logo-smallest-jaune.webp', w: 1059, h: 316, largeur: '54%' }, img: { src: '/assets/refonte/smallest-detoure.webp', w: 1112, h: 736 }, video: { base: '/assets/carroussel2', poster: '/assets/carroussel2.jpg', label: en ? 'The Smallest telescope, video' : 'Le télescope Smallest en vidéo' },
 		lignes: en ? ['The most portable 150/750', 'With optics'] : ['Le 150/750 le plus transportable', 'Avec les optiques'] },
-	{ slug: 'picco', c: 'jaune', logoTexte: 'Picco', img: { src: '/assets/refonte/picco-detoure.webp', w: 926, h: 1081 },
+	{ slug: 'picco', c: 'jaune', logoTexte: 'Picco', img: { src: '/assets/refonte/picco-detoure.webp', w: 926, h: 1081 }, video: { base: '/assets/Picco-web', poster: '/assets/Picco-web.jpg', label: en ? 'The Picco telescope, video' : 'Le télescope Picco en vidéo' },
 		lignes: en ? ['The travel telescope', 'Pre-order 2027'] : ['Le télescope de voyage', 'Précommande 2027'] },
 ].filter((i) => parSlug.has(i.slug));
 
@@ -90,18 +91,19 @@ const t = en ? {
 
 <div class="l3-rangee">
 	{instruments.map((i) => (
-		<a class:list={['l3-case', 'accessoire', 'instrument', `l3-${i.c}`]} href={lien(`/product/${i.slug}/`)}>
+		<div class:list={['l3-case', 'accessoire', 'instrument', `l3-${i.c}`]}>
 			<span class="visuel">
+				<VideoBoucle locale={locale} label={i.video.label} poster={i.video.poster} sources={[{ src: `${i.video.base}.webm`, type: 'video/webm; codecs="vp9"' }, { src: `${i.video.base}.mp4`, type: 'video/mp4' }]} />
 				{i.logo
-					? <img class="logo" src={vignette(i.logo.src)} alt={heroDe(i.slug)?.title ?? i.slug} width={i.logo.w} height={i.logo.h} />
-					: <span class="l3-titre logo-texte">{i.logoTexte}</span>}
-				<img class="tele" src={vignette(i.img.src, 1280)} srcset={jeuVignettes(i.img.src, i.img.w)} sizes="(max-width: 700px) 100vw, 45vw" alt="" width={i.img.w} height={i.img.h} />
+					? <img class="logo" src={vignette(i.logo.src)} alt="" width={i.logo.w} height={i.logo.h} />
+					: <span class="l3-titre logo-texte" aria-hidden="true">{i.logoTexte}</span>}
 			</span>
-			<span class="texte">
+			<a class="texte lien-case" href={lien(`/product/${i.slug}/`)}>
+				<span class="sr-only">{heroDe(i.slug)?.title ?? i.logoTexte ?? i.slug}</span>
 				<span class="desc lignes">{i.lignes.map((l) => <span>{l}</span>)}</span>
 				<span class="l3-titre montant">{prixDe(i.slug)}</span>
-			</span>
-		</a>
+			</a>
+		</div>
 	))}
 </div>
 
@@ -123,17 +125,15 @@ const t = en ? {
 <VoirEnVrai locale={locale} />
 
 <style>
-	/* Titre à gauche, phrase courte à droite, alignés sur la même ligne de base */
+	/* Même bandeau de titre que le Blog : à gauche, centré en hauteur */
 	.entete {
-		padding: clamp(32px, 4vw, 60px) var(--marge) clamp(28px, 3vw, 44px);
 		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		align-items: flex-end;
-		gap: 14px 48px;
+		align-items: center;
+		min-height: clamp(96px, 10vw, 150px);
+		padding: 0 var(--marge);
 	}
+	.entete h1 { margin: 0; line-height: 1; padding-bottom: 0.06em; }
 	h1 { font-size: clamp(44px, 5vw, 76px); }
-	.entete p { max-width: 26em; padding-bottom: 0.5em; font-size: 16px; line-height: 1.5; color: var(--texte-3); }
 
 	/* Instruments : même format que les cases accessoires (visuel 3:2 puis texte), sur leur couleur */
 	.visuel {
@@ -142,22 +142,18 @@ const t = en ? {
 		aspect-ratio: 3 / 2;
 		overflow: hidden;
 	}
+	/* Vidéo en fond de la case, logo par-dessus ; tout le reste de la case est le lien vers la fiche */
+	.instrument .visuel :global(.video-boucle) { position: absolute; inset: 0; }
+	.instrument .visuel :global(video) { object-fit: cover; }
+	.instrument .visuel :global(.bouton-lecture) { z-index: 3; }
+	.instrument .lien-case { position: static; color: inherit; text-decoration: none; }
+	.lien-case::after { content: ''; position: absolute; inset: 0; z-index: 2; }
+	.instrument:has(.lien-case:focus-visible) { outline: 3px solid #FFFFFF; outline-offset: -3px; }
+	.instrument:hover .lignes span:first-child { text-decoration: underline; text-decoration-thickness: 2px; }
 	.instrument .logo { position: absolute; top: 18px; left: var(--marge); z-index: 1; width: auto; height: 46px; }
 	.instrument.l3-rose .logo { filter: drop-shadow(0 3px 0 var(--bleu)); }
 	.instrument.l3-bleu .logo { height: 36px; filter: none; }
 	.logo-texte { position: absolute; top: 10px; left: var(--marge); z-index: 1; font-size: 48px; }
-	.instrument .tele {
-		position: absolute;
-		inset: 60px 6% 10px;
-		width: 88%;
-		height: calc(100% - 70px);
-		object-fit: contain;
-		background: none !important;
-		aspect-ratio: auto !important;
-	}
-	@media (prefers-reduced-motion: no-preference) {
-		.instrument:hover .tele, .instrument:focus-visible .tele { transform: rotate(-3deg) scale(1.03); }
-	}
 	.lignes { display: flex; flex-direction: column; }
 	.lignes span:first-child { color: #FFFFFF; font-weight: 700; font-size: 18px; }
 	.instrument .montant { font-size: clamp(30px, 2.8vw, 40px); white-space: nowrap; }
