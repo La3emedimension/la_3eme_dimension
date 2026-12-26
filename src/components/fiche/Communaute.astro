@@ -1,0 +1,24 @@
+---
+// Communauté : carte des constructions et Discord.
+interface Props { titre: string; description?: string; features?: string[]; ctaText: string; ctaHref: string; discordText?: string; discordHref?: string; id?: string }
+const p = Astro.props;
+---
+<div class="l3-rangee" id={p.id}>
+	<div class="l3-case texte">
+		<h2 class="l3-titre">{p.titre}</h2>
+		{p.description && <p class="d" set:html={p.description} />}
+		{p.features && p.features.length > 0 && <ul class="l3-specs">{p.features.map((f) => <li><span set:html={f} /></li>)}</ul>}
+	</div>
+	<div class="l3-case actions">
+		<a class="l3-barre l3-bleu" href={p.ctaHref}><span class="l3-surtitre">{p.ctaText}</span><span aria-hidden="true">→</span></a>
+		{p.discordHref && <a class="l3-barre l3-barre--sombre" href={p.discordHref} target="_blank" rel="noopener noreferrer"><span class="l3-surtitre">{p.discordText}</span><span aria-hidden="true">→</span></a>}
+	</div>
+</div>
+<style>
+	.texte { --base: 460px; display: flex; flex-direction: column; gap: 16px; padding: clamp(40px, 5vw, 72px) var(--marge); }
+	h2 { font-size: clamp(40px, 4.6vw, 68px); }
+	.d { color: var(--texte-2); }
+	.actions { --base: 320px; display: flex; flex-direction: column; justify-content: flex-end; }
+	.actions .l3-barre + .l3-barre { border-top: 1px solid var(--ligne); }
+	.actions .l3-barre { padding-top: 28px; padding-bottom: 28px; }
+</style>

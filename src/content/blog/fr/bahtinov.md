@@ -16,7 +16,7 @@ seoKeywords: "masque bahtinov, mise au point télescope, focus mask impression 3
 category: "coulisses"
 ---
 
-**Voir la fiche produit :** <a class="button" href="/product/bahtinov/">Commander</a>
+**Commander :** <a class="button" href="mailto:la3emedim@gmail.com?subject=Commande%20masque%20de%20Bahtinov">Commander par mail</a>
 
 ## Le projet
 

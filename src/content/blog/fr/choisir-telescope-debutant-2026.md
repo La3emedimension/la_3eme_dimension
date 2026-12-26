@@ -70,7 +70,7 @@ On va comparer trois télescopes qui montrent exactement la même chose (même p
 
 ### Le Flextube Heritage 150P : le télescope "classique"
 
-<img src="/assets/flextube-heritage.jpg" alt="Skywatcher Flextube Heritage télescope">
+<!-- image à ajouter dans public/assets : <img src="/assets/flextube-heritage.jpg" alt="Skywatcher Flextube Heritage télescope"> -->
 
 C'est un modèle très vendu, recommandé partout sur les forums. Il a une bonne réputation et il n'est pas cher (~300-400€).
 
@@ -126,7 +126,7 @@ Le télescope arrive déjà monté dans un tube. Vous ne voyez pas ce qu'il y a 
 
 ### Le Bresser N 150/750 Messier Hexafoc EXOS-1 : le télescope "pour faire sérieux"
 
-<img src="/assets/bresser-messier.jpg" alt="Bresser Messier télescope avec monture équatoriale">
+<!-- image à ajouter dans public/assets : <img src="/assets/bresser-messier.jpg" alt="Bresser Messier télescope avec monture équatoriale"> -->
 
 C'est le télescope qu'on voit sur les forums avec des gens qui disent "c'est un vrai télescope". Il a une grosse monture qui fait pro (~400-500€).
 

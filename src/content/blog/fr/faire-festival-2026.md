@@ -10,7 +10,7 @@ seoKeywords: "Faire Festival Toulouse, RoseLab, événement fabrication, télesc
 category: "evenements"
 ---
 
-# La 3ème Dimension au Faire Festival 2026
+## La 3ème Dimension au Faire Festival 2026
 
 Du 28 au 30 mai 2026, le **Faire Festival** investit **La Cité, RoseLab** à Toulouse. Trois jours pour apprendre, créer, réparer et partager autour de la fabrication, du faire-soi-même et de l'économie circulaire.
 

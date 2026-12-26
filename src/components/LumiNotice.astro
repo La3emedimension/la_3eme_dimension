@@ -2,7 +2,13 @@
 // Page de la notice Lumi, partagée entre /lumi/ et /en/lumi/.
 // Les textes viennent de src/data/lumiNotice.ts.
 import { getCollection } from 'astro:content';
-import ProductLayout from '../layouts/ProductLayout.astro';
+import FicheLayout from '../layouts/FicheLayout.astro';
+import Tete from './fiche/Tete.astro';
+import Videos from './fiche/Videos.astro';
+import TexteImage from './fiche/TexteImage.astro';
+import Numeros from './fiche/Numeros.astro';
+import Presse from './fiche/Presse.astro';
+import Bandeau from './refonte/Bandeau.astro';
 import AssemblyTabs from './AssemblyTabs.astro';
 import ObservationGuide from './ObservationGuide.astro';
 import HowToObserve from './HowToObserve.astro';
@@ -75,7 +81,7 @@ const sections = [
 			locale
 		}
 	},
-	// Autres sections du produit (sans vidéos, galerie, specs, prix, avantages, avis, porte-filtre, Clef des Étoiles)
+	// Autres sections du produit (sans vidéos, galerie, specs, prix, avantages, avis, porte-filtre, Clef des Étoiles, presse, ce qu'on apprend)
 	...productConfig.sections.slice(2).filter(section =>
 		section.type !== 'video' &&
 		section.type !== 'gallery' &&
@@ -84,7 +90,9 @@ const sections = [
 		section.type !== 'features' &&
 		section.type !== 'reviews' &&
 		section.id !== 'section-filter' &&
-		section.id !== 'section-clef-etoiles'
+		section.id !== 'section-clef-etoiles' &&
+		section.id !== 'section-press' &&
+		section.id !== 'section-learn'
 	),
 	{ type: 'custom', id: 'section-starmap', customComponent: StarMap, data: { ...c.starMap, locale } },
 	{ type: 'custom', id: 'section-moonmap', customComponent: MoonMap, data: { ...c.moonMap, locale } },
@@ -105,25 +113,84 @@ const noticeConfig = {
 		.filter(section => section.id && c.nav[section.id])
 		.map(section => ({ id: section.id!, label: c.nav[section.id!] }))
 };
+const en = locale === 'en';
+const nav = noticeConfig.navigationItems.filter((n) => n.id !== 'section-hero');
+const modules = (html: string) => {
+	const items = [...html.matchAll(/<li>\s*<strong>(.*?)<\/strong>\s*:?\s*(.*?)<\/li>/gs)].map((m) => ({ titre: m[1], texte: m[2].replace(/^\s*:\s*/, '') }));
+	const ps = [...html.matchAll(/<p>(.*?)<\/p>/gs)].map((m) => m[1]);
+	return { items, avant: ps[0], apres: ps.slice(1) };
+};
+const titres: Record<string, string | undefined> = {
+	'section-starmap': c.starMap.title,
+	'section-moonmap': c.moonMap.title,
+};
 ---
 
-<ProductLayout {...noticeConfig} locale={locale} />
+<FicheLayout product={{ ...lumiProduct, data: noticeConfig }} locale={locale}>
+	<div class="notice-lumi">
+		<Tete
+			locale={locale}
+			couleur="rose"
+			logo={{ src: '/assets/refonte/logo-lumi.png', alt: 'Lumi', width: 1095, height: 579, largeur: 'min(100%, 230px)' }}
+			titre={c.hero.title}
+			sousTitre={c.hero.tagline}
+			texte={c.hero.description}
+			image={{ src: '/assets/refonte/lumi-detouree.webp', alt: en ? 'The assembled Lumi' : 'La Lumi montée', width: 959, height: 920, detoure: true }}
+			action={{ texte: c.nav['section-assembly-guide'] + ' ↓', href: '#section-assembly-guide' }}
+		/>
+		<div class="l3-rangee avert-rangee">
+			<p class="l3-case avert soleil" set:html={c.hero.warning} />
+			<p class="l3-case avert chaleur" set:html={c.hero.ecoWarning} />
+		</div>
+		<nav class="sommaire" aria-label={en ? 'In this guide' : 'Dans cette notice'}>
+			<ul>{nav.map((n) => <li><a href={`#${n.id}`}>{n.label}</a></li>)}</ul>
+		</nav>
 
-<div id="sn-card" style="display:none;position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;background:#0f0f0f;border:1px solid #4b5563;border-radius:1rem;padding:1.25rem 1.5rem;box-shadow:0 8px 32px rgba(0,0,0,0.4);max-width:280px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+		{sections.slice(1).map((section: any) => {
+			const id = section.id;
+			if (section.type === 'video') {
+				return <Videos id={id} titre={section.data.title} sousTitre={section.data.description} videos={[{ videoId: section.data.videoId, videoTitle: section.data.videoTitle }]} locale={locale} />;
+			}
+			if (id === 'section-learn') {
+				const m = modules(section.data.description ?? '');
+				return (
+					<section id={id}>
+						<TexteImage titre={section.data.title} texte={m.avant ? `<p>${m.avant}</p>` : ''} image={section.data.heroImage ? { ...section.data.heroImage, contenir: true } : undefined} />
+						<Numeros items={m.items} />
+						{m.apres.length > 0 && <p class="apres-modules" set:html={m.apres.join('<br>')} />}
+					</section>
+				);
+			}
+			if (id === 'section-press') {
+				return <Presse id={id} titre={section.data.title} intro={section.data.intro ?? section.data.description} items={section.data.items ?? []} locale={locale} />;
+			}
+			const Component = section.customComponent;
+			if (!Component) return null;
+			return (
+				<section id={id} class:list={['outil', `outil-${id}`]}>
+					<Component {...section.data} />
+				</section>
+			);
+		})}
+
+	</div>
+</FicheLayout>
+
+<div id="sn-card" style="display:none;position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;background:#111112;border:1px solid #4B4B52;border-top:6px solid #F78CB7;padding:1.25rem 1.5rem;box-shadow:0 8px 32px rgba(0,0,0,0.4);max-width:280px;">
   <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#9ca3af;margin-bottom:0.75rem;">{c.snCard.title}</div>
   <div style="margin-bottom:0.5rem;">
-    <div style="font-size:0.7rem;color:#555;margin-bottom:0.15rem;">{c.snCard.product}</div>
+    <div style="font-size:0.7rem;color:#9A9AA2;margin-bottom:0.15rem;">{c.snCard.product}</div>
     <div style="font-size:0.95rem;font-weight:600;color:#fff;">Lunette Lumi</div>
   </div>
   <div style="margin-bottom:0.5rem;">
-    <div style="font-size:0.7rem;color:#555;margin-bottom:0.15rem;">{c.snCard.serial}</div>
+    <div style="font-size:0.7rem;color:#9A9AA2;margin-bottom:0.15rem;">{c.snCard.serial}</div>
     <div id="sn-value" style="font-size:1rem;font-weight:700;font-family:monospace;color:#d1d5db;letter-spacing:0.1em;"></div>
   </div>
   <div id="sn-date-row" style="display:none;margin-bottom:0.5rem;">
-    <div style="font-size:0.7rem;color:#555;margin-bottom:0.15rem;">{c.snCard.date}</div>
+    <div style="font-size:0.7rem;color:#9A9AA2;margin-bottom:0.15rem;">{c.snCard.date}</div>
     <div id="sn-date" style="font-size:0.9rem;font-weight:500;color:#e2e8f0;"></div>
   </div>
-  <div style="margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid #1f1f1f;font-size:0.7rem;color:#444;">La 3ème Dimension — la3emedim.fr</div>
+  <div style="margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid #4B4B52;font-size:0.7rem;color:#9A9AA2;">La 3ème Dimension — la3emedim.fr</div>
 </div>
 
 <script is:inline>
@@ -144,196 +211,63 @@ const noticeConfig = {
 </script>
 
 <style>
-  /* Override accent colors with gray-700 for Lumi page */
-  :global(.accent-regular) {
-    background-color: var(--gray-700) !important;
-    color: white !important;
-  }
-
-  :global(a) {
-    color: var(--gray-300) !important;
-  }
-
-  :global(button),
-  :global(.btn),
-  :global(.button) {
-    background-color: var(--gray-700) !important;
-    color: white !important;
-    border-color: var(--gray-600) !important;
-  }
-
-  :global(button:hover),
-  :global(.btn:hover),
-  :global(.button:hover) {
-    background-color: var(--gray-600) !important;
-    border-color: var(--gray-500) !important;
-  }
-
-  /* Override specific component styles */
-  :global(.hero .cta-primary) {
-    background-color: var(--gray-700) !important;
-    color: white !important;
-  }
-
-  :global(.hero .cta-primary:hover) {
-    background-color: var(--gray-600) !important;
-  }
-
-  :global(.pricing-cta) {
-    background-color: var(--gray-700) !important;
-    color: white !important;
-  }
-
-  :global(.pricing-cta:hover) {
-    background-color: var(--gray-600) !important;
-  }
-
-  /* Additional button selectors */
-  :global(.cta-primary),
-  :global(.cta-secondary),
-  :global(.product-link),
-  :global(.boutique-link) {
-    background-color: var(--gray-700) !important;
-    color: white !important;
-    border-color: var(--gray-600) !important;
-  }
-
-  :global(.cta-primary:hover),
-  :global(.cta-secondary:hover),
-  :global(.product-link:hover),
-  :global(.boutique-link:hover) {
-    background-color: var(--gray-600) !important;
-    border-color: var(--gray-500) !important;
-  }
-
-  /* Feature badges/pills */
-  :global(.feature-badge),
-  :global(.pill) {
-    background-color: var(--gray-700) !important;
-    color: white !important;
-  }
-
-  /* Navigation active states */
-  :global(.nav-link.active) {
-    background-color: var(--gray-700) !important;
-    color: white !important;
-  }
-
-  /* Feature icons and highlights */
-  :global(.feature-icon) {
-    color: var(--gray-400) !important;
-  }
-
-  /* Any other accent-colored elements */
-  :global([style*="var(--accent-regular)"]) {
-    background-color: var(--gray-700) !important;
-    color: white !important;
-  }
-
-  /* Title override for hero (sauf le H1 affiché sous le logo) */
-  :global(.hero-product h1:not(.hero-heading--sub)) {
-    color: black !important;
-  }
-
-  /* Section filter title in gray */
-  :global(#section-filter h1),
-  :global(#section-filter h2),
-  :global(#section-filter .hero-product h1) {
-    color: var(--gray-100) !important;
-  }
-
-  /* Feature badges text in black */
-  :global(.feature-badge) {
-    background-color: var(--gray-700) !important;
-    color: black !important;
-  }
-
-  /* Navigation pills - white text when active */
-  :global(.nav-link.active) {
-    background: var(--gray-700) !important;
-    color: white !important;
-  }
-
-  /* Notice sur mobile : ni photo ni animation dans l'en-tête.
-     Ciblé via la section de montage : les styles de cette page peuvent aussi
-     être chargés sur la fiche produit Lumi, qui garde les siennes. */
-  @media (max-width: 760px) {
-    :global(body:has(#section-assembly-guide) #section-hero .hero-visual) {
-      display: none !important;
-    }
-  }
-
-  /* Hero image container - make it square */
-  :global(.hero-media) {
-    aspect-ratio: 1 / 1 !important;
-    overflow: hidden !important;
-    border-radius: 1rem !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    box-shadow: var(--shadow-xl) !important;
-  }
-
-  :global(.hero-image) {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    transform: scale(1.1) !important;
-  }
-
-  /* Quantum button styling */
-  :global(.quantum-button-container) {
-    margin-top: 1.5rem !important;
-    text-align: center !important;
-  }
-
-  :global(.quantum-button) {
-    display: inline-block !important;
-    background-color: var(--gray-700) !important;
-    color: white !important;
-    padding: 0.75rem 2rem !important;
-    border-radius: 0.5rem !important;
-    text-decoration: none !important;
-    font-weight: 600 !important;
-    font-size: 1rem !important;
-    transition: all 0.3s ease !important;
-    margin-left: 1rem !important;
-    border: 2px solid var(--gray-600) !important;
-  }
-
-  :global(.quantum-button:hover) {
-    background-color: var(--gray-600) !important;
-    border-color: var(--gray-500) !important;
-    transform: translateY(-2px) !important;
-  }
-
-  /* Light theme : forcer des gris foncés sur tous les boutons */
-  :global(.theme-light) :global(button),
-  :global(.theme-light) :global(.btn),
-  :global(.theme-light) :global(.button),
-  :global(.theme-light) :global(.cta-primary),
-  :global(.theme-light) :global(.cta-secondary),
-  :global(.theme-light) :global(.product-link),
-  :global(.theme-light) :global(.boutique-link),
-  :global(.theme-light) :global(.pricing-cta),
-  :global(.theme-light) :global(.quantum-button) {
-    background-color: #374151 !important;
-    color: white !important;
-    border-color: #1f2937 !important;
-  }
-
-  :global(.theme-light) :global(button:hover),
-  :global(.theme-light) :global(.btn:hover),
-  :global(.theme-light) :global(.button:hover),
-  :global(.theme-light) :global(.cta-primary:hover),
-  :global(.theme-light) :global(.cta-secondary:hover),
-  :global(.theme-light) :global(.product-link:hover),
-  :global(.theme-light) :global(.boutique-link:hover),
-  :global(.theme-light) :global(.pricing-cta:hover),
-  :global(.theme-light) :global(.quantum-button:hover) {
-    background-color: #1f2937 !important;
-    border-color: #111827 !important;
-  }
+	.avert-rangee .avert { --base: 420px; margin: 0; padding: 20px var(--marge); font-weight: 700; color: #FFFFFF; }
+	.soleil { background: var(--noir); border-left: 6px solid var(--jaune) !important; }
+	.chaleur { background: var(--noir); border-left: 6px solid var(--rose) !important; font-weight: 500 !important; color: var(--texte-2) !important; }
+	.sommaire { border-bottom: 1px solid var(--ligne); position: sticky; top: 0; z-index: 40; background: var(--fond); }
+	.sommaire ul { display: flex; gap: 4px 26px; overflow-x: auto; margin: 0; padding: 14px var(--marge); list-style: none; scrollbar-width: none; }
+	.sommaire a { color: #FFFFFF; font-weight: 700; white-space: nowrap; text-decoration: none; }
+	.sommaire a:hover { text-decoration: underline; }
+	.outil { border-bottom: 1px solid var(--ligne); }
+	.notice-lumi :global(section[id]) { scroll-margin-top: 56px; }
+	.apres-modules { padding: clamp(22px, 2.6vw, 36px) var(--marge); border-bottom: 1px solid var(--ligne); color: var(--texte-2); font-weight: 600; }
+	/* Composants de la notice (montage, gestes, objets, ressources) remis au style de la refonte */
+	.notice-lumi .outil :global(.wrapper) { max-width: none; width: 100%; margin: 0; padding: 0; }
+	.notice-lumi .outil :global(.animated), .notice-lumi .outil :global(.how-to-observe), .notice-lumi .outil :global(.observation-guide) { padding: 0; }
+	.notice-lumi .outil :global(.observation-guide::before) { display: none; }
+	.notice-lumi .outil :global(.observation-guide .wrapper) { gap: 0; }
+	.notice-lumi .outil :global(.section-header) {
+		max-width: none; margin: 0; text-align: left; color: var(--texte-3);
+		padding: clamp(56px, 7vw, 110px) var(--marge) clamp(24px, 3vw, 40px);
+		display: flex; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: flex-end; gap: 10px 28px;
+	}
+	.notice-lumi .outil :global(.section-header h2) { font-size: clamp(38px, 4.4vw, 64px); line-height: 0.95; letter-spacing: -0.045em; color: #FFFFFF; font-weight: 800; }
+	.notice-lumi .outil :global(.section-header p) { max-width: 34em; padding-bottom: 0.4em; font-size: 16px; }
+	.notice-lumi .outil :global(.mode-switch) { margin: 0 var(--marge) 0 auto; padding: 0; gap: 0; border-radius: 0; border: 1px solid var(--ligne); background: transparent; position: relative; top: clamp(56px, 7vw, 110px); float: right; z-index: 2; }
+	.notice-lumi .outil :global(.mode-switch button) { border-radius: 0 !important; padding: 10px 16px; font-weight: 800; }
+	.notice-lumi .outil :global(.mode-switch button[aria-pressed='true']) { background: #FFFFFF !important; color: var(--fond) !important; }
+	.notice-lumi .outil :global(.media) { border-radius: 0; }
+	.notice-lumi .outil :global(.assembly-tabs .media:not(.animation)) { background: #FFFFFF; }
+	.notice-lumi .outil :global(.text), .notice-lumi .outil :global(.observation-text) { color: var(--texte-2); }
+	.notice-lumi .outil :global(.kicker) { color: #FFFFFF; font-weight: 800; }
+	.notice-lumi .outil :global(.text h3), .notice-lumi .outil :global(.observation-text h3) { font-size: clamp(30px, 3vw, 44px); line-height: 1; letter-spacing: -0.035em; color: #FFFFFF; }
+	.notice-lumi .outil :global(.how-to-observe .kicker .num) { background: var(--rose); color: #FFFFFF; border-radius: 0; }
+	.notice-lumi .outil :global(.tips) { border: 0; border-left: 4px solid var(--jaune); border-radius: 0; background: var(--noir); }
+	.notice-lumi .outil :global(.tips-title) { color: var(--jaune); }
+	.notice-lumi .outil :global(.observation-text) { padding: clamp(28px, 3.4vw, 56px) var(--marge); }
+	.notice-lumi .outil :global(.observation-image img) { border-radius: 0; width: 100%; height: 100%; object-fit: cover; max-height: 560px; }
+	/* Ressources : 3 outils sur une rangée, puis les 2 liens communauté ; cases de même hauteur, bouton en bas */
+	.notice-lumi .outil :global(.resources-section) { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; max-width: none; margin: 0; padding: 0; border-top: 1px solid var(--ligne); }
+	.notice-lumi .outil :global(.ressource) {
+		grid-column: span var(--span, 2); margin: 0; box-shadow: 0 0 0 1px var(--ligne); background: transparent;
+		padding: clamp(28px, 3vw, 44px) var(--marge); text-align: left; display: flex; flex-direction: column; gap: 14px;
+	}
+	.notice-lumi .outil :global(.ressource-plus) { font-size: 15px; color: var(--texte-3) !important; }
+	.notice-lumi .outil :global(.ressource-lien) { margin-top: auto !important; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+	@media (max-width: 1000px) {
+		.notice-lumi .outil :global(.resources-section) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.notice-lumi .outil :global(.ressource) { grid-column: span 1; }
+		.notice-lumi .outil :global(.ressource.outil:nth-child(3)), .notice-lumi .outil :global(.ressource:last-child:nth-child(odd)) { grid-column: 1 / -1; }
+	}
+	@media (max-width: 640px) {
+		.notice-lumi .outil :global(.resources-section) { grid-template-columns: minmax(0, 1fr); }
+		.notice-lumi .outil :global(.ressource.outil:nth-child(3)), .notice-lumi .outil :global(.ressource:last-child:nth-child(odd)) { grid-column: auto; }
+	}
+	.notice-lumi .outil :global(.resources-section h3) { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.02; letter-spacing: -0.03em; color: #FFFFFF; margin: 0; }
+	.notice-lumi .outil :global(.resources-section p) { color: var(--texte-2); margin: 0; }
+	.notice-lumi .outil :global(.resources-section a) {
+		align-self: flex-start; border-radius: 0; border: 0; padding: 14px 18px; background: var(--noir) url('/assets/refonte/franges-noir.svg') center / cover;
+		color: #FFFFFF; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 14px; box-shadow: none; margin: 0; width: auto;
+	}
+	.notice-lumi .outil :global(.resources-section a:hover) { text-decoration: underline; transform: none; }
 </style>

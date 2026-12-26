@@ -10,7 +10,7 @@ seoKeywords: "Tautavel Astronomy Festival, Astrotavel, Lumi workshop, 3D printed
 category: "evenements"
 ---
 
-# La 3ème Dimension at the 19th Tautavel Astronomy Festival
+## La 3ème Dimension at the 19th Tautavel Astronomy Festival
 
 From **July 16 to 19**, Raphaël Labro and the **La 3ème Dimension** workshop will be at the **19th Tautavel Astronomy Festival**, organized by the [Astrotavel](https://www.facebook.com/astrotavel) association.
 

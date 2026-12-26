@@ -1,5 +1,6 @@
 ---
-import Icon from './Icon.astro';
+// Pied de page de la refonte (contact et grands réseaux sont dans le bloc Contact au-dessus) :
+// liens de l'atelier (Bento, CodePen, Itch.io, eBay), notices, mentions légales et Siret.
 import { useTranslations, localePath, type Locale } from '../i18n';
 
 interface Props {
@@ -9,79 +10,73 @@ interface Props {
 const { locale = 'fr' } = Astro.props;
 const t = useTranslations(locale);
 const currentYear = new Date().getFullYear();
+const en = locale === 'en';
+
+const reseaux = [
+	{ label: 'eBay', href: 'https://www.ebay.fr/sch/i.html?item=405328997493&rt=nc&_trksid=p4429486.m3561.l161211&_ssn=la3emedimension' },
+	{ label: 'Bento', href: 'https://bento.me/l3d' },
+	{ label: 'CodePen', href: 'https://codepen.io/Labro-Rapha-l' },
+	{ label: 'Itch.io', href: 'https://raphaellabro.itch.io/' },
+];
+
 ---
 
-<footer>
-	<div class="group">
-		<p>
-			{t.footer.tagline}
-			<Icon icon='la3emedim' size="1.2em" />
-		</p>
-		<p>&copy; {currentYear} {t.footer.copyright} | <a href={localePath('/legalmention/', locale)}>{t.footer.legalMention}</a></p>
+<footer class="pied">
+	<div class="bas">
+		<nav class="reseaux" aria-label={en ? 'Social networks and links' : 'Réseaux sociaux et liens'}>
+			{reseaux.map((r) => (
+				<a href={r.href} target="_blank" rel="noopener noreferrer">{r.label}</a>
+			))}
+		</nav>
+		<span>&copy; {currentYear} {t.footer.copyright}</span>
+		<span class="liens">
+			<a href={localePath('/lumi/', locale)}>{en ? 'Lumi guide' : 'Notice Lumi'}</a>
+			<a href={localePath('/smallest-notice/', locale)}>{en ? 'Smallest guide' : 'Notice Smallest'}</a>
+			<a href={localePath('/legalmention/', locale)}>{t.footer.legalMention}</a>
+		</span>
 	</div>
-	<p class="socials">
-		<a href="https://bento.me/l3d" target="_blank" rel="noopener noreferrer">Bento.me</a>
-		<a href="https://codepen.io/Labro-Rapha-l" target="_blank" rel="noopener noreferrer">CodePen</a>
-		<a href={localePath('/lumi/', locale)}>Lumi</a>
-		<a href="/smallest-notice/">SMALLEST</a>
-		<a href="https://raphaellabro.itch.io/" target="_blank" rel="noopener noreferrer">Itch.io</a>
-	</p>
 </footer>
 
 <!-- Stripe Buy Button Script -->
 <script async src="https://js.stripe.com/v3/buy-button.js"></script>
 <style>
-	footer {
-		display: flex;
-		flex-direction: column;
-		gap: 3rem;
+	.pied {
 		margin-top: auto;
-		padding: 3rem 2rem 3rem;
-		text-align: center;
-		color: var(--gray-400);
-		font-size: var(--text-sm);
+		color: var(--texte-3);
+		border-top: 1px solid var(--ligne);
 	}
 
-	footer a {
-		color: var(--gray-400);
-		text-decoration: 1px solid underline transparent;
-		text-underline-offset: 0.25em;
-		transition: text-decoration-color var(--theme-transition);
-	}
-
-	footer a:hover,
-	footer a:focus {
-		text-decoration-color: currentColor;
-	}
-
-	.group {
+	.bas {
 		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
-	}
-
-	.socials {
-		display: flex;
-		justify-content: center;
-		gap: 1rem;
 		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 4px 24px;
+		padding: 20px var(--marge);
 	}
 
-	@media (min-width: 50em) {
-		footer {
-			flex-direction: row;
-			justify-content: space-between;
-			padding: 2.5rem 5rem;
-		}
+	.reseaux {
+		flex: 1 0 100%;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 28px;
+		margin-bottom: 8px;
+	}
 
-		.group {
-			flex-direction: row;
-			gap: 1rem;
-			flex-wrap: wrap;
-		}
+	.reseaux a {
+		color: #FFFFFF;
+		font-weight: 700;
+		padding: 10px 0;
+	}
 
-		.socials {
-			justify-content: flex-end;
-		}
+	.liens {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 28px;
+		margin: -10px 0;
+	}
+
+	.liens a {
+		color: #FFFFFF;
+		padding: 10px 0;
 	}
 </style>

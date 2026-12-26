@@ -12,7 +12,7 @@ draft: false
 category: "astronomie"
 ---
 
-# L'impression 3D révolutionne l'astronomie amateur : Guide complet 2026
+## L'impression 3D révolutionne l'astronomie amateur : Guide complet 2026
 
 **En résumé : l'impression 3D permet aujourd'hui de fabriquer des télescopes complets** (structure, monture, porte-oculaire) en PETG chargé fibre de carbone, 30% plus léger que l'aluminium, pour un coût matière de 20 à 50€. Elle rend aussi accessibles la réparation et les accessoires sur mesure, autrefois hors de portée d'un amateur.
 

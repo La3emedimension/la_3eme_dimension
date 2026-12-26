@@ -1,0 +1,76 @@
+---
+// Mise en page des fiches produits de la refonte.
+// Reprend à l'identique le référencement de l'ancienne ProductLayout : titre, description,
+// mots-clés, image de partage, données structurées Product (avec avis et politique de retour)
+// et fil d'Ariane (données seules, non affiché).
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Lightbox from '../components/Lightbox.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { useTranslations, localePath, type Locale } from '../i18n';
+
+interface Props {
+	product: any;
+	locale: Locale;
+	hasAlternate?: boolean;
+	contact?: boolean;
+}
+
+const { product, locale, hasAlternate = true, contact = true } = Astro.props;
+const d = product.data;
+const t = useTranslations(locale);
+const sections: any[] = d.sections;
+const heroSection = sections.find((s) => s.type === 'hero');
+const productName = heroSection?.data?.title || 'Produit';
+
+const breadcrumbItems = [
+	{ label: locale === 'fr' ? 'Accueil' : 'Home', href: localePath('/', locale) },
+	{ label: locale === 'fr' ? 'Boutique' : 'Shop', href: localePath('/shop/', locale) },
+	{ label: productName, href: Astro.url.pathname },
+];
+
+const reviewsData = sections.find((s) => s.type === 'reviews')?.data;
+const reviewsSchemaFields = reviewsData?.reviews?.length ? {
+	aggregateRating: { '@type': 'AggregateRating', ratingValue: String(reviewsData.averageRating), reviewCount: String(reviewsData.totalReviews), bestRating: '5', worstRating: '1' },
+	review: reviewsData.reviews.map((r: any) => ({
+		'@type': 'Review',
+		author: { '@type': 'Person', name: r.author },
+		datePublished: r.date,
+		reviewRating: { '@type': 'Rating', ratingValue: String(r.rating), bestRating: '5', worstRating: '1' },
+		reviewBody: r.content,
+		name: r.title,
+	})),
+} : {};
+
+const merchantReturnPolicy = {
+	'@type': 'MerchantReturnPolicy',
+	applicableCountry: 'FR',
+	returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+	merchantReturnDays: 14,
+	returnMethod: 'https://schema.org/ReturnByMail',
+	returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
+	refundType: 'https://schema.org/FullRefund',
+};
+
+const sd = d.structuredData;
+const merged = sd ? { ...sd, ...reviewsSchemaFields, ...(sd.offers ? { offers: { ...sd.offers, hasMerchantReturnPolicy: merchantReturnPolicy } } : {}) } : sd;
+const finalStructuredData = merged ? { '@context': 'https://schema.org', ...merged } : undefined;
+---
+<BaseLayout
+	locale={locale}
+	title={d.seoTitle}
+	description={d.seoDescription}
+	keywords={d.seoKeywords}
+	ogImage={d.ogImage}
+	structuredData={finalStructuredData}
+	hasAlternate={hasAlternate}
+>
+	{import.meta.env.DEV && d.draft && <p class="brouillon">🚧 {t.product.draftBanner}</p>}
+	<Breadcrumbs items={breadcrumbItems} locale={locale} visible={false} />
+	<slot />
+	{contact && d.showContactCTA !== false && <ContactCTA locale={locale} />}
+	{d.showLightbox !== false && <Lightbox locale={locale} />}
+</BaseLayout>
+<style>
+	.brouillon { position: sticky; top: 0; z-index: 60; padding: 10px var(--marge); background: var(--jaune); color: var(--noir); font-weight: 700; text-align: center; }
+</style>

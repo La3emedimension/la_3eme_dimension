@@ -10,7 +10,7 @@ seoKeywords: "Nuit des Étoiles 2026, Cité de l'espace Toulouse, telescope work
 category: "evenements"
 ---
 
-# La 3ème Dimension at Nuit des Étoiles 2026, at the Cité de l'espace
+## La 3ème Dimension at Nuit des Étoiles 2026, at the Cité de l'espace
 
 On **Friday, August 7, 2026**, the Cité de l'espace in Toulouse opens its doors for an evening event for **Nuit des Étoiles** (Night of the Stars), organized by the French Astronomy Association around the theme *"From nights of stars to the night of the Star."* Sky watching, workshops, shows, and above all the **Perseids**, the most spectacular meteor shower of the year.
 

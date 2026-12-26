@@ -70,7 +70,7 @@
           "href": "https://buy.stripe.com/00waEZ3Vo2KT0jxaGM67S09"
         },
         "heroImage": {
-          "src": "/assets/Cheshire/chesh8.png",
+          "src": "/assets/Cheshire/chesh8.webp",
           "alt": "Principe de fonctionnement du Cheshire"
         }
       }
@@ -117,7 +117,7 @@
             "caption": "Décomposition des différents éléments"
           },
           {
-            "src": "/assets/Cheshire/chesh8.png",
+            "src": "/assets/Cheshire/chesh8.webp",
             "alt": "Principe de fonctionnement",
             "caption": "Explication visuelle du principe de collimation"
           },

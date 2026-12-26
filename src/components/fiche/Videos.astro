@@ -1,0 +1,56 @@
+---
+// Plusieurs vidéos côte à côte, chacune avec son titre.
+import Video from './Video.astro';
+import Bandeau from '../refonte/Bandeau.astro';
+import type { Locale } from '../../i18n';
+interface Props {
+	titre?: string;
+	sousTitre?: string;
+	videos: { videoId: string; videoTitle: string; titre?: string; description?: string; short?: boolean }[];
+	locale?: Locale;
+	id?: string;
+}
+const { titre, sousTitre, videos, locale = 'fr', id } = Astro.props;
+// Vidéos horizontales et verticales mêlées : mosaïque, les horizontales empilées à gauche, les verticales à droite sur toute la hauteur
+const larges = videos.filter((v) => !v.short);
+const courtes = videos.filter((v) => v.short);
+const mosaique = larges.length > 0 && courtes.length > 0;
+---
+<section id={id}>
+	{titre && <Bandeau titre={titre} sousTitre={sousTitre} />}
+	<div class:list={[mosaique ? 'mosaique' : 'l3-rangee']} style={mosaique ? `--n: ${courtes.length}; --l: ${larges.length}` : undefined}>
+		{(mosaique ? [...larges, ...courtes] : videos).map((v, i) => {
+			const titreLeg = v.titre ?? (mosaique && !v.short ? v.videoTitle : undefined);
+			return (
+				<div class:list={['l3-case', 'v', { court: v.short }]} style={mosaique && v.short ? `--col: ${i - larges.length + 2}` : undefined}>
+					<Video videoId={v.videoId} titre={v.videoTitle} locale={locale} vertical={v.short} />
+					{(titreLeg || v.description) && !v.short && (
+						<div class="leg">
+							{titreLeg && <h3 class="l3-titre">{titreLeg}</h3>}
+							{v.description && <p set:html={v.description} />}
+						</div>
+					)}
+				</div>
+			);
+		})}
+	</div>
+</section>
+<style>
+	.v { --base: 420px; flex-grow: 2; display: flex; flex-direction: column; }
+	.v.court { --base: 220px; flex-grow: 0.6; max-width: 420px; }
+	.leg { display: flex; flex-direction: column; gap: 8px; padding: 22px var(--marge) 28px; }
+	h3 { font-size: clamp(24px, 2vw, 30px); line-height: 1.05; }
+	p { color: var(--texte-2); }
+	.mosaique { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(var(--n), minmax(0, 1fr)); }
+	.mosaique .v { grid-column: 1; max-width: none; }
+	.mosaique .v.court { grid-column: var(--col); grid-row: 1 / span var(--l); }
+	.mosaique .v.court { position: relative; min-height: 320px; }
+	.mosaique .v.court :global(.yt) { position: absolute; inset: 0; aspect-ratio: auto; height: 100%; }
+	@media (max-width: 760px) {
+		.mosaique { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.mosaique .v { grid-column: 1 / -1; }
+		.mosaique .v.court { grid-column: auto; grid-row: auto; }
+		.mosaique .v.court { min-height: 0; }
+		.mosaique .v.court :global(.yt) { position: relative; inset: auto; aspect-ratio: 9 / 16; height: auto; }
+	}
+</style>

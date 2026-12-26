@@ -1,0 +1,35 @@
+---
+// Boutons de partage : copier le lien, email, WhatsApp.
+import type { Locale } from '../../i18n';
+interface Props { locale?: Locale; titre: string; libelle?: string }
+const { locale = 'fr', titre, libelle } = Astro.props;
+const en = locale === 'en';
+---
+<div class="partage" data-partage data-titre={titre} data-copie={en ? 'Link copied' : 'Lien copié'}>
+	<span class="l3-surtitre">{libelle ?? (en ? 'Share' : 'Partager')}</span>
+	<button type="button" data-p="copie">{en ? 'Copy the link' : 'Copier le lien'}</button>
+	<button type="button" data-p="mail">Email</button>
+	<button type="button" data-p="whatsapp">WhatsApp</button>
+	<span class="retour-partage" role="status" aria-live="polite"></span>
+</div>
+<style>
+	.partage { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; padding: 14px var(--marge); }
+	button { border: 0; background: transparent; color: #FFFFFF; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; padding: 8px 0; cursor: pointer; }
+	.retour-partage { color: var(--jaune); font-weight: 700; }
+</style>
+<script>
+	document.querySelectorAll<HTMLElement>('[data-partage]').forEach((z) => {
+		const titre = z.dataset.titre || document.title;
+		const retour = z.querySelector<HTMLElement>('.retour-partage')!;
+		z.querySelectorAll<HTMLButtonElement>('[data-p]').forEach((b) => b.addEventListener('click', async () => {
+			const url = location.href;
+			if (b.dataset.p === 'copie') {
+				try { await navigator.clipboard.writeText(url); retour.textContent = z.dataset.copie || ''; } catch {}
+			} else if (b.dataset.p === 'mail') {
+				location.href = `mailto:?subject=${encodeURIComponent(titre)}&body=${encodeURIComponent(url)}`;
+			} else {
+				window.open(`https://wa.me/?text=${encodeURIComponent(`${titre} ${url}`)}`, '_blank', 'noopener');
+			}
+		}));
+	});
+</script>

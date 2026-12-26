@@ -1,0 +1,40 @@
+---
+// Titre de section pleine largeur : grand titre et courte ligne en capitales.
+interface Props {
+	titre: string;
+	sousTitre?: string;
+	niveau?: 'h1' | 'h2';
+	id?: string;
+	/** sous-titre sous le titre plutôt qu'à côté */
+	empile?: boolean;
+	/** marges réduites */
+	compact?: boolean;
+}
+const { titre, sousTitre, niveau = 'h2', id, empile = false, compact = false } = Astro.props;
+const Titre = niveau;
+---
+<div class="l3-rangee" id={id}>
+	<div class="l3-case" style="--base: 100%">
+		<div class:list={['bandeau', { empile, compact }]}>
+			<Titre class="l3-titre">{titre}</Titre>
+			{sousTitre && <p class="l3-surtitre">{sousTitre}</p>}
+			<slot />
+		</div>
+	</div>
+</div>
+
+<style>
+	.bandeau {
+		position: relative;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 14px clamp(16px, 2vw, 28px);
+		padding: clamp(44px, 6.5vw, 96px) var(--marge);
+	}
+	.compact { padding-top: clamp(24px, 2.6vw, 40px); padding-bottom: clamp(20px, 2.2vw, 32px); }
+	.empile { flex-direction: column; align-items: flex-start; gap: 10px; }
+	.empile .l3-surtitre { max-width: 44em; }
+	.l3-titre { font-size: clamp(38px, 4.4vw, 64px); }
+	.l3-surtitre { color: #E6E6EA; max-width: 24em; }
+</style>

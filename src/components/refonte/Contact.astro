@@ -1,0 +1,82 @@
+---
+// Page contact (conception sur mesure et atelier), commune au français et à l'anglais.
+import type { Locale } from '../../i18n';
+import EntetePage from './EntetePage.astro';
+import Bandeau from './Bandeau.astro';
+import Atouts from '../fiche/Atouts.astro';
+import Numeros from '../fiche/Numeros.astro';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const en = locale === 'en';
+const t = en ? {
+	titre: 'Bring your projects to life', phrase: 'Custom design and 3D printing workshop', ecrire: 'Contact us', tel: '+33 7 60 85 38 70',
+	services: [
+		{ titre: 'Listening & Advice', texte: 'We take the time to analyze your needs to propose the most suitable solution for your project.' },
+		{ titre: 'Custom Design', texte: 'Precise and professional 3D modeling, from prototype to final part, adapted to your technical constraints.' },
+		{ titre: 'Production', texte: '3D printing with a wide range of materials and finishes for all types of projects.' },
+	],
+	expertise: 'Our expertise',
+	liste: [['Rapid prototyping', 'From idea to object in just a few days'], ['Technical parts', 'Precision and strength for your applications'], ['Small series', 'Production adapted to your volumes'], ['Astronomy', 'Specialized instruments and accessories'], ['Product design', 'Aesthetics and functionality']],
+	pourquoi: 'Why choose La 3ème dimension?',
+	pourquoiTexte: '<p>A dual technical and creative expertise acquired since 2016, at the service of your projects. From industrial design to design conception, we master the entire creation chain.</p><p><strong>Result:</strong> Functional, robust and refined parts, delivered on time.</p>',
+	comment: 'How does it work?',
+	etapes: [['Discussion', 'You present your project, needs and constraints'], ['Quote', 'We provide a detailed quote and timeline'], ['Design', '3D modeling with validation at each important step'], ['Production', 'Printing and finishing according to your specifications'], ['Delivery', 'Receive your parts, ready to use']],
+	exemples: 'Examples of our work', alt: 'Custom creation example',
+} : {
+	titre: 'Donnez vie à vos projets', phrase: 'Conception sur mesure et atelier d’impression 3D', ecrire: 'Nous contacter', tel: '07 60 85 38 70',
+	services: [
+		{ titre: 'Écoute et Conseil', texte: 'Nous prenons le temps d’analyser vos besoins pour proposer la solution la plus adaptée à votre projet.' },
+		{ titre: 'Conception sur mesure', texte: 'Modélisation 3D précise et professionnelle, du prototype à la pièce finale, adaptée à vos contraintes techniques.' },
+		{ titre: 'Production', texte: 'Impression 3D avec une gamme variée de matériaux et de finitions pour tous types de projets.' },
+	],
+	expertise: 'Notre expertise',
+	liste: [['Prototypage rapide', 'De l’idée à l’objet en quelques jours'], ['Pièces techniques', 'Précision et résistance pour vos applications'], ['Petites séries', 'Production adaptée à vos volumes'], ['Astronomie', 'Instruments et accessoires spécialisés'], ['Design produit', 'Esthétique et fonctionnalité']],
+	pourquoi: 'Pourquoi choisir La 3ème dimension ?',
+	pourquoiTexte: '<p>Une double compétence technique et créative acquise depuis 2016, au service de vos projets. Du dessin industriel à la conception design, nous maîtrisons toute la chaîne de création.</p><p><strong>Résultat :</strong> Des pièces fonctionnelles, robustes et soignées, livrées dans les délais.</p>',
+	comment: 'Comment ça marche ?',
+	etapes: [['Échange', 'Vous nous présentez votre projet, vos besoins et contraintes'], ['Devis', 'Nous établissons un devis détaillé et un délai de réalisation'], ['Conception', 'Modélisation 3D avec validation à chaque étape importante'], ['Production', 'Impression et finitions selon vos spécifications'], ['Livraison', 'Réception de vos pièces, prêtes à l’emploi']],
+	exemples: 'Exemples de nos réalisations', alt: 'Exemple de réalisation sur mesure',
+};
+const photos = [['surmesure1.jpg', 1], ['surmesure2.jpg', 2], ['surmesure3.jpg', 3], ['surmesure4.jpg', 4], ['surmesure5.jpg', 5], ['Surmesure6.jpg', 6], ['surmesure7.jpg', 7], ['surmesure8.jpg', 8], ['Surmesure10.jpg', 10]] as const;
+---
+<EntetePage titre={t.titre} texte={`<p>${t.phrase}</p>`} couleur="bleu" />
+<div class="l3-rangee actions">
+	<a class="l3-case l3-barre l3-rose" href="mailto:la3emedim@gmail.com"><span class="l3-surtitre">{t.ecrire}</span><span aria-hidden="true">→</span></a>
+	<a class="l3-case l3-barre l3-barre--sombre" href="tel:0760853870"><span class="l3-surtitre">{t.tel}</span><span aria-hidden="true">→</span></a>
+</div>
+<main>
+	<Atouts items={t.services} base="300px" />
+	<div class="l3-rangee">
+		<div class="l3-case expertise">
+			<h2 class="l3-titre">{t.expertise}</h2>
+			<ul class="l3-specs">{t.liste.map(([k, v]) => <li><span class="l3-val">{k}</span><span class="l3-cle">{v}</span></li>)}</ul>
+		</div>
+		<div class="l3-case l3-jaune pourquoi">
+			<h3 class="l3-titre">{t.pourquoi}</h3>
+			<div set:html={t.pourquoiTexte} />
+		</div>
+	</div>
+	<section>
+		<Bandeau titre={t.comment} />
+		<Numeros items={t.etapes.map(([titre, texte]) => ({ titre, texte }))} base="220px" />
+	</section>
+	<section>
+		<Bandeau titre={t.exemples} />
+		<div class="grille">
+			{photos.map(([f, n]) => <figure><img src={`/assets/${f}`} alt={`${t.alt} ${n}`} loading="lazy" class="lightbox-trigger" data-src={`/assets/${f}`} data-caption={`${t.alt} ${n}`} /></figure>)}
+		</div>
+	</section>
+</main>
+<style>
+	.actions .l3-barre { --base: 300px; padding-top: 24px; padding-bottom: 24px; }
+	.expertise { --base: 460px; display: flex; flex-direction: column; gap: 22px; padding: clamp(40px, 5vw, 76px) var(--marge); }
+	.expertise h2 { font-size: clamp(40px, 4.4vw, 64px); }
+	.expertise .l3-val { text-align: left; }
+	.expertise .l3-cle { text-align: right; }
+	.pourquoi { --base: 360px; display: flex; flex-direction: column; gap: 16px; padding: clamp(40px, 5vw, 76px) var(--marge); font-weight: 600; }
+	.pourquoi h3 { font-size: clamp(30px, 3vw, 44px); line-height: 1; }
+	.pourquoi :global(p + p) { margin-top: 0.7em; }
+	.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(380px, 45vw), 1fr)); gap: 1px; border-bottom: 1px solid var(--ligne); }
+	figure { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; box-shadow: 0 0 0 1px var(--ligne); }
+	img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; }
+</style>

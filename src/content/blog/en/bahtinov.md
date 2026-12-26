@@ -16,7 +16,7 @@ seoKeywords: "bahtinov mask, telescope focusing, 3d print focus mask, askar fra5
 category: "coulisses"
 ---
 
-**See the product page:** <a class="button" href="/en/product/bahtinov/">Order</a>
+**Order:** <a class="button" href="mailto:la3emedim@gmail.com?subject=Order%20Bahtinov%20mask">Order by email</a>
 
 ## The project
 

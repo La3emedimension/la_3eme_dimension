@@ -1,0 +1,480 @@
+---
+// Accueil de la refonte, commun au français et à l'anglais.
+// Haut de page : l'instrument, la couleur et l'ombre du titre changent selon la position
+// de la souris (gauche, centre, droite) ou au survol d'un nom ; au téléphone, un appui
+// sur le télescope passe au suivant.
+import { getLocalizedCollection } from '../../lib/collections';
+import { localePath, type Locale } from '../../i18n';
+import Bandeau from './Bandeau.astro';
+import Defilant from './Defilant.astro';
+import InstrumentRangee from './InstrumentRangee.astro';
+import VideoBoucle from './VideoBoucle.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const en = locale === 'en';
+const lien = (p: string) => localePath(p, locale);
+
+// Prix tirés des fiches produits, pour qu'ils restent à jour
+const produits = await getLocalizedCollection('products', locale);
+const prixDe = (slug: string) => {
+	const p = produits.find((x) => x.id === `${locale}/${slug}`);
+	const s = p?.data.sections.find((x) => x.type === 'pricing');
+	const brut = (s?.data?.price as string | undefined) ?? '';
+	return brut.replace(/\s*€/, ' €');
+};
+const prix = { lumi: prixDe('lumi'), smallest: prixDe('smallest'), picco: prixDe('picco') };
+
+const t = en ? {
+	h1: ['Experience', 'astronomy', 'differently'],
+	sous: 'Observe the sky, anywhere, anytime and simply.',
+	suivant: (n: string) => `${n}, show the next instrument`,
+	preco: 'pre-order 2027',
+	voir: 'Discover',
+	presse: 'As seen in the media',
+	presseTitre: 'As seen in the media:',
+	instruments: 'The instruments',
+	lumi: { titre: 'The educational telescope', texte: 'Each module fits only one way. Build it as a family, then point it at the Moon.', specs: [['Objective', '50 mm'], ['Focal length', '200 mm'], ['Magnification', '10×']] as [string, string][], action: 'Order' },
+	smallest: { titre: 'The most portable 150/750', texte: 'A full 150/750 that fits in airline cabin luggage and sets up without tools in 4 minutes.', specs: [['Mirror', '150 mm'], ['Focal length', '750 mm'], ['Weight', '4 kg']] as [string, string][], action: 'Discover' },
+	picco: { titre: 'The travel telescope', texte: 'A telescope to take everywhere, even onto a balcony. Still in development, out early 2027.', specs: [['Mirror', '114 mm'], ['Focal length', '450 mm'], ['Weight', '1.5 kg']] as [string, string][], action: 'Discover' },
+	partenaires: 'Partners',
+	labels: 'Labels',
+	partenairesSous: 'Clubs, workshops and festivals we work with',
+	videoLumi: 'The Lumi telescope, video',
+	videoSmallest: 'The Smallest telescope, video',
+	videoPicco: 'The Picco telescope, video',
+} : {
+	h1: ['Vivez', 'l’astronomie', 'autrement'],
+	sous: 'Observer le ciel, partout, tout le temps et simplement.',
+	suivant: (n: string) => `${n}, voir l’instrument suivant`,
+	preco: 'précommande 2027',
+	voir: 'Découvrir',
+	presse: 'Vu dans les médias',
+	presseTitre: 'Vu dans les médias\u00A0:',
+	instruments: 'Les instruments',
+	lumi: { titre: 'La lunette pédagogique', texte: 'Chaque module se place dans un seul sens. On la monte en famille, puis on la pointe vers la Lune.', specs: [['Objectif', '50 mm'], ['Focale', '200 mm'], ['Grossissement', '10 fois']] as [string, string][], action: 'Commander' },
+	smallest: { titre: 'Le 150/750 le plus transportable', texte: 'Un 150/750 complet qui tient en cabine d’avion et se monte sans outils en 4 minutes.', specs: [['Miroir', '150 mm'], ['Focale', '750 mm'], ['Poids', '4 kg']] as [string, string][], action: 'Découvrir' },
+	picco: { titre: 'Le télescope de voyage', texte: 'Un télescope à emporter partout, même sur un balcon. Encore en développement, il sort début 2027.', specs: [['Miroir', '114 mm'], ['Focale', '450 mm'], ['Poids', '1,5 kg']] as [string, string][], action: 'Découvrir' },
+	partenaires: 'Partenaires',
+	labels: 'Labels',
+	partenairesSous: 'Clubs, ateliers et festivals avec qui nous travaillons',
+	videoLumi: 'La lunette Lumi en vidéo',
+	videoSmallest: 'Le télescope Smallest en vidéo',
+	videoPicco: 'Le télescope Picco en vidéo',
+};
+
+const noms = ['Lumi', 'Smallest', 'Picco'];
+const ombres = ['var(--ombre-titre-bleue)', 'var(--ombre-titre-jaune)', 'var(--ombre-titre-bleue)'];
+
+// Presse : chaque titre mène à l'article du blog qui en parle
+const presse = [
+	{ nom: 'Science & Vie', href: '/blog/lumi-science-et-vie-1311-technofolies/', c: 'jaune' },
+	{ nom: 'Ciel & Espace', href: '/blog/test-lumi-ciel-et-espace/', c: 'bleu' },
+	{ nom: 'La Dépêche', href: '/blog/la-depeche-salon-made-in-france-2026/', c: 'rose' },
+	{ nom: 'Sud Radio', href: '/blog/sud-radio-cest-ca-la-france-mif-2026/', c: 'jaune' },
+	{ nom: 'RTS', href: '/blog/rts-telescope-nomade-impression-3d/', c: 'bleu' },
+	{ nom: 'Radio Totem', href: '/blog/radio-totem-salon-made-in-france-2026/', c: 'rose' },
+	{ nom: 'L’Opinion', href: '/blog/lopinion-portrait-la3edim/', c: 'jaune' },
+	{ nom: 'La Gazette du Midi', href: '/blog/gazette-du-midi-telescopes-imprimes-3d/', c: 'bleu' },
+];
+
+// Mêmes labels et liens que le pied de page, avec les logos officiels déjà présents dans /assets
+const labels = [
+	{ nom: en ? 'Made in France' : 'Fabriqué en France', href: 'https://www.entreprises.gouv.fr/fr/industrie/politique-industrielle/made-france', img: '/assets/fab_bloc_rvb.png', w: 827, h: 1122, blanc: true },
+	{ nom: 'La French Fab', href: 'https://www.lafrenchfab.fr/', img: '/assets/refonte/french-fab-blanc.png', w: 966, h: 966 },
+	{ nom: en ? 'Made in Occitanie' : 'Fabriqué en Occitanie', href: 'https://www.fabrique-en-occitanie.fr/', img: '/assets/LOGO-FAB-OCC-Q.png', w: 787, h: 787, blanc: true },
+];
+
+const partenaires = [
+	{ nom: 'La Clef des Étoiles', href: 'https://laclefdesetoiles.com/', img: '/assets/refonte/partenaires/laclef.png' },
+	{ nom: 'Neptunion 31', href: 'https://neptunion31.com/', img: '/assets/refonte/partenaires/neptunion31.png' },
+	{ nom: 'GAPRA', href: 'https://www.gapra.fr/', img: '/assets/refonte/partenaires/gapra.png' },
+	{ nom: 'Roselab', href: 'https://roselab.fab-manager.com/#!/', img: '/assets/refonte/partenaires/logo-roselab-noir.png' },
+	{ nom: 'Faire Festival', href: 'https://www.fairefestival.fr/', img: '/assets/refonte/partenaires/faire-festival.png' },
+	{ nom: 'Gallifrey Optics', href: 'http://gallifrey-optics.fr/', img: '/assets/refonte/partenaires/gallifreyoptics.png' },
+	{ nom: 'RGT Lab', href: 'https://rgt-lab.fr/', img: '/assets/refonte/partenaires/rgtlab.png' },
+	{ nom: 'Escale sous les étoiles', href: 'https://escalesouslesetoiles.fr/', img: '/assets/refonte/partenaires/escalesouslesetoiles.png' },
+	{ nom: '450 000 Années Lumière', href: 'https://www.afastronomie.fr/structures/450-000-annees-lumiere', img: '/assets/refonte/partenaires/logo450000.png' },
+	{ nom: 'Astro-Fr', href: 'https://www.astro-fr.fr/', img: '/assets/refonte/partenaires/afrlogo.png' },
+	{ nom: 'Bambu Lab', href: 'https://bambulab.com/fr-fr', img: '/assets/refonte/partenaires/bambulab.png' },
+	{ nom: 'Futur Fab', href: 'https://www.futurfab.fr/', img: '/assets/refonte/partenaires/futurfab.png' },
+	{ nom: 'Turing Express', href: 'https://turing-express.fr/', img: '/assets/refonte/partenaires/turing-express.png' },
+];
+---
+
+<div class="haut" data-accueil>
+	<header class="hero">
+		<div class="couche couche-photo" data-couche="1" aria-hidden="true">
+			<picture>
+				<source media="(max-width: 700px)" srcset="/assets/refonte/smallest-nuit-900.webp 900w, /assets/refonte/smallest-nuit.webp 1536w" sizes="100vw" />
+				<img src="/assets/refonte/smallest-nuit-large.webp" srcset="/assets/refonte/smallest-nuit-large-1300.webp 2660w, /assets/refonte/smallest-nuit-large.webp 5320w" sizes="100vw" alt="" width="5320" height="1400" loading="lazy" />
+			</picture>
+		</div>
+		<div class="couche couche-photo" data-couche="2" aria-hidden="true">
+			<picture>
+				<source media="(max-width: 700px)" srcset="/assets/refonte/picco-nuit-900.webp 900w, /assets/refonte/picco-nuit.webp 1800w" sizes="100vw" />
+				<img src="/assets/refonte/picco-nuit-large.webp" srcset="/assets/refonte/picco-nuit-large-1300.webp 2660w, /assets/refonte/picco-nuit-large.webp 5320w" sizes="100vw" alt="" width="5320" height="1400" loading="lazy" />
+			</picture>
+		</div>
+		<div class="couche couche-photo" data-couche="0" aria-hidden="true">
+			<picture>
+				<source media="(max-width: 700px)" srcset="/assets/refonte/lumi-pyrenees-900.webp 900w, /assets/refonte/lumi-pyrenees.webp 1800w" sizes="100vw" />
+				<img src="/assets/refonte/lumi-pyrenees-large.webp" srcset="/assets/refonte/lumi-pyrenees-large-1300.webp 2660w, /assets/refonte/lumi-pyrenees-large.webp 5320w" sizes="100vw" alt="" width="5320" height="1400" fetchpriority="high" />
+			</picture>
+		</div>
+		<div class="hero-contenu">
+			<div class="hero-texte">
+				<h1 class="l3-titre" data-titre style={`text-shadow: ${ombres[0]}`}>{t.h1[0]}<br />{t.h1[1]}<br />{t.h1[2]}</h1>
+				<p class="hero-sous">{t.sous}</p>
+			</div>
+			<div class="hero-tele">
+				<button type="button" class="tele-bouton" data-suivant aria-label={t.suivant(noms[0])}>
+				</button>
+			</div>
+		</div>
+	</header>
+	<div class="l3-rangee noms">
+		{[
+			{ c: 'rose', slug: 'lumi', nom: 'Lumi', ligne: t.lumi.titre, prix: prix.lumi, img: '/assets/refonte/lumi-detouree.webp' },
+			{ c: 'bleu', slug: 'smallest', nom: 'Smallest', ligne: t.smallest.titre, prix: prix.smallest, img: '/assets/refonte/smallest-detoure.webp' },
+			{ c: 'jaune', slug: 'picco', nom: 'Picco', ligne: t.picco.titre, prix: prix.picco, note: t.preco, img: '/assets/refonte/picco-detoure.webp' },
+		].map((n, i) => (
+			<a class:list={['l3-case', `l3-${n.c}`, 'nom']} href={lien(`/product/${n.slug}/`)} data-va={i}>
+				<img class:list={['nom-img', `nom-img-${n.slug}`]} src={n.img} alt="" loading="lazy" />
+				<span class="nom-texte">
+					<span class="l3-titre">{n.nom}</span>
+					<span class="ligne">{n.ligne}</span>
+				</span>
+				<span class="nom-pied">
+					<span class="l3-titre p">{n.prix}</span>
+					{n.note && <span class="note-prix">{n.note}</span>}
+					<span class="voir">{t.voir} →</span>
+				</span>
+			</a>
+		))}
+	</div>
+</div>
+
+<div class="presse-rangee">
+	<p class="presse-titre">{t.presseTitre}</p>
+	<Defilant label={t.presse} locale={locale} duree={45} class="presse">
+		{presse.map((p) => <a href={lien(p.href)} class={`presse-nom c-${p.c}`}>{p.nom}</a>)}
+	</Defilant>
+</div>
+
+<div class="l3-rangee labels">
+	<div class="l3-case labels-texte">
+		<span class="l3-titre">{t.labels}</span>
+	</div>
+	{labels.map((l) => (
+		<a class="l3-case label" href={l.href} target="_blank" rel="noopener noreferrer">
+			<img class:list={{ blanc: l.blanc }} src={l.img} alt={l.nom} width={l.w} height={l.h} loading="lazy" />
+		</a>
+	))}
+</div>
+
+<Bandeau titre={t.partenaires} sousTitre={t.partenairesSous} compact />
+<Defilant label={t.partenaires} locale={locale} duree={50} class="partenaires">
+	{partenaires.map((p) => <a href={p.href} target="_blank" rel="noopener noreferrer" class="partenaire"><img src={p.img} alt={p.nom} loading="lazy" /></a>)}
+</Defilant>
+
+<Bandeau titre={t.instruments} id="boutique" compact />
+
+<InstrumentRangee couleur="rose" id="lumi" logo={{ src: '/assets/refonte/logo-lumi.png', alt: 'Lumi', width: 1095, height: 579, largeur: '58%' }} titre={t.lumi.titre} texte={t.lumi.texte} specs={t.lumi.specs} prix={prix.lumi} action={t.lumi.action} href={lien('/product/lumi/')}>
+	<VideoBoucle slot="media" locale={locale} label={t.videoLumi} poster="/assets/Carroussel.jpg" sources={[{ src: '/assets/Carroussel.webm', type: 'video/webm; codecs="vp9"' }, { src: '/assets/Carroussel.mp4', type: 'video/mp4' }]} />
+</InstrumentRangee>
+<InstrumentRangee couleur="bleu" id="smallest" logo={{ src: '/assets/refonte/logo-smallest-jaune.png', alt: 'Smallest', width: 1059, height: 316, largeur: '74%' }} titre={t.smallest.titre} texte={t.smallest.texte} specs={t.smallest.specs} prix={prix.smallest} action={t.smallest.action} href={lien('/product/smallest/')}>
+	<VideoBoucle slot="media" locale={locale} label={t.videoSmallest} poster="/assets/carroussel2.jpg" sources={[{ src: '/assets/carroussel2.webm', type: 'video/webm; codecs="vp9"' }, { src: '/assets/carroussel2.mp4', type: 'video/mp4' }]} />
+</InstrumentRangee>
+<InstrumentRangee couleur="jaune" id="picco" logoTexte="Picco" titre={t.picco.titre} texte={t.picco.texte} specs={t.picco.specs} prix={prix.picco} action={t.picco.action} href={lien('/product/picco/')}>
+	<VideoBoucle slot="media" locale={locale} label={t.videoPicco} poster="/assets/Picco-web.jpg" sources={[{ src: '/assets/Picco-web.webm', type: 'video/webm; codecs="vp9"' }, { src: '/assets/Picco-web.mp4', type: 'video/mp4' }]} />
+</InstrumentRangee>
+
+
+<slot />
+
+
+<style>
+	.hero {
+		position: relative;
+		overflow: hidden;
+		border-bottom: 1px solid var(--ligne);
+		color: #FFFFFF;
+	}
+	.couche {
+		position: absolute;
+		inset: 0;
+		background-position: 70% center;
+		opacity: 0;
+	}
+	.couche[data-couche='0'] { opacity: 1; }
+	/* Lumi : la photo dans les Pyrénées sous les étoiles, la lunette à droite, le titre à gauche sur le ciel */
+	.couche-photo { background: #12203f; }
+	.couche-photo picture, .couche-photo img { display: block; width: 100%; height: 100%; }
+	.couche-photo img { object-fit: cover; object-position: 100% 60%; }
+	.couche-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 16, 40, 0.35) 0%, transparent 50%); }
+	/* la lunette est déjà dans la photo : on masque le détourage de la Lumi */
+	.t-lumi, .t-smallest, .t-picco { visibility: hidden; }
+	@media (max-width: 700px) { .couche-photo img { object-position: 70% 80%; } }
+	@media (prefers-reduced-motion: no-preference) {
+		.couche { transition: opacity .35s ease; }
+	}
+	.hero-contenu {
+		position: relative;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		/* 72 menu + 64 noms + 72 presse + 92 labels : le reste de l'écran pour le héros */
+		min-height: clamp(320px, calc(100svh - 394px), 600px);
+		padding: clamp(20px, 2.4vw, 36px) var(--marge);
+	}
+	.hero-texte {
+		flex: 1 1 540px;
+		min-width: 0;
+		position: relative;
+		z-index: 2;
+		pointer-events: none;
+		display: flex;
+		flex-direction: column;
+		gap: clamp(18px, 2vw, 28px);
+	}
+	h1 {
+		line-height: 0.86;
+		font-size: clamp(44px, min(6.2vw, 10svh), 96px);
+		white-space: nowrap;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		h1 { transition: text-shadow .35s ease; }
+	}
+	.hero-sous {
+		max-width: 26em;
+		font-size: clamp(17px, 1.5vw, 21px);
+		font-weight: 600;
+		text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 0 8px rgba(0, 0, 0, 0.25);
+	}
+	.hero-tele {
+		flex: 1 1 520px;
+		min-width: 0;
+		margin-left: min(0px, calc((760px - 100vw) * 0.17));
+	}
+	.tele-bouton {
+		display: block;
+		position: relative;
+		width: 100%;
+		max-width: min(760px, calc((100svh - 450px) * 959 / 920));
+		min-width: min(100%, 300px);
+		aspect-ratio: 959 / 920;
+		margin: 0 0 0 auto;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		cursor: pointer;
+	}
+	.tele {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		opacity: 0;
+		transform: translateX(5%) rotate(4deg);
+	}
+	.t-lumi { filter: drop-shadow(0 14px 22px rgba(120, 18, 70, 0.45)); opacity: 1; transform: none; }
+	/* Le Smallest est très allongé : on l'étale vers la gauche (dans le vide sous le titre) pour qu'il ait la même présence que la Lumi */
+	/* calé sur le bord droit, très large ; la hauteur suit l'image (736/1112) et reste centrée dans la case */
+	/* Zoom : le Smallest déborde à droite et en hauteur, on n'en voit qu'une partie, en grand */
+	.t-smallest { --l: min(84vw, calc((100svh - 400px) * 2.6)); left: auto; right: calc(63vw - var(--marge) - var(--l)); width: var(--l); max-width: none; height: auto; top: calc(-8% - 0.02 * var(--l)); }
+	@media (max-width: 700px) { .t-smallest { --l: 150vw; right: auto; left: 50%; margin-left: -56vw; top: -12%; } }
+	/* Même zoom pour la Lumi (oculaire et tube) et le Picco (cage du haut) */
+	.t-lumi { --l: min(76vw, calc((100svh - 400px) * 2.1)); left: auto; right: calc(63vw - var(--marge) - var(--l)); width: var(--l); max-width: none; height: auto; top: calc(-6% - 0.04 * var(--l)); }
+	.t-picco { --l: min(50vw, calc((100svh - 400px) * 1.3)); left: auto; right: calc(-4% + 8vw); width: var(--l); max-width: none; height: auto; top: calc(-1% - 0.05 * var(--l)); }
+	@media (max-width: 700px) {
+		.t-lumi { --l: 112vw; right: auto; left: 50%; margin-left: -50vw; top: -16%; }
+		.t-picco { --l: 80vw; right: -14vw; left: auto; margin-left: 0; top: -6%; }
+	}
+	@media (prefers-reduced-motion: reduce) {
+	}
+
+	/* Les trois instruments mis en valeur : nom, phrase, prix et petit visuel détouré */
+	.nom {
+		--base: 300px;
+		position: relative;
+		color: #FFFFFF;
+		text-decoration: none;
+		min-height: 118px;
+		padding: 16px var(--marge);
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 8px;
+	}
+	.nom-img {
+		position: absolute;
+		right: 4%;
+		top: 50%;
+		height: 90%;
+		width: auto;
+		max-width: 42%;
+		object-fit: contain;
+		translate: 0 -50%;
+		pointer-events: none;
+		filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.25));
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.nom-img { transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
+		.nom:hover .nom-img, .nom:focus-visible .nom-img { transform: rotate(-4deg) scale(1.06); }
+	}
+	/* Les instruments sortent de leur case par le haut, posés sur le bas : plus grands sans agrandir le bandeau */
+	.noms { position: relative; z-index: 3; }
+	.nom { overflow: visible; }
+	.nom-img { top: auto; bottom: 8px; translate: none; max-width: none; }
+	.nom-img-lumi { height: 118%; right: 6%; }
+	.nom-img-smallest { height: auto; width: 56%; right: 1%; bottom: 8px; }
+	.nom-img-picco { height: 124%; right: 8%; }
+	.nom-texte, .nom-pied { position: relative; z-index: 1; display: flex; flex-direction: column; }
+	.nom-pied { flex-direction: row; align-items: baseline; gap: 14px; }
+	.nom .l3-titre { font-size: clamp(30px, 2.6vw, 38px); line-height: 0.95; }
+	.ligne { font-weight: 700; font-size: 15px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); }
+	.nom .p { font-size: clamp(22px, 1.8vw, 26px); }
+	.note-prix { font-weight: 700; font-size: 14px; white-space: nowrap; margin-left: -6px; }
+	.nom .p { white-space: nowrap; }
+	.voir { font-weight: 700; white-space: nowrap; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; }
+	.nom:hover .voir { text-decoration: underline; text-decoration-thickness: 2px; }
+
+	/* Presse : « Vu dans la presse : » fixe à gauche, les noms défilent à droite */
+	.presse-rangee { display: flex; align-items: stretch; border-bottom: 1px solid var(--ligne); }
+	.presse-titre {
+		flex: none;
+		display: flex;
+		align-items: center;
+		margin: 0;
+		padding: 0 clamp(16px, 2vw, 28px) 0 var(--marge);
+		border-right: 1px solid var(--ligne);
+		color: #FFFFFF;
+		font-weight: 700;
+		font-size: clamp(15px, 1.25vw, 18px);
+		white-space: nowrap;
+	}
+	.presse-rangee :global(.presse) { flex: 1 1 auto; min-width: 0; border-bottom: 0; }
+	:global(.presse .presse-nom) {
+		display: block;
+		padding: clamp(16px, 1.6vw, 22px) clamp(13px, 1.7vw, 25px);
+		white-space: nowrap;
+		text-decoration: none;
+		font-family: var(--font-brand);
+		font-weight: 800;
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+		font-size: clamp(24px, 2.2vw, 32px);
+	}
+	:global(.presse .presse-nom:hover) { text-decoration: underline; text-decoration-thickness: 3px; }
+	:global(.presse .c-jaune) { color: var(--jaune); }
+	:global(.presse .c-bleu) { color: var(--bleu); }
+	:global(.presse .c-rose) { color: var(--rose); }
+
+	.labels-texte {
+		--base: 280px;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		padding: 14px var(--marge);
+	}
+	/* même titre que les bandeaux (« Instruments », « Ce soir »…) */
+	.labels-texte .l3-titre { font-size: clamp(38px, 4.4vw, 64px); }
+	.label {
+		--base: 120px;
+		flex-grow: 0;
+		display: grid;
+		place-items: center;
+		height: 92px;
+		padding: 10px 28px;
+	}
+	/* sur le gris foncé, les logos à texte sombre passent en blanc */
+	.label img.blanc { filter: brightness(0) invert(1); }
+	.label img { width: auto; height: 72px; max-width: 100%; object-fit: contain; }
+	/* Mobile : héros resserré, les trois noms sur une ligne, labels sans phrase, pour voir presse et labels à l'ouverture */
+	@media (max-width: 700px) {
+		.hero-contenu { min-height: 0; gap: 4px; padding-top: 18px; padding-bottom: 8px; }
+		.hero-tele { flex-basis: 100%; }
+		.tele-bouton { max-width: 180px; min-width: 0; margin: 0 auto; }
+		.nom { --base: 0px; min-height: 0; gap: 2px; padding: 10px 12px; }
+		.nom .l3-titre { font-size: 22px; }
+		.nom-img, .ligne, .voir { display: none; }
+		.nom-pied { flex-direction: column; gap: 0; }
+		.note-prix { margin-left: 0; font-size: 11px; white-space: normal; line-height: 1.2; }
+		.nom .p { font-size: 14px; }
+		.presse-titre { white-space: normal; width: 8em; font-size: 13px; line-height: 1.25; padding-right: 12px; }
+		.labels { flex-wrap: nowrap; }
+		.labels-texte { flex: 0 0 auto; padding: 0 12px 0 var(--marge); }
+		.labels-texte .l3-titre { font-size: 24px; }
+		.label { flex: 1 1 0; height: 76px; padding: 8px; }
+		.label img { height: 58px; }
+	}
+
+	/* Partenaires : logos passés en blanc, sur le gris foncé du site, séparés par les filets */
+	:global(.partenaires .partenaire) {
+		display: grid;
+		place-items: center;
+		width: clamp(150px, 13vw, 200px);
+		height: clamp(96px, 8vw, 120px);
+		padding: 18px 22px;
+		border-right: 1px solid var(--ligne);
+		opacity: 0.85;
+		transition: opacity .2s ease;
+	}
+	:global(.partenaires .partenaire:hover), :global(.partenaires .partenaire:focus-visible) { opacity: 1; }
+	:global(.partenaires .partenaire img) {
+		display: block;
+		width: auto;
+		height: auto;
+		max-width: 100%;
+		max-height: clamp(56px, 4.6vw, 76px);
+		object-fit: contain;
+	}
+</style>
+
+<script>
+	// Haut de l'accueil : choix de l'instrument (0 Lumi, 1 Smallest, 2 Picco)
+	const racine = document.querySelector<HTMLElement>('[data-accueil]');
+	if (racine) {
+		const noms = ['Lumi', 'Smallest', 'Picco'];
+		const ombres = ['var(--ombre-titre-bleue)', 'var(--ombre-titre-jaune)', 'var(--ombre-titre-bleue)'];
+		const titre = racine.querySelector<HTMLElement>('[data-titre]')!;
+		const bouton = racine.querySelector<HTMLButtonElement>('[data-suivant]')!;
+		const teles = [...racine.querySelectorAll<HTMLImageElement>('[data-tele]')];
+		const couches = [...racine.querySelectorAll<HTMLElement>('[data-couche]')];
+		const libelle = bouton.getAttribute('aria-label')!.replace(noms[0], '%');
+		let choix = 0;
+		let souris = false;
+
+		const aller = (i: number) => {
+			if (i === choix) return;
+			choix = i;
+			teles.forEach((img) => {
+				const n = Number(img.dataset.tele);
+				img.style.opacity = n === i ? '1' : '0';
+				img.style.transform = n === i ? 'none' : (n < i ? 'translateX(-5%) rotate(-4deg)' : 'translateX(5%) rotate(4deg)');
+				img.setAttribute('aria-hidden', n === i ? 'false' : 'true');
+			});
+			couches.forEach((c) => { c.style.opacity = Number(c.dataset.couche) === i ? '1' : '0'; });
+			titre.style.textShadow = ombres[i];
+			bouton.setAttribute('aria-label', libelle.replace('%', noms[i]));
+		};
+
+		racine.addEventListener('pointermove', (e) => {
+			if (e.pointerType !== 'mouse') return;
+			souris = true;
+			const b = racine.getBoundingClientRect();
+			aller(Math.max(0, Math.min(2, Math.floor((e.clientX - b.left) / b.width * 3))));
+		});
+		racine.addEventListener('pointerdown', (e) => { souris = e.pointerType === 'mouse'; });
+		// Au doigt ou au clavier, le bouton passe à l'instrument suivant
+		bouton.addEventListener('click', (e) => { if (!souris || e.detail === 0) aller((choix + 1) % 3); });
+		racine.querySelectorAll<HTMLElement>('[data-va]').forEach((a) => {
+			const i = Number(a.dataset.va);
+			a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') aller(i); });
+			a.addEventListener('focus', () => aller(i));
+		});
+	}
+</script>

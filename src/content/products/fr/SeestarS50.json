@@ -51,7 +51,7 @@
           { "icon": "terminal-window", "text": "facile d'utilisation" }
         ],
         "primaryCta": { "text": "Me contacter", "href": "mailto:la3emedim@gmail.com" },
-        "heroImage": { "src": "/assets/seestars50.png", "alt": "Seestar équipé d'un pare lumière et d'un capuchon" },
+        "heroImage": { "src": "/assets/seestars50.webp", "alt": "Seestar équipé d'un pare lumière et d'un capuchon" },
         "afterCtaNote": "Chaque pièce étant fabriquée artisanalement, il faut prévoir environ 7 jours pour la conception, auxquels s'ajoute le délai d'envoi."
       }
     },

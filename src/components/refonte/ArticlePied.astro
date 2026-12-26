@@ -1,0 +1,17 @@
+---
+// Pied d'un article : retour à la liste.
+import { localePath, type Locale } from '../../i18n';
+interface Props { locale: Locale; titre: string }
+const { locale } = Astro.props;
+const en = locale === 'en';
+---
+<div class="l3-rangee article-pied">
+	<a class="l3-case l3-barre l3-barre--sombre" href={localePath('/blog/', locale)}>
+		<span class="l3-surtitre">← {en ? 'All articles' : 'Tous les articles'}</span>
+	</a>
+</div>
+
+<style>
+	.article-pied { margin-top: clamp(48px, 6vw, 96px); border-top: 1px solid var(--ligne); }
+	.l3-barre { --base: 300px; width: auto; }
+</style>

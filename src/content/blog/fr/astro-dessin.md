@@ -13,7 +13,7 @@ seoKeywords: "astro-dessin, dessin astronomique, observation télescope, croquis
 category: "pedagogie"
 ---
 
-# Qu'est-ce que l'astro dessin ?
+## Qu'est-ce que l'astro dessin ?
 
 C'est une pratique qui combine l'observation et l'art du dessin. Cette discipline consiste à représenter sur papier ce que l'on observe avec un télescope ou une lunette.
 
@@ -38,19 +38,18 @@ Je voulais par ces portrait vous présenter des personnes qui m'ont inspirées d
 <div style="text-align: center; padding: 2rem; background: var(--gray-900); border-radius: 1rem; border: 1px solid var(--gray-800);">
 <h3 style="color: var(--accent-regular); margin-bottom: 1rem;">Caroline</h3>
 <p style="margin-bottom: 1.5rem; color: var(--gray-300);">De la team observation visuelle et manuelle</p>
-<a href="/blog/portrait-caro" style="display: inline-flex; align-items: center; justify-content: center; background-color: var(--accent-regular); color: white; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600; transition: all 0.3s ease;">Découvrir son portrait</a>
 </div>
 
 <div style="text-align: center; padding: 2rem; background: var(--gray-900); border-radius: 1rem; border: 1px solid var(--gray-800);">
 <h3 style="color: var(--accent-regular); margin-bottom: 1rem;">Florian Rabiller</h3>
 <p style="margin-bottom: 1.5rem; color: var(--gray-300);">Qui déssine avec les télescope qu'il a construit</p>
-<a href="/blog/portrait-webb" style="display: inline-flex; align-items: center; justify-content: center; background-color: var(--accent-regular); color: white; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600; transition: all 0.3s ease;">Découvrir son portrait</a>
+<a href="/portraits/webb/" style="display: inline-flex; align-items: center; justify-content: center; background-color: var(--accent-regular); color: white; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600; transition: all 0.3s ease;">Découvrir son portrait</a>
 </div>
 
 <div style="text-align: center; padding: 2rem; background: var(--gray-900); border-radius: 1rem; border: 1px solid var(--gray-800);">
 <h3 style="color: var(--accent-regular); margin-bottom: 1rem;">Serge Vieillard</h3>
 <p style="margin-bottom: 1.5rem; color: var(--gray-300);">Un des auteurs de "Astrodessin" l'une des bibles du dessin astronomique</p>
-<a href="/blog/portrait-trouvelot" style="display: inline-flex; align-items: center; justify-content: center; background-color: var(--accent-regular); color: white; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600; transition: all 0.3s ease;">Découvrir son portrait</a>
+<a href="/portraits/trouvelot/" style="display: inline-flex; align-items: center; justify-content: center; background-color: var(--accent-regular); color: white; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600; transition: all 0.3s ease;">Découvrir son portrait</a>
 </div>
 
 </div>

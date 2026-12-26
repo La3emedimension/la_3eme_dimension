@@ -1,0 +1,26 @@
+---
+// Photo pleine largeur avec une grande phrase posée dessus.
+interface Props { src: string; alt: string; phrase: string; position?: string }
+const { src, alt, phrase, position = 'center' } = Astro.props;
+---
+<figure class="grande l3-rangee">
+	<div class="l3-case" style="--base: 100%">
+		<img src={src} alt={alt} loading="lazy" style={`object-position: ${position}`} />
+		<figcaption class="l3-titre">{phrase}</figcaption>
+	</div>
+</figure>
+<style>
+	.grande { margin: 0; }
+	.l3-case { min-height: clamp(420px, 44vw, 680px); display: flex; align-items: flex-end; }
+	img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+	.l3-case::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(17, 17, 18, 0.75), rgba(17, 17, 18, 0) 55%); }
+	figcaption {
+		position: relative;
+		z-index: 1;
+		max-width: 15em;
+		padding: var(--marge);
+		font-size: clamp(38px, 4.6vw, 68px);
+		line-height: 0.98;
+		text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+	}
+</style>

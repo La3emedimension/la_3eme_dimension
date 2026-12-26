@@ -16,7 +16,7 @@ seoKeywords: "collimation knobs, newton telescope screws, dobson collimation, pr
 category: "coulisses"
 ---
 
-**See the product page:** <a class="button" href="/en/product/vis-collimation/">Order</a>
+**Order:** <a class="button" href="mailto:la3emedim@gmail.com?subject=Order%20collimation%20screws">Order by email</a>
 
 ## The project
 

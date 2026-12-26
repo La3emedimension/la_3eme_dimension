@@ -1,8 +1,7 @@
 ---
-import Icon from './Icon.astro';
-import ThemeToggle from './ThemeToggle.astro';
+// En-tête de la refonte : logo blanc à gauche, liens et bascule FR/EN à droite,
+// sur deux blocs séparés par un trait. Les réseaux sociaux sont dans le pied de page.
 import LanguageSelector from './LanguageSelector.astro';
-import type { iconPaths } from './IconPaths';
 import { useTranslations, localePath, type Locale } from '../i18n';
 
 interface Props {
@@ -18,419 +17,73 @@ const textLinks: { label: string; href: string }[] = [
 	{ label: t.nav.about, href: localePath('/about/', locale) },
 ];
 
-const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[] = [
-	{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/rapha%C3%ABl-labro-204894370/', icon: 'linkedin' },
-	{ label: 'Instagram', href: 'https://www.instagram.com/la_3eme_dimension/', icon: 'Instagram-logo' },
-	{ label: 'Facebook', href: 'https://www.facebook.com/la3emedim/', icon: 'facebook-logo' },
-	{ label: 'YouTube', href: 'https://www.youtube.com/channel/UCeeuKiTJ7Y2KX58V1a7dmUA', icon: 'youtube-logo' },
-	{ label: 'Printables', href: 'https://www.printables.com/@La3emedimens_2102135', icon: 'printables-logo' },
-	{ label: 'Store', href: 'https://www.ebay.fr/sch/i.html?item=405328997493&rt=nc&_trksid=p4429486.m3561.l161211&_ssn=la3emedimension', icon: 'Store-logo' },
-];
-
 function isActivePath(href: string): boolean {
 	const path = Astro.url.pathname;
-	const rootPath = localePath('/', locale);
-	if (href === rootPath) {
-		return path === href;
-	}
 	return path === href || path.startsWith(href);
 }
 ---
-<nav>
-	<div class="menu-header">
-		<a href={localePath('/', locale)} class="site-title" aria-label="La 3ème dimension">
-			<span class="site-title-top" aria-hidden="true">La 3ème</span><span class="site-title-bottom" aria-hidden="true"><svg class="site-title-logo" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 502.07 559.34"><g id="Calque_1-2"><path d="M501.96,104.62c.08-1.52.11-3.01.11-4.52,0-55.29-44.83-100.1-100.13-100.1s-100.1,44.81-100.1,100.1c0,1.32.03,2.65.08,3.97h-.08v355.17c0,55.29,44.81,100.1,100.1,100.1s100.13-44.81,100.13-100.1c0-1.52-.03-3.01-.11-4.52V104.62ZM402.15,526.2c-33.78,0-61.17-27.39-61.17-61.17s27.39-61.17,61.17-61.17c21.45,0,40.32,11.04,51.24,27.75,6.28,9.61,9.93,21.09,9.93,33.42,0,33.78-27.39,61.17-61.17,61.17Z"/><circle cx="137.06" cy="416.74" r="137.06"/></g></svg>imension</span>
+<header class="entete l3-rangee">
+	<div class="l3-case case-logo">
+		<a href={localePath('/', locale)} class="logo" aria-label={locale === 'en' ? 'La 3ème Dimension, home' : 'La 3ème Dimension, accueil'}>
+			<img src="/assets/refonte/logo-la3emedimension.png" alt="La 3ème Dimension" width="168" height="38" />
 		</a>
-		<menu-button>
-			<template>
-				<button class="menu-button" aria-expanded="false">
-					<span class="sr-only">Menu</span>
-					<Icon icon="list" />
-				</button>
-			</template>
-		</menu-button>
 	</div>
-	<noscript>
-		<ul class="nav-items">
-			{
-				textLinks.map(({ label, href }) => (
-					<li>
-						<a
-							aria-current={isActivePath(href) ? 'page' : undefined}
-							class:list={['link', { active: isActivePath(href) }]}
-							href={href}
-						>
-							{label}
-						</a>
-					</li>
-				))
-			}
-		</ul>
-	</noscript>
-	<noscript>
-		<div class="menu-footer">
-			<div class="socials">
-				{
-					iconLinks.map(({ href, icon, label }) => (
-						<a href={href} class="social">
-							<span class="sr-only">{label}</span>
-							<Icon icon={icon} />
-						</a>
-					))
-				}
-			</div>
-		</div>
-	</noscript>
-	<div id="menu-content" hidden>
-		<ul class="nav-items">
-			{
-				textLinks.map(({ label, href }) => (
-					<li>
-						<a
-							aria-current={isActivePath(href) ? 'page' : undefined}
-							class:list={['link', { active: isActivePath(href) }]}
-							href={href}
-						>
-							{label}
-						</a>
-					</li>
-				))
-			}
-		</ul>
-		<div class="menu-footer">
-			<div class="socials">
-				{
-					iconLinks.map(({ href, icon, label }) => (
-						<a href={href} class="social">
-							<span class="sr-only">{label}</span>
-							<Icon icon={icon} />
-						</a>
-					))
-				}
-			</div>
-
-			<div class="controls">
-				<LanguageSelector locale={locale} />
-			</div>
-		</div>
+	<div class="l3-case case-liens">
+		<nav aria-label={locale === 'en' ? 'Main navigation' : 'Navigation principale'}>
+			{textLinks.map(({ label, href }) => (
+				<a href={href} aria-current={isActivePath(href) ? 'page' : undefined}>{label}</a>
+			))}
+			<LanguageSelector locale={locale} />
+		</nav>
 	</div>
-</nav>
-
-<script>
-	class MenuButton extends HTMLElement {
-		constructor() {
-			super();
-
-			// Inject menu toggle button when JS runs.
-			this.appendChild(this.querySelector('template')!.content.cloneNode(true));
-			const btn = this.querySelector('button')!;
-
-			// Hide menu (shown by default to support no-JS browsers).
-			const menu = document.getElementById('menu-content')!;
-			menu.hidden = true;
-			// Add "menu-content" class in JS to avoid covering content in non-JS browsers.
-			menu.classList.add('menu-content');
-
-			/** Set whether the menu is currently expanded or collapsed. */
-			const setExpanded = (expand: boolean) => {
-				btn.setAttribute('aria-expanded', expand ? 'true' : 'false');
-				menu.hidden = !expand;
-			};
-
-			// Toggle menu visibility when the menu button is clicked.
-			btn.addEventListener('click', (e) => {
-				e.preventDefault();
-				setExpanded(menu.hidden);
-			});
-
-			// Close menu when clicking outside
-			document.addEventListener('click', (e) => {
-				if (!this.contains(e.target as Node) && !menu.hidden) {
-					setExpanded(false);
-				}
-			});
-
-			// Hide menu button for large screens.
-			const handleViewports = (e: MediaQueryList | MediaQueryListEvent) => {
-				setExpanded(false);
-				btn.hidden = e.matches;
-			};
-			const mediaQueries = window.matchMedia('(min-width: 50em)');
-			handleViewports(mediaQueries);
-			mediaQueries.addEventListener('change', handleViewports);
-		}
-	}
-	customElements.define('menu-button', MenuButton);
-
-</script>
+</header>
 
 <style>
-	nav {
-		z-index: 9999;
+	.entete {
 		position: relative;
-		font-family: var(--font-brand);
-		font-weight: 500;
+		z-index: 50;
+		background: var(--fond);
 	}
 
-	.menu-header {
-		display: flex;
-		justify-content: space-between;
-		gap: 1rem;
-		padding: 1.5rem 1.5rem 0.75rem;
-	}
+	/* Pas de séparateur entre le logo et les liens : seule la ligne du bas reste */
+	.entete { gap: 0; }
+	.entete .l3-case { box-shadow: none; }
+	.case-logo { --base: 150px; }
+	.case-liens { --base: 260px; }
 
-	/* Logotype : « La 3ème » sur la 1re ligne, « imension » sur la 2e ;
-	   le logo remplace le « d » : son rond passe sous la fin de « La 3ème »,
-	   sa barre dépasse au-dessus de la 1re ligne. Cotes relevées sur la maquette. */
-	.site-title {
-		display: grid;
-		grid-template-columns: auto auto;
-		align-self: center;
-		line-height: 1.14;
-		white-space: nowrap;
-		color: var(--gray-0);
-		text-decoration: none;
-		font-weight: 700;
-	}
-
-	.site-title-top {
-		grid-row: 1;
-		grid-column: 1;
-	}
-
-	.site-title-bottom {
-		grid-row: 2;
-		grid-column: 2;
-	}
-
-	.site-title-logo {
-		height: 2.235em;
-		width: auto;
-		vertical-align: -0.157em;
-		/* la marge haute négative empêche le logo d'agrandir la 2e ligne */
-		margin: -1.3em 0.275em 0 -0.9em;
-	}
-
-	.menu-button {
-		position: relative;
-		display: flex;
-		border: none;
-		border-radius: 999rem;
-		padding: 0.5rem;
-		font-size: 1.5rem;
-		color: var(--gray-300);
-		background: rgba(255, 255, 255, 0.12);
-		-webkit-backdrop-filter: blur(14px) saturate(180%);
-		backdrop-filter: blur(14px) saturate(180%);
-		box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
-	}
-
-	.menu-button[aria-expanded='true'] {
-		color: var(--gray-0);
-		background: var(--gray-999_40);
-	}
-
-	.menu-button[hidden] {
-		display: none;
-	}
-
-	/* .menu-button::before removed to match other sections */
-
-	.menu-content {
-		position: absolute;
-		left: 0;
-		right: 0;
-		top: 100%;
-		z-index: 1000;
-	}
-
-	.nav-items {
-		margin: 0;
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-		font-size: var(--text-md);
-		line-height: 1.2;
-		list-style: none;
-		padding: 2rem;
-		background-color: var(--gray-999);
-		background: var(--glass-sheen), var(--glass-tint-strong);
-		-webkit-backdrop-filter: blur(20px) saturate(180%);
-		backdrop-filter: blur(20px) saturate(180%);
-		border-bottom: none;
-	}
-
-	.link {
-		display: inline-block;
-		color: var(--gray-300);
-		text-decoration: none;
-	}
-
-	.link.active {
-		color: #000000;
-		background-color: #e5e5ea;
-		padding: 0.5rem 1rem;
-		border-radius: 999rem;
-	}
-
-	.menu-footer {
-		--icon-size: var(--text-xl);
-		--icon-padding: 0.5rem;
-
-		display: flex;
-		justify-content: space-between;
-		gap: 0.75rem;
-		padding: 1.5rem 2rem 1.5rem 1.5rem;
-		background-color: var(--gray-999_40);
-		border-radius: 0 0 0.75rem 0.75rem;
-		box-shadow: var(--shadow-lg);
-	}
-
-	.socials {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.625rem;
-		font-size: var(--icon-size);
-	}
-
-	.social {
-		display: flex;
-		padding: var(--icon-padding);
-		text-decoration: none;
-		color: var(--accent-dark);
-		transition: color var(--theme-transition);
-	}
-
-	.social:hover,
-	.social:focus {
-		color: var(--accent-text-over);
-	}
-
-	.controls {
+	.logo {
 		display: flex;
 		align-items: center;
-		gap: 0.5rem;
-		height: calc(var(--icon-size) + 2 * var(--icon-padding));
+		height: 72px;
+		padding-left: var(--marge);
 	}
 
-	@media (min-width: 50em) {
-		nav {
-			display: grid;
-			grid-template-columns: 1fr auto 1fr;
-			align-items: center;
-			padding: 2.5rem 5rem 1.25rem;
-			gap: 1rem;
-		}
-
-		.menu-header {
-			padding: 0;
-		}
-
-		.site-title {
-			font-size: var(--text-lg);
-		}
-
-		.menu-content {
-			display: contents;
-		}
-
-		.nav-items {
-			position: relative;
-			flex-direction: row;
-			font-size: var(--text-sm);
-			border-radius: 999rem;
-			border: none;
-			padding: 0.5rem 0.5625rem;
-			background-color: rgba(255, 255, 255, 0.12);
-			-webkit-backdrop-filter: blur(14px) saturate(180%);
-			backdrop-filter: blur(14px) saturate(180%);
-			box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
-		}
-
-		/* .nav-items::before removed to match Skills.astro styling */
-
-		.link {
-			padding: 0.5rem 1rem;
-			border-radius: 999rem;
-			font-weight: 600;
-			transition:
-				color var(--theme-transition),
-				background-color var(--theme-transition);
-		}
-
-		.link:hover,
-		.link:focus {
-			color: #1a1a1a;
-			background-color: var(--accent-subtle-overlay);
-			background: var(--glass-sheen-strong), color-mix(in srgb, var(--accent-subtle-overlay) 70%, transparent);
-			-webkit-backdrop-filter: blur(10px) saturate(160%);
-			backdrop-filter: blur(10px) saturate(160%);
-			box-shadow: none;
-		}
-
-		li:nth-child(1) .link:hover,
-		li:nth-child(1) .link:focus {
-			background-color: #FF69B4;
-			background: var(--glass-sheen-strong), color-mix(in srgb, #FF69B4 70%, transparent);
-		}
-
-		li:nth-child(2) .link:hover,
-		li:nth-child(2) .link:focus {
-			background-color: var(--accent-regular);
-			background: var(--glass-sheen-strong), color-mix(in srgb, var(--accent-regular) 70%, transparent);
-		}
-
-		li:nth-child(3) .link:hover,
-		li:nth-child(3) .link:focus {
-			background-color: #FFD700;
-			background: var(--glass-sheen-strong), color-mix(in srgb, #FFD700 70%, transparent);
-		}
-
-		.link.active,
-		.link.active:hover,
-		.link.active:focus {
-			color: #000000 !important;
-			background-color: #e5e5ea !important;
-			background: var(--glass-sheen-strong), color-mix(in srgb, #e5e5ea 85%, transparent) !important;
-			-webkit-backdrop-filter: blur(10px) saturate(180%);
-			backdrop-filter: blur(10px) saturate(180%);
-			box-shadow: none;
-		}
-
-		.menu-footer {
-			--icon-padding: 0.375rem;
-
-			justify-self: flex-end;
-			align-items: center;
-			gap: 0.5rem;
-			padding: 0;
-			background-color: transparent;
-			box-shadow: none;
-		}
-
-		.menu-footer :global(.lang-toggle) {
-			background-color: rgba(255, 255, 255, 0.12);
-			-webkit-backdrop-filter: blur(14px) saturate(180%);
-			backdrop-filter: blur(14px) saturate(180%);
-			box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
-		}
-
-		.socials {
-			display: none;
-		}
+	.logo img {
+		width: clamp(116px, 12vw, 168px);
+		height: auto;
+		display: block;
 	}
 
-	@media (min-width: 60em) {
-		.socials {
-			display: flex;
-			justify-content: flex-end;
-			gap: 0;
-		}
-	}
-	@media (forced-colors: active) {
-		.link.active {
-			color: SelectedItem;
-		}
+	nav {
+		display: flex;
+		justify-content: flex-end;
+		align-items: center;
+		gap: clamp(14px, 2.6vw, 38px);
+		min-height: 72px;
+		padding: 0 var(--marge);
 	}
 
+	nav a:not(.lang-toggle) {
+		color: #FFFFFF;
+		text-decoration: none;
+		font-size: clamp(15px, 1.2vw, 17px);
+		white-space: nowrap;
+		text-underline-offset: 0.3em;
+	}
+
+	nav a:not(.lang-toggle):hover,
+	nav a[aria-current='page'] {
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+	}
 </style>

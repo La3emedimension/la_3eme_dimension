@@ -1,0 +1,23 @@
+---
+// En-tête des pages simples : grand titre, phrase, et une case de couleur facultative à droite.
+interface Props { titre: string; texte?: string; couleur?: 'rose' | 'bleu' | 'jaune'; surtitre?: string }
+const { titre, texte, couleur, surtitre } = Astro.props;
+---
+<header class="l3-rangee entete-page">
+	<div class="l3-case texte">
+		{surtitre && <p class="l3-surtitre">{surtitre}</p>}
+		<h1 class="l3-titre">{titre}</h1>
+		{texte && <div class="x" set:html={texte} />}
+		<slot />
+	</div>
+	{couleur && <div class:list={['l3-case', 'couleur', `l3-${couleur}`]} aria-hidden="true"><slot name="couleur" /></div>}
+</header>
+<style>
+	.texte { --base: 560px; flex-grow: 2; display: flex; flex-direction: column; gap: 16px; padding: clamp(32px, 4vw, 60px) var(--marge) clamp(28px, 3vw, 44px); }
+	h1 { font-size: clamp(44px, 5vw, 76px); line-height: 0.95; max-width: 14em; }
+	.x { max-width: 34em; color: var(--texte-3); font-size: 16px; line-height: 1.5; }
+	.x :global(a) { color: #FFFFFF; font-weight: 700; }
+	.x :global(p + p) { margin-top: 0.7em; }
+	.couleur { --base: 260px; min-height: 120px; }
+	@media (max-width: 700px) { .couleur { min-height: 28px; flex-basis: 100%; } }
+</style>

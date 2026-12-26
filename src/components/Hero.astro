@@ -17,42 +17,8 @@ const { align = 'center', tagline, title } = Astro.props;
 </div>
 
 <style>
-	.hero {
-		font-size: var(--text-lg);
-		text-align: left;
-	}
-
-	.title{
-		max-width: 50ch;
-		text-align: left;
-	}
-	.tagline {
-		font-size: 23px;
-		max-width: 57ch;
-		text-align: left;
-	}
-
-	.title {
-		font-size: var(--text-3xl);
-		color: var(--gray-0);
-	}
-
-	@media (min-width: 50em) {
-		.hero {
-			font-size: var(--text-xl);
-		}
-
-		.start {
-			text-align: start;
-		}
-
-		.start .title,
-		.start .tagline {
-			margin-inline: unset;
-		}
-
-		.title {
-			font-size: var(--text-5xl);
-		}
-	}
+	.hero { font-size: 18px; text-align: left; padding: clamp(40px, 5vw, 88px) var(--marge) 0; }
+	.title { max-width: 18em; text-align: left; font-size: clamp(44px, 5vw, 76px); line-height: 0.95; letter-spacing: -0.045em; font-weight: 800; color: #FFFFFF; }
+	.tagline { max-width: 34em; text-align: left; font-size: 16px; line-height: 1.5; color: var(--texte-3); }
+	.start .title, .start .tagline { margin-inline: unset; }
 </style>

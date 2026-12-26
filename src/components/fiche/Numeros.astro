@@ -1,0 +1,25 @@
+---
+// Grille d'éléments numérotés (modules, étapes), chiffres aux couleurs des instruments.
+interface Props { items: { titre: string; texte: string }[]; base?: string }
+const { items, base = '300px' } = Astro.props;
+const couleurs = ['var(--jaune)', 'var(--bleu)', 'var(--rose)'];
+---
+<ol class="l3-rangee numeros">
+	{items.map((it, i) => (
+		<li class="l3-case item" style={`--base: ${base}`}>
+			<span class="l3-titre n" style={`color: ${couleurs[i % 3]}`} aria-hidden="true">{i + 1}</span>
+			<span class="corps">
+				<span class="l3-titre t" set:html={it.titre} />
+				<span class="x" set:html={it.texte} />
+			</span>
+		</li>
+	))}
+</ol>
+<style>
+	.numeros { list-style: none; margin: 0; padding: 0; }
+	.item { display: flex; gap: clamp(16px, 1.8vw, 26px); padding: clamp(24px, 2.8vw, 40px) var(--marge); }
+	.n { font-size: clamp(48px, 4.4vw, 64px); line-height: 0.8; min-width: 0.7em; }
+	.corps { display: flex; flex-direction: column; gap: 8px; }
+	.t { font-size: clamp(22px, 1.9vw, 28px); line-height: 1.05; letter-spacing: -0.03em; }
+	.x { color: var(--texte-2); font-size: 16px; }
+</style>

@@ -92,7 +92,7 @@
           "href": "#section-pricing"
         },
         "heroImage": {
-          "src": "/assets/miroir150/150-750.png",
+          "src": "/assets/miroir150/150-750.webp",
           "alt": "Miroir parabolique 150/750 pour télescope Smallest - Primaire testé interféromètre et secondaire 35mm"
         },
         "showFabLogo": false
@@ -105,7 +105,7 @@
         "title": "Galerie",
         "images": [
           {
-            "src": "/assets/miroir150/150-750.png",
+            "src": "/assets/miroir150/150-750.webp",
             "alt": "Miroir 150/750 pour Smallest - Set complet primaire et secondaire",
             "caption": "Set complet : miroir primaire 150mm f/5 + secondaire 35mm"
           },

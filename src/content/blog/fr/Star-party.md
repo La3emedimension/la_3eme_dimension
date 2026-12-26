@@ -13,7 +13,7 @@ seoKeywords: "star party Gratentour, événement astronomie, Smallest télescope
 category: "evenements"
 ---
 
-# La 3eme Dimension à la Star Party de Gratentour
+## La 3eme Dimension à la Star Party de Gratentour
 
 Suite à une sortie astro avec Nicolas Lacoste et Kamal Moufakir, les organisateurs de la Star Party de Gratentour, j’ai eu la chance d’être invité. 
 
@@ -44,7 +44,7 @@ l'objectif : montrer comment l’alliance de la 3D et de l’artisanat ouvre de 
 
 ![affiche de la star-party de Gratentour](/assets/starparty.jpg)
 
-Informations : [Mairie de Gratentour](https://www.gratentour.fr/agenda/le-jour-de-la-nuit/)
+Informations : Mairie de Gratentour
 
 
 N'hésitez pas à nous contacter si vous avez des questions !

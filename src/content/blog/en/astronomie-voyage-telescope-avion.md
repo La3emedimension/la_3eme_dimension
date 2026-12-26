@@ -12,7 +12,7 @@ draft: true
 category: "pedagogie"
 ---
 
-# Flying with a Telescope: Practical Guide and 2026 Regulations
+## Flying with a Telescope: Practical Guide and 2026 Regulations
 
 **Short answer: yes, a telescope can go in the cabin.** IATA standards allow up to 55×40×20cm and 8 to 12kg depending on the airline. The simplest solution is a lightweight, foldable instrument like the [Smallest](/product/smallest/) (25×25×20cm folded, 4kg), which fits under the seat and never needs to go in the hold.
 

@@ -1,7 +1,8 @@
 ---
-import CallToAction from './CallToAction.astro';
-import Icon from './Icon.astro';
+// Bloc de contact commun à toutes les pages : question en rose avec deux barres d'action,
+// les réseaux sociaux à côté (les labels sont sur l'accueil).
 import { useTranslations, type Locale } from '../i18n';
+import Icon from './Icon.astro';
 
 interface Props {
 	locale?: Locale;
@@ -9,195 +10,83 @@ interface Props {
 
 const { locale = 'fr' } = Astro.props;
 const t = useTranslations(locale);
+const en = locale === 'en';
+const reseaux = [
+	{ nom: 'Instagram', detail: '@la_3eme_dimension', icon: 'instagram-logo', href: 'https://www.instagram.com/la_3eme_dimension/' },
+	{ nom: 'YouTube', detail: en ? 'Videos of the instruments' : 'Les vidéos des instruments', icon: 'youtube-logo', href: 'https://www.youtube.com/channel/UCeeuKiTJ7Y2KX58V1a7dmUA' },
+	{ nom: 'Printables', detail: en ? 'Free Smallest files, 28,000 views' : 'Les fichiers libres du Smallest, 28 000 vues', icon: 'printables-logo', href: 'https://www.printables.com/@La3emedimens_2102135' },
+	{ nom: 'Facebook', detail: 'la3emedim', icon: 'facebook-logo', href: 'https://www.facebook.com/la3emedim/' },
+	{ nom: 'LinkedIn', detail: 'Raphaël Labro', icon: 'linkedin-logo', href: 'https://www.linkedin.com/in/rapha%C3%ABl-labro-204894370/' },
+] as const;
 ---
 
-<aside>
-	<div class="contact-content">
-		<h2>{t.contact.title}</h2>
-		<div class="contact-buttons">
-			<CallToAction href="mailto:la3emedim@gmail.com">
-				{t.contact.cta}
-				<Icon icon="paper-plane-tilt" size="1.2em" />
-			</CallToAction>
-			<CallToAction href="tel:0760853870">
-				07 60 85 38 70
-				<Icon icon="phone" size="1.2em" />
-			</CallToAction>
+<aside class="contact l3-rangee" aria-label="Contact">
+	<div class="l3-case question">
+		<div class="l3-rose corps">
+			<p class="l3-surtitre">Contact</p>
+			<h2 class="l3-titre">{t.contact.title}</h2>
+			<p>{en ? 'Tell me what you would like to see and where you observe. I answer myself.' : 'Dites-moi ce que vous aimeriez voir et où vous observez. Je vous réponds moi-même.'}</p>
+		</div>
+		<div class="barres">
+			<a class="l3-barre l3-barre--sombre" href="mailto:la3emedim@gmail.com"><span class="l3-surtitre mail">la3emedim@gmail.com</span><span aria-hidden="true">→</span></a>
+			<a class="l3-barre l3-barre--sombre" href="tel:+33760853870"><span class="l3-surtitre">07 60 85 38 70</span><span aria-hidden="true">→</span></a>
 		</div>
 	</div>
-	<div class="fab-logos">
-		<a href="https://www.fabrique-en-occitanie.fr/" target="_blank" rel="noopener noreferrer" class="fab-card">
-			<img src="/assets/LOGO-FAB-OCC-Q.png" alt="FAB OCC" class="fab-logo" />
-			<div class="fab-content">
-				<p class="fab-title">Fabriqué en Occitanie</p>
-				<p class="fab-description">De l'idée à l'impression, toutes nos créations sont réalisées dans le Tarn-et-Garonne.</p>
-			</div>
-		</a>
-		<a href="https://www.lafrenchfab.fr/" target="_blank" rel="noopener noreferrer" class="fab-card">
-			<img src="/assets/FFB_LOGO_RVB.png" alt="French Fab" class="fab-logo" />
-			<div class="fab-content">
-				<p class="fab-title">French Fab</p>
-				<p class="fab-description">Membre du réseau French Fab, vitrine de l'industrie française.</p>
-			</div>
-		</a>
-	</div>
+	<nav class="l3-case reseaux" aria-label={en ? 'Social networks' : 'Réseaux sociaux'}>
+		{reseaux.map((r) => (
+			<a href={r.href} target="_blank" rel="noopener noreferrer" class="reseau">
+				<span class="icone"><Icon icon={r.icon} size="56px" /></span>
+				<span class="nom"><strong>{r.nom}</strong>{r.detail}</span>
+				<span class="fleche" aria-hidden="true">↗</span>
+			</a>
+		))}
+	</nav>
 </aside>
 
 <style>
-	aside {
+	.question {
+		--base: 420px;
 		display: flex;
 		flex-direction: column;
+	}
+	.corps {
+		flex: 1 1 auto;
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+		padding: clamp(36px, 5vw, 72px) var(--marge);
+	}
+	h2 { font-size: clamp(40px, 5vw, 72px); }
+	.corps p { max-width: 26em; font-weight: 600; }
+	.barres { display: flex; flex-wrap: wrap; gap: 1px; background: var(--ligne); }
+	.barres .l3-barre { flex: 1 1 200px; width: auto; }
+	.mail { text-transform: none; }
+	.reseaux {
+		--base: 380px;
+		display: flex;
+		flex-direction: column;
+		gap: 1px;
+		background: var(--ligne);
+	}
+	.reseau {
+		flex: 1 1 auto;
+		display: flex;
 		align-items: center;
-		gap: 3rem;
-		border-top: 1px solid var(--gray-800);
-		border-bottom: 1px solid var(--gray-800);
-		padding: 5rem 1.5rem;
-		background-color: var(--gray-999_40);
-		box-shadow: var(--shadow-sm);
-	}
-
-	.contact-content {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 3rem;
-	}
-
-	h2 {
-		font-size: var(--text-xl);
-		text-align: center;
-		white-space: nowrap;
-	}
-
-	.contact-buttons {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-		align-items: center;
-	}
-
-	.contact-buttons :global(a) {
-		font-size: var(--text-sm) !important;
-		padding: 0.5em 1.5em !important;
-		background: var(--accent-regular) !important;
-		box-shadow: none !important;
-	}
-
-	:global(.theme-light) .contact-buttons :global(a) {
-		color: white !important;
-	}
-
-	.fab-logos {
-		display: flex;
-		flex-direction: column;
-		gap: 1.5rem;
-		align-items: stretch;
-		width: 100%;
-		max-width: 500px;
-	}
-
-	.fab-card {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 1rem;
-		padding: 1.5rem;
-		background: var(--gray-900);
-		background: var(--glass-sheen), var(--glass-tint);
-		-webkit-backdrop-filter: blur(20px) saturate(160%);
-		backdrop-filter: blur(20px) saturate(160%);
-		border: 1px solid var(--glass-border-color);
-		box-shadow: var(--glass-highlight);
-		border-radius: 0.75rem;
+		gap: 20px;
+		padding: 18px var(--marge);
+		background: var(--fond);
+		color: var(--texte-2);
 		text-decoration: none;
-		color: inherit;
-		transition: all 0.3s ease;
+		line-height: 1.35;
+		transition: background .2s ease;
 	}
-
-	.fab-card:hover {
-		border-color: var(--glass-border-color-strong);
-		transform: translateY(-2px);
-		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-	}
-
-	.fab-card:hover .fab-title {
-		color: var(--accent-regular);
-	}
-
-	.fab-logo {
-		height: 60px;
-		width: auto;
-		object-fit: contain;
-	}
-
-	.fab-content {
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
-		text-align: center;
-	}
-
-	.fab-title {
-		font-size: var(--text-md);
-		font-weight: 600;
-		color: var(--gray-200);
-		margin: 0;
-		transition: color 0.3s ease;
-	}
-
-	.fab-description {
-		font-size: var(--text-xs);
-		color: var(--gray-400);
-		margin: 0;
-		line-height: 1.6;
-	}
-
-	@media (min-width: 50em) {
-		aside {
-			padding: 7.5rem;
-			flex-direction: row;
-			justify-content: space-between;
-			align-items: center;
-		}
-
-		.contact-content {
-			flex-direction: row;
-			flex-wrap: wrap;
-			align-items: center;
-		}
-
-		h2 {
-			font-size: var(--text-2xl);
-			text-align: left;
-		}
-
-		.contact-buttons {
-			flex-direction: row;
-			gap: 2rem;
-		}
-
-		.contact-buttons :global(a) {
-			font-size: var(--text-md) !important;
-			padding: 0.75rem 1.75rem !important;
-		}
-
-		.fab-logos {
-			flex-direction: row;
-			gap: 1.5rem;
-			max-width: none;
-		}
-
-		.fab-card {
-			flex: 1;
-			max-width: 280px;
-		}
-
-		.fab-logo {
-			height: 80px;
-		}
-
-		.fab-title {
-			font-size: var(--text-lg);
-		}
-	}
+	.reseau:hover, .reseau:focus-visible { background: #2A2A2D; }
+	.reseau:hover strong { text-decoration: underline; }
+	/* Logos en blanc, comme les labels */
+	.icone { display: grid; place-items: center; width: 72px; height: 56px; flex: none; color: #FFFFFF; opacity: 0.9; }
+	.icone :global(svg) { width: 56px; height: 56px; }
+	.reseau:hover .icone { opacity: 1; }
+	.nom { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+	.nom strong { display: block; font-size: 20px; color: #FFFFFF; }
+	.fleche { color: #FFFFFF; font-size: 20px; }
 </style>

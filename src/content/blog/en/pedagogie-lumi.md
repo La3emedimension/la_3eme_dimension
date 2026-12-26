@@ -15,7 +15,7 @@ seoKeywords: "hands-on astronomy learning, learning by doing, educational refrac
 category: "coulisses"
 ---
 
-# Learning by building
+## Learning by building
 
 Ask a child how a refracting telescope works, and they'll shrug. Hand them the parts and let them work out where the light travels, and ten minutes later they'll explain it back to you. That difference is what guided the design of the **Lumi**, our educational refractor.
 

@@ -1,0 +1,66 @@
+---
+// Vidéo en boucle, muette, avec bouton lecture / pause.
+// Elle ne tourne que lorsqu'elle est visible à l'écran. Si le visiteur a demandé
+// de réduire les animations, rien ne démarre seul : l'image d'aperçu s'affiche avec un bouton de lecture.
+import type { Locale } from '../../i18n';
+
+interface Props {
+	/** Sources dans l'ordre de préférence, par exemple webm puis mp4 */
+	sources: { src: string; type: string }[];
+	poster?: string;
+	label: string;
+	locale?: Locale;
+	position?: string;
+	/** cover : remplit le bloc ; contain : vidéo entière */
+	ajustement?: 'cover' | 'contain';
+}
+
+const { sources, poster, label, locale = 'fr', position = 'center', ajustement = 'cover' } = Astro.props;
+const t = locale === 'en'
+	? { play: 'Play the video', pause: 'Pause the video' }
+	: { play: 'Lire la vidéo', pause: 'Mettre la vidéo en pause' };
+---
+<div class="video-boucle" data-video-boucle data-label-play={t.play} data-label-pause={t.pause}>
+	<video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster={poster} aria-label={label} style={`object-fit: ${ajustement}; object-position: ${position}`}>
+		{sources.map((s) => <source src={s.src} type={s.type} />)}
+	</video>
+	<button type="button" class="bouton-lecture" data-video-toggle aria-label={t.play} aria-pressed="false">
+		<svg class="icone-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" /><rect x="14" y="5" width="4" height="14" /></svg>
+		<svg class="icone-lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+	</button>
+</div>
+
+<style>
+	.video-boucle {
+		position: absolute;
+		inset: 0;
+	}
+	video {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+	.bouton-lecture {
+		position: absolute;
+		right: 14px;
+		bottom: 14px;
+		width: 44px;
+		height: 44px;
+		display: grid;
+		place-items: center;
+		border: 1px solid rgba(255, 255, 255, 0.5);
+		background: rgba(17, 17, 18, 0.72);
+		color: #FFFFFF;
+		cursor: pointer;
+		padding: 0;
+	}
+	.bouton-lecture svg { width: 20px; height: 20px; fill: currentColor; }
+	.bouton-lecture .icone-pause { display: none; }
+	.video-boucle.lecture .icone-pause { display: block; }
+	.video-boucle.lecture .icone-lecture { display: none; }
+</style>
+
+<script>
+	import { initVideosBoucle } from '../../lib/videoBoucle';
+	initVideosBoucle();
+</script>

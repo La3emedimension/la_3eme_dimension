@@ -1,0 +1,18 @@
+---
+// Rangée de chiffres clés sous l'en-tête d'une fiche.
+interface Props { items: [string, string][] }
+const { items } = Astro.props;
+---
+<div class="l3-rangee">
+	{items.map(([v, l]) => (
+		<div class="l3-case chiffre">
+			<span class="l3-titre v">{v}</span>
+			<span class="l">{l}</span>
+		</div>
+	))}
+</div>
+<style>
+	.chiffre { --base: 160px; display: flex; flex-direction: column; gap: 6px; padding: clamp(22px, 2.6vw, 36px) var(--marge); }
+	.v { font-size: clamp(32px, 3.2vw, 46px); letter-spacing: -0.04em; }
+	.l { color: var(--texte-3); font-size: 15px; }
+</style>

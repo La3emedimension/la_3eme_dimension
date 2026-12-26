@@ -12,7 +12,7 @@ draft: true
 category: "pedagogie"
 ---
 
-# Voyager en avion avec un télescope : Guide pratique et réglementation 2026
+## Voyager en avion avec un télescope : Guide pratique et réglementation 2026
 
 **En résumé : oui, un télescope passe en cabine d'avion.** Les normes IATA autorisent jusqu'à 55×40×20cm et 8 à 12kg selon les compagnies. La solution la plus simple reste un instrument démontable et léger comme le [Smallest](/product/smallest/) (25×25×20cm plié, 4kg), qui tient sous le siège sans jamais passer par la soute.
 

@@ -1,0 +1,319 @@
+---
+// Fiche produit de la refonte. Le contenu vient du JSON du produit ; pour les trois instruments,
+// src/lib/fiches.ts ajoute la couleur, les chiffres, les blocs de la maquette et l'ordre.
+// Toute section du JSON qui n'est pas placée par le plan s'affiche quand même, avant la commande :
+// aucun contenu ne disparaît en silence.
+import type { Locale } from '../../i18n';
+import { localePath } from '../../i18n';
+import { ficheDe, couleurAccessoire, type Bloc, type Couleur } from '../../lib/fiches';
+import Tete from './Tete.astro';
+import Chiffres from './Chiffres.astro';
+import Numeros from './Numeros.astro';
+import TexteImage from './TexteImage.astro';
+import Atouts from './Atouts.astro';
+import GrandePhoto from './GrandePhoto.astro';
+import Specs from './Specs.astro';
+import Videos from './Videos.astro';
+import Galerie from './Galerie.astro';
+import Presse from './Presse.astro';
+import Questions from './Questions.astro';
+import Duo from './Duo.astro';
+import Commande from './Commande.astro';
+import Communaute from './Communaute.astro';
+import Autres from './Autres.astro';
+import Bandeau from '../refonte/Bandeau.astro';
+import CeSoir from '../refonte/CeSoir.astro';
+import VideoBoucle from '../refonte/VideoBoucle.astro';
+import ProductReviews from '../ProductReviews.astro';
+import CommunityMap from '../CommunityMap.astro';
+
+interface Props { product: any; slug: string; locale: Locale }
+const { product, slug, locale } = Astro.props;
+const en = locale === 'en';
+const d = product.data;
+const sections: any[] = d.sections;
+const parId = new Map(sections.map((s, i) => [s.id ?? `section-${s.type}-${i}`, s]));
+const idDe = (s: any) => [...parId.entries()].find(([, v]) => v === s)![0];
+const hero = sections.find((s) => s.type === 'hero')?.data ?? {};
+const pricing = sections.find((s) => s.type === 'pricing');
+const fiche = ficheDe(slug, locale);
+const couleur: Couleur = fiche?.couleur ?? couleurAccessoire[slug] ?? 'rose';
+const titreProduit = hero.title ?? slug;
+
+// Prix affiché : « 219 € » à partir de « 219€ »
+const prixNet = (p?: string) => (p ? p.replace(/\s*€/, '\u00a0€') : undefined);
+const prix = prixNet(pricing?.data?.price ?? d.price);
+const lienLocal = (h?: string) => (h && en && h.startsWith('/') && !h.startsWith('/en/') && !h.startsWith('/assets/') ? `/en${h}` : h);
+
+// --- plan ---
+type Entree = string | { videos: string[] } | { duo: string[] };
+const tete = 'section-hero';
+let plan: Entree[];
+if (fiche) {
+	plan = [...fiche.plan];
+} else {
+	plan = sections.filter((s) => s !== sections.find((x) => x.type === 'hero')).map(idDe);
+	if (d.timings) plan.unshift('timings');
+	if (d.faqs?.length) {
+		const ip = plan.findIndex((e) => typeof e === 'string' && parId.get(e)?.type === 'pricing');
+		plan.splice(ip === -1 ? plan.length : ip, 0, 'faqs');
+	}
+}
+const places = new Set<string>([idDe(sections.find((s) => s.type === 'hero') ?? {})]);
+for (const e of plan) {
+	if (typeof e === 'string') places.add(e);
+	else if ('videos' in e) e.videos.forEach((v) => places.add(v));
+	else e.duo.forEach((v) => places.add(v));
+}
+const oublies = sections.map(idDe).filter((id) => !places.has(id));
+if (oublies.length) {
+	const ip = plan.findIndex((e) => typeof e === 'string' && parId.get(e)?.type === 'pricing');
+	plan.splice(ip === -1 ? plan.length : ip, 0, ...oublies);
+}
+
+// --- aides ---
+const specsDe = (data: any) => (data.specGroups ?? []).map((g: any) => ({ titre: g.title, lignes: Object.entries(g.specs ?? {}) as [string, string][] }));
+const modulesDe = (html: string) => {
+	const items = [...html.matchAll(/<li>\s*<strong>(.*?)<\/strong>\s*:?\s*(.*?)<\/li>/gs)].map((m) => ({ titre: m[1], texte: m[2].replace(/^\s*:\s*/, '') }));
+	const ps = [...html.matchAll(/<p>(.*?)<\/p>/gs)].map((m) => m[1]);
+	return { items, avant: ps[0], apres: ps.slice(1) };
+};
+const videoDe = (s: any) => s.type === 'video'
+	? [{ videoId: s.data.videoId, videoTitle: s.data.videoTitle, titre: s.data.title, description: s.data.description, id: s.id }]
+	: (s.data.videos ?? []).map((v: any) => ({ ...v }));
+const blocCouleur = (cle: string): any => {
+	if (cle.startsWith('x:')) {
+		const b = fiche?.blocs[cle.slice(2)];
+		return b && b.type === 'couleur' ? { ...b, href: lienLocal(b.href) } : undefined;
+	}
+	const s = parId.get(cle);
+	if (!s) return undefined;
+	const liste = s.data.features?.length ? `<ul>${s.data.features.map((f: string) => `<li>${f}</li>`).join('')}</ul>` : '';
+	return { couleur: cle.includes('clef') ? (couleur === 'bleu' ? 'rose' : 'bleu') : 'bleu', titre: s.data.title, texte: `<p>${s.data.description ?? ''}</p>${liste}`, action: s.data.ctaText, href: s.data.ctaHref };
+};
+const blocs = (cle: string): Bloc | undefined => fiche?.blocs[cle.slice(2)];
+const animation = hero.heroAnimation ? { src: hero.heroAnimation.src, fixe: '/assets/refonte/lumi-saut-fixe.webp', alt: hero.heroAnimation.alt, width: 720, height: 387 } : undefined;
+const primary = hero.primaryCta;
+const actionTete = primary ? { texte: fiche?.action.texte ?? primary.text, href: fiche?.action.href ?? primary.href } : undefined;
+const reviews = sections.find((s) => s.type === 'reviews')?.data;
+// Vidéo en boucle de l'accueil, à la place du télescope détouré dans l'en-tête (Lumi, Smallest)
+const boucles: Record<string, { titre: string; texte: string; label: string; poster: string; base: string; position?: string }> = en ? {
+	lumi: { titre: 'Built as a family', texte: 'Each module fits only one way. Build it as a family, then point it at the Moon.', label: 'The Lumi telescope, video', poster: '/assets/Carroussel.jpg', base: '/assets/Carroussel' },
+	smallest: { titre: 'It goes where you go', texte: 'A full 150/750 that fits in airline cabin luggage and sets up without tools in 4 minutes.', label: 'The Smallest telescope, video', poster: '/assets/carroussel2.jpg', base: '/assets/carroussel2' },
+	picco: { titre: 'The travel telescope', texte: 'A telescope to take everywhere, even onto a balcony.', label: 'The Picco telescope, video', poster: '/assets/Picco-web.jpg', base: '/assets/Picco-web', position: 'center 68%' },
+} : {
+	lumi: { titre: 'On la monte en famille', texte: 'Chaque module se place dans un seul sens. On la monte en famille, puis on la pointe vers la Lune.', label: 'La lunette Lumi en vidéo', poster: '/assets/Carroussel.jpg', base: '/assets/Carroussel' },
+	smallest: { titre: 'Il part avec vous', texte: 'Un 150/750 complet qui tient en cabine d’avion et se monte sans outils en 4 minutes.', label: 'Le télescope Smallest en vidéo', poster: '/assets/carroussel2.jpg', base: '/assets/carroussel2' },
+	picco: { titre: 'Le télescope de voyage', texte: 'Un télescope à emporter partout, même sur un balcon.', label: 'Le télescope Picco en vidéo', poster: '/assets/Picco-web.jpg', base: '/assets/Picco-web', position: 'center 68%' },
+};
+const boucle = boucles[slug];
+const imageTete = fiche ? { ...fiche.image, detoure: true } : hero.heroImage ? { ...hero.heroImage, detoure: false } : undefined;
+const galerieImages = (s: any) => {
+	const imgs = [...(s.data.images ?? [])];
+	// La photo d'en-tête des instruments est remplacée par le détourage : on la garde dans la galerie
+	if (fiche && hero.heroImage && !imgs.some((i: any) => i.src === hero.heroImage.src) && fiche.intro.image?.src !== hero.heroImage.src) imgs.unshift(hero.heroImage);
+	return imgs;
+};
+---
+<article class="fiche" data-instrument={slug}>
+	<Tete
+		locale={locale}
+		couleur={couleur}
+		logo={fiche?.logo ? { ...fiche.logo, alt: titreProduit } : undefined}
+		logoDansTitre={!!fiche?.logo && !hero.h1}
+		titre={hero.h1 ?? titreProduit}
+		logoTexte={fiche?.logoTexte}
+		sousTitre={fiche?.sousTitre ?? (fiche ? undefined : hero.tagline)}
+		texte={fiche ? fiche.phrase : hero.description}
+		prix={fiche ? prix : prixNet(d.price)}
+		action={actionTete}
+		image={imageTete}
+		avis={reviews?.totalReviews ? { moyenne: reviews.averageRating, total: reviews.totalReviews, href: '#section-reviews', texte: en ? `${reviews.totalReviews} customer review${reviews.totalReviews > 1 ? 's' : ''}` : `${reviews.totalReviews} avis client${reviews.totalReviews > 1 ? 's' : ''}` } : undefined}
+		video={boucle ? { label: boucle.label, poster: boucle.poster, position: boucle.position, sources: [{ src: `${boucle.base}.webm`, type: 'video/webm; codecs="vp9"' }, { src: `${boucle.base}.mp4`, type: 'video/mp4' }] } : undefined}
+		animation={animation}
+		badge={hero.imageOverlayText}
+		etiquettes={fiche ? undefined : hero.features?.map((f: any) => f.text)}
+		avertissements={[hero.warning, hero.ecoWarning].filter(Boolean)}
+		note={hero.afterCtaNote}
+		lien={hero.secondaryCta ? { texte: hero.secondaryCta.text, href: lienLocal(hero.secondaryCta.href)! } : undefined}
+	/>
+
+	{plan.map((e) => {
+		if (typeof e !== 'string') {
+			if ('videos' in e) {
+				const vids = e.videos.map((id) => parId.get(id)).filter(Boolean);
+				if (!vids.length) return null;
+				const grille = vids.find((v: any) => v.type !== 'video');
+				return (
+					<section id={vids[0].id}>
+						{vids.slice(1).map((v: any) => <span id={v.id} class="ancre" />)}
+						<Videos titre={grille?.data?.title ?? (en ? 'On video' : 'En vidéo')} videos={vids.flatMap(videoDe)} locale={locale} />
+					</section>
+				);
+			}
+			const bs = e.duo.map(blocCouleur).filter(Boolean);
+			return bs.length ? <div class="duo">{e.duo.filter((c) => !c.startsWith('x:') && parId.get(c)).map((c) => <span id={c} class="ancre" />)}<Duo blocs={bs} /></div> : null;
+		}
+		if (e === 'chiffres' && fiche) return <Chiffres items={fiche.chiffres} />;		if (e === 'intro' && fiche) {
+			const i = fiche.intro;
+			const texte = `${i.texte ?? ''}<p>${hero.description ?? ''}</p>${hero.tagline && slug !== 'picco' && slug !== 'smallest' ? `<p><strong>${hero.tagline}</strong></p>` : ''}`;
+			return (
+				<TexteImage titre={i.titre} texte={texte} image={i.media ? undefined : i.image} media={!!i.media}>
+					{i.media === 'video-impression' && (
+						<VideoBoucle slot="media" sources={[{ src: '/assets/tp-150750.mp4', type: 'video/mp4' }]} poster="/assets/refonte/tp-150750.jpg" label={en ? 'Timelapse: a Smallest part being printed by additive manufacturing' : 'Accéléré : une pièce du Smallest en fabrication additive'} locale={locale} />
+					)}
+					{i.specs && <ul class="l3-specs">{i.specs.map(([v, l]) => <li><span class="l3-cle">{l}</span><span class="l3-val">{v}</span></li>)}</ul>}
+				</TexteImage>
+			);
+		}
+		if (e === 'questions') {
+			const items = [...(d.faqs ?? []), ...(fiche?.questions ?? [])];
+			return items.length ? <Questions items={items} locale={locale} id="section-faq" /> : null;
+		}
+		if (e === 'faqs') return <Questions items={d.faqs} locale={locale} id="section-faq" />;
+		if (e === 'timings') {
+			const t = d.timings;
+			const items = [[t.installationTime, 'Installation'], [t.deliveryTime, en ? 'Delivery' : 'Livraison'], [t.difficulty, en ? 'Difficulty' : 'Difficulté']].filter(([v]) => v) as [string, string][];
+			return <Chiffres items={items} />;
+		}
+		if (e.startsWith('x:')) {
+			const b = blocs(e);
+			if (!b) return null;
+			if (b.type === 'texte-image') return <TexteImage titre={b.titre} texte={b.texte} image={b.image} inverse={b.inverse} action={b.action ? { ...b.action, href: lienLocal(b.action.href)! } : undefined} />;
+			if (b.type === 'grande-photo') return <GrandePhoto src={b.src} alt={b.alt} phrase={b.phrase ?? hero.tagline} position={b.position} />;
+			if (b.type === 'deux-photos') return (
+				<section>
+					<Bandeau titre={b.titre} sousTitre={b.sousTitre} />
+					<div class="l3-rangee">
+						{b.photos.map((p) => (
+							<figure class="l3-case deux">
+								<img src={p.src} alt={p.alt} loading="lazy" class="lightbox-trigger" data-src={p.src} data-caption={p.alt} style={p.position ? `object-position: ${p.position}` : undefined} />
+								<figcaption><span class="l3-titre">{p.titre}</span><span>{p.legende}</span></figcaption>
+							</figure>
+						))}
+					</div>
+				</section>
+			);
+			if (b.type === 'couleur') return <Duo blocs={[{ ...b, href: lienLocal(b.href)! }]} />;
+			return null;
+		}
+
+		const s = parId.get(e);
+		if (!s) return null;
+		const id = s.id ?? e;
+		const data = s.data;
+		const variante = fiche?.variantes?.[id];
+
+		if (variante === 'modules') {
+			const m = modulesDe(data.description ?? '');
+			return (
+				<section id={id}>
+					<TexteImage titre={data.title} texte={m.avant ? `<p>${m.avant}</p>` : ''} image={data.heroImage ? { ...data.heroImage, contenir: true } : undefined} />
+					<Numeros items={m.items} />
+					{m.apres.length > 0 && <p class="apres-modules" set:html={m.apres.join('<br>')} />}
+				</section>
+			);
+		}
+		if (variante === 'ce-soir') {
+			// « Ce soir » de la maquette : les quatre gravures et ce qu'on voit vraiment dans l'oculaire.
+			// Les textes du JSON qui renvoient vers un guide (carte de la Lune, objets à observer) restent dessous.
+			const liens = (data.features ?? []).filter((f: any) => /<a\s/.test(f.description ?? ''));
+			return (
+				<section id={id}>
+					<Bandeau titre={en ? 'Tonight' : 'Ce soir'} sousTitre={data.title} />
+					<CeSoir locale={locale} avecTextes />
+					{liens.length > 0 && (
+						<div class="l3-rangee">
+							{liens.map((f: any) => (
+								<div class="l3-case plus-loin">
+									<h3 class="l3-surtitre">{f.title}</h3>
+									<p set:html={f.description} />
+								</div>
+							))}
+						</div>
+					)}
+				</section>
+			);
+		}
+
+		switch (s.type) {
+			case 'hero':
+				return (
+					<section id={id}>
+						<TexteImage
+							titre={data.h1 ?? data.title}
+							texte={`${data.tagline ? `<p><strong>${data.tagline}</strong></p>` : ''}${data.description ? (data.description.trim().startsWith('<') ? data.description : `<p>${data.description}</p>`) : ''}${data.features?.length ? `<ul>${data.features.map((f: any) => `<li>${f.text}</li>`).join('')}</ul>` : ''}`}
+							image={data.heroImage}
+							inverse
+							action={data.primaryCta && data.primaryCta.href !== hero.primaryCta?.href ? { texte: data.primaryCta.text, href: lienLocal(data.primaryCta.href)!, couleur } : undefined}
+						/>
+					</section>
+				);
+			case 'video':
+				return <Videos id={id} titre={data.title} sousTitre={data.description} videos={[{ videoId: data.videoId, videoTitle: data.videoTitle }]} locale={locale} />;
+			case 'features':
+				return (
+					<section id={id}>
+						{data.title && <Bandeau titre={data.title} sousTitre={data.description} />}
+						<Atouts items={(data.features ?? []).map((f: any) => ({ titre: f.title, texte: f.description }))} />
+					</section>
+				);
+			case 'specs':
+				return <Specs id={id} titre={data.title} groupes={specsDe(data)} image={fiche?.images?.[id]} />;
+			case 'gallery':
+				return <Galerie id={id} titre={data.title} images={galerieImages(s)} />;
+			case 'reviews':
+				return <section id={id}><ProductReviews {...data} locale={locale} emitSchema={false} /></section>;
+			case 'pricing':
+				return (
+					<>
+					{id && id !== 'pricing' && <span id={id} class="ancre" aria-hidden="true" />}
+					<Commande
+						id="pricing"
+						locale={locale}
+						couleur={couleur}
+						titre={data.title}
+						prix={prixNet(data.price)}
+						priceNote={data.priceNote}
+						included={data.included}
+						ctaText={data.ctaText}
+						ctaHref={data.ctaHref}
+						afterCtaNote={data.afterCtaNote}
+						optionsTitle={data.optionsTitle}
+						options={data.options}
+						layout={data.layout}
+						secondaryCtaText={data.secondaryCtaText}
+						secondaryCtaHref={lienLocal(data.secondaryCtaHref)}
+						contactText={data.contactText}
+						contactHref={data.contactHref}
+						barre={fiche?.barre ?? (en ? `Order: ${titreProduit}` : `Commander : ${titreProduit}`)}
+					/>
+					</>
+				);
+			case 'custom':
+				if (id === 'section-press') return <Presse id={id} titre={data.title} intro={data.intro ?? data.description} items={data.items ?? []} locale={locale} />;
+				if (id === 'section-video-grid') return <Videos id={id} titre={data.title} videos={videoDe(s)} locale={locale} />;
+				if (id === 'section-community') return <Communaute id={id} titre={data.title} description={data.description} features={data.features} ctaText={data.ctaText} ctaHref={data.ctaHref} discordText={data.discordText} discordHref={data.discordHref} />;
+				if (id === 'section-community-map') return <section id={id}><CommunityMap {...data} locale={locale} /></section>;
+				if (id === 'section-clef-etoiles') return <div id={id}><Duo blocs={[blocCouleur(id)]} /></div>;
+				return null;
+			default:
+				return null;
+		}
+	})}
+
+	<Autres locale={locale} actuel={slug} slugs={fiche?.autres} />
+</article>
+
+<style>
+	.plus-loin { --base: 360px; display: flex; flex-direction: column; gap: 8px; padding: clamp(22px, 2.4vw, 34px) var(--marge); color: var(--texte-2); }
+	.plus-loin :global(a) { color: #FFFFFF; font-weight: 700; }
+	.ancre { display: block; position: relative; top: -10px; }
+	.apres-modules { padding: clamp(22px, 2.6vw, 36px) var(--marge); border-bottom: 1px solid var(--ligne); color: var(--texte-2); font-weight: 600; }
+	.deux { --base: 420px; margin: 0; min-height: clamp(340px, 36vw, 560px); display: flex; align-items: flex-end; }
+	.deux img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+	.deux::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(17, 17, 18, 0.7), transparent 50%); pointer-events: none; }
+	.deux figcaption { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 4px; padding: var(--marge); text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); }
+	.deux figcaption .l3-titre { font-size: clamp(32px, 3.4vw, 50px); }
+	.fiche :global(section[id]), .fiche :global(div[id]) { scroll-margin-top: 20px; }
+</style>

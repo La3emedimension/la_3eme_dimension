@@ -12,7 +12,7 @@ draft: false
 category: "astronomie"
 ---
 
-# How to Choose a Portable Telescope in 2026: The Complete Guide
+## How to Choose a Portable Telescope in 2026: The Complete Guide
 
 **Short answer: an ideal portable telescope weighs under 4 kg, assembles in under 5 minutes with no tools, and fits in a carry-on case (55×40×20cm).** Weight and bulk are the #1 criterion, ahead of aperture: a powerful telescope that's too heavy to carry often ends up permanently stored away.
 

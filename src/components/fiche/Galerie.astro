@@ -1,0 +1,30 @@
+---
+// Galerie : toutes les photos, en carrés séparés d'un trait, agrandissables.
+import Bandeau from '../refonte/Bandeau.astro';
+interface Props { titre: string; sousTitre?: string; images: { src: string; alt: string; caption?: string }[]; id?: string }
+const { titre, sousTitre, images, id } = Astro.props;
+---
+<section id={id}>
+	<Bandeau titre={titre} sousTitre={sousTitre} />
+	<div class="grille">
+		{images.map((im) => (
+			<figure>
+				<img src={im.src} alt={im.alt} class="lightbox-trigger" data-src={im.src} data-caption={im.caption || im.alt} loading="lazy" decoding="async" />
+			</figure>
+		))}
+	</div>
+</section>
+<style>
+	.grille {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(220px, 45vw), 1fr));
+		gap: 1px;
+		border-bottom: 1px solid var(--ligne);
+	}
+	figure { box-shadow: 0 0 0 1px var(--ligne); margin: 0; aspect-ratio: 1; overflow: hidden; background: var(--fond); }
+	img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; }
+	@media (prefers-reduced-motion: no-preference) {
+		img { transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+		figure:hover img { transform: scale(1.04); }
+	}
+</style>

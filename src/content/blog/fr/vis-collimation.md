@@ -16,7 +16,7 @@ seoKeywords: "vis collimation newton, vis moletées télescope, collimation dobs
 category: "coulisses"
 ---
 
-**Voir la fiche produit :** <a class="button" href="/product/vis-collimation/">Commander</a>
+**Commander :** <a class="button" href="mailto:la3emedim@gmail.com?subject=Commande%20vis%20de%20collimation">Commander par mail</a>
 
 ## Le projet
 

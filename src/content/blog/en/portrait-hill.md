@@ -11,7 +11,7 @@ draft: true
 category: "portraits"
 ---
 
-# Harold Hill (1920-2005)
+## Harold Hill (1920-2005)
 ## The modern specialist in lunar observation
 
 Harold Hill, British amateur astronomer, devoted his life to observing and drawing the Moon. His detailed lunar maps and observation techniques made him a worldwide reference in amateur selenography.

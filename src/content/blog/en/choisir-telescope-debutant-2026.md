@@ -70,7 +70,7 @@ We'll compare three telescopes that show exactly the same thing (same magnifying
 
 ### The Flextube Heritage 150P: the "classic" telescope
 
-<img src="/assets/flextube-heritage.jpg" alt="Skywatcher Flextube Heritage telescope">
+<!-- image à ajouter dans public/assets : <img src="/assets/flextube-heritage.jpg" alt="Skywatcher Flextube Heritage telescope"> -->
 
 This is a very popular model, recommended everywhere on forums. It has a good reputation and isn't expensive (~€300-400).
 
@@ -126,7 +126,7 @@ The telescope arrives already assembled in a tube. You can't see what's inside. 
 
 ### The Bresser N 150/750 Messier Hexafoc EXOS-1: the "serious-looking" telescope
 
-<img src="/assets/bresser-messier.jpg" alt="Bresser Messier telescope with equatorial mount">
+<!-- image à ajouter dans public/assets : <img src="/assets/bresser-messier.jpg" alt="Bresser Messier telescope with equatorial mount"> -->
 
 This is the telescope you see on forums, with people saying "now that's a real telescope." It has a big mount that looks professional (~€400-500).
 

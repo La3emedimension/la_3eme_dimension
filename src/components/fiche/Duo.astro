@@ -1,0 +1,28 @@
+---
+// Blocs de couleur côte à côte, chacun avec sa barre d'action.
+interface Bloc { couleur: 'rose' | 'bleu' | 'jaune'; titre: string; texte: string; action: string; href: string }
+interface Props { blocs: Bloc[] }
+const { blocs } = Astro.props;
+const externe = (h: string) => /^https?:/.test(h);
+---
+<div class="l3-rangee">
+	{blocs.map((b) => (
+		<div class="l3-case bloc">
+			<div class:list={['corps', `l3-${b.couleur}`]}>
+				<h2 class="l3-titre">{b.titre}</h2>
+				<div class="x" set:html={b.texte} />
+			</div>
+			<a class="l3-barre l3-barre--sombre" href={b.href} {...(externe(b.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+				<span class="l3-surtitre">{b.action}</span><span aria-hidden="true">→</span>
+			</a>
+		</div>
+	))}
+</div>
+<style>
+	.bloc { --base: 380px; display: flex; flex-direction: column; }
+	.corps { flex: 1 1 auto; display: flex; flex-direction: column; gap: 18px; padding: clamp(36px, 4.4vw, 68px) var(--marge); }
+	h2 { font-size: clamp(38px, 4.4vw, 64px); }
+	.x { max-width: 26em; font-weight: 600; }
+	.x :global(ul) { margin: 0; padding-left: 1.1em; font-weight: 500; }
+	.x :global(p + ul) { margin-top: 0.8em; }
+</style>

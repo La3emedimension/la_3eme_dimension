@@ -1,0 +1,51 @@
+---
+// Bandeau qui défile en continu (presse, partenaires). Le contenu est rendu deux fois
+// pour boucler sans saut ; la copie est masquée aux lecteurs d'écran et au clavier.
+// Pause au survol et au focus (pas de bouton, à la demande), arrêt si les animations sont réduites.
+import type { Locale } from '../../i18n';
+interface Props {
+	label: string;
+	duree?: number;
+	locale?: Locale;
+	class?: string;
+}
+const { label, duree = 40, class: classe } = Astro.props;
+const contenu = await Astro.slots.render('default');
+---
+<section class:list={['defilant', classe]} aria-label={label} style={`--duree: ${duree}s`}>
+	<div class="piste">
+		<div class="groupe"><Fragment set:html={contenu} /></div>
+		<div class="groupe copie" aria-hidden="true" inert><Fragment set:html={contenu} /></div>
+	</div>
+</section>
+
+<style>
+	.defilant {
+		position: relative;
+		overflow: hidden;
+		border-bottom: 1px solid var(--ligne);
+	}
+	.piste {
+		display: flex;
+		width: max-content;
+	}
+	.groupe {
+		display: flex;
+		flex-shrink: 0;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.piste { animation: defile var(--duree) linear infinite; }
+		.defilant:hover .piste,
+		.defilant:focus-within .piste { animation-play-state: paused; }
+	}
+	/* Animations réduites : une seule copie, qui passe à la ligne */
+	@media (prefers-reduced-motion: reduce) {
+		.piste { width: auto; }
+		.groupe { flex-wrap: wrap; flex-shrink: 1; }
+		.copie { display: none; }
+	}
+	@keyframes defile {
+		to { transform: translateX(-50%); }
+	}
+</style>
+

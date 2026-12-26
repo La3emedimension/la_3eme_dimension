@@ -1,59 +1,85 @@
-/* Global variables */
-/* Écart entre le menu et le haut du contenu des pages (s'ajoute aux 8px du menu) */
-:root {
+/* Refonte graphique 2027 : fond gris foncé, une couleur par instrument
+   (Lumi rose, Smallest bleu, Picco jaune), franges d'interférométrie, Bricolage Grotesque.
+   Le site est en mode sombre seul : les variables --gray-* gardent leurs noms
+   pour que tous les composants existants suivent la nouvelle palette. */
+@font-face {
+	font-family: 'Bricolage Grotesque';
+	src: url('/fonts/bricolage-grotesque-latin.woff2') format('woff2');
+	font-weight: 200 800;
+	font-display: swap;
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+}
+
+:root,
+:root.theme-dark {
 	--page-top: 0rem;
-	color-scheme: light;
+	color-scheme: dark;
 
-	/* Colors */
-	--gray-0: #000000;
-	--gray-50: #1d1d1f;
-	--gray-100: #2d2d30;
-	--gray-200: #424245;
-	--gray-300: #636366;
-	--gray-400: #8e8e93;
-	--gray-500: #aeaeb2;
-	--gray-600: #c7c7cc;
-	--gray-700: #d1d1d6;
-	--gray-800: #e5e5ea;
-	--gray-900: #f2f2f7;
-	--gray-999-basis: 0, 0%, 100%;
+	/* Couleurs de la refonte */
+	--jaune: #FFD200;
+	--jaune-frange: #F9C800;
+	--bleu: #3F93E0;
+	--bleu-frange: #3989D8;
+	--rose: #F78CB7;
+	--rose-frange: #F480B2;
+	--fond: #1E1E20;
+	--fond-frange: #252529;
+	--noir: #111112;
+	--creme: #F4F1EA;
+	--ligne: #4B4B52;
+	--texte-2: #DDDDE1;
+	--texte-3: #C9C9CF;
+	--bleu-texte: #7DBBF2;
+	--rose-texte: #F78CB7;
+	--jaune-texte: #FFD200;
+
+	/* Ombres : pleine vers le bas pour les grands titres, douce pour les petits textes */
+	--ombre-titre-bleue: 0 0.022em 0 var(--bleu), 0 0.044em 0 var(--bleu), 0 0.066em 0 var(--bleu);
+	--ombre-titre-jaune: 0 0.022em 0 var(--jaune), 0 0.044em 0 var(--jaune), 0 0.066em 0 var(--jaune);
+	--ombre-douce-rose: 0 1px 2px rgba(128, 22, 74, 0.6), 0 0 8px rgba(128, 22, 74, 0.6);
+	--ombre-douce-bleue: 0 1px 2px rgba(9, 52, 100, 0.6), 0 0 8px rgba(9, 52, 100, 0.6);
+	--ombre-douce-jaune: 0 1px 2px rgba(122, 72, 0, 0.75), 0 0 8px rgba(122, 72, 0, 0.75);
+
+	/* Marges communes */
+	--marge: clamp(20px, 3vw, 44px);
+
+	/* Échelle de gris (noms historiques) */
+	--gray-0: #FFFFFF;
+	--gray-50: #F7F7F8;
+	--gray-100: #F4F4F6;
+	--gray-200: #DDDDE1;
+	--gray-300: #C9C9CF;
+	--gray-400: #A9A9B1;
+	--gray-500: #8A8A93;
+	--gray-600: #64646C;
+	--gray-700: #4B4B52;
+	--gray-800: #2E2E33;
+	--gray-900: #252529;
+	--gray-999-basis: 240, 3%, 12%;
 	--gray-999_40: hsla(var(--gray-999-basis), 0.4);
-	--gray-999: #ffffff;
+	--gray-999: #1E1E20;
 
-	--accent-light: #4CBAF0;
-	--accent-regular: #129DE2;
-	--accent-dark: #0B628E;
-	--accent-overlay: hsla(200, 85%, 48%, 0.33);
-	--accent-subtle-overlay: var(--accent-overlay);
-	--accent-text-over: var(--gray-999);
+	--accent-light: #3989D8;
+	--accent-regular: #3F93E0;
+	--accent-dark: #7DBBF2;
+	--accent-overlay: rgba(63, 147, 224, 0.33);
+	--accent-subtle-overlay: rgba(63, 147, 224, 0.33);
+	--accent-text-over: #FFFFFF;
 
-	--link-color: var(--accent-regular);
+	--link-color: var(--bleu-texte);
 
-	/* Gradients */
 	--gradient-stop-1: var(--accent-light);
 	--gradient-stop-2: var(--accent-regular);
 	--gradient-stop-3: var(--accent-dark);
-	--gradient-subtle: linear-gradient(150deg, var(--gray-900) 19%, var(--gray-999) 150%);
-	--gradient-accent: linear-gradient(
-		150deg,
-		var(--gradient-stop-1),
-		var(--gradient-stop-2),
-		var(--gradient-stop-3)
-	);
-	--gradient-accent-orange: linear-gradient(
-		150deg,
-		var(--gray-400),
-		var(--accent-regular),
-		var(--accent-dark)
-	);
-	--gradient-stroke: linear-gradient(180deg, var(--gray-900), var(--gray-700));
+	--gradient-subtle: none;
+	--gradient-accent: var(--bleu);
+	--gradient-accent-orange: var(--bleu);
+	--gradient-stroke: linear-gradient(var(--ligne), var(--ligne));
 
-	/* Shadows */
 	--shadow-sm: none;
 	--shadow-md: none;
 	--shadow-lg: none;
 
-	/* Text Sizes */
 	--text-sm: 0.875rem;
 	--text-base: 1rem;
 	--text-md: 1.125rem;
@@ -64,79 +90,36 @@
 	--text-4xl: 3.5rem;
 	--text-5xl: 4.5rem;
 
-	/* Fonts */
-	--font-system: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu,
-		Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-	--font-body: 'SF Pro Display', 'SF Pro Text', -apple-system, var(--font-system);
-	--font-brand: 'SF Pro Display', 'SF Pro Text', -apple-system, var(--font-system);
+	--font-system: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	--font-body: 'Bricolage Grotesque', var(--font-system);
+	--font-brand: 'Bricolage Grotesque', var(--font-system);
 
-	/* Transitions */
 	--theme-transition: 0.2s ease-in-out;
 
-	/* Liquid glass surfaces */
-	--glass-tint: color-mix(in srgb, var(--gray-900) 88%, transparent);
-	--glass-tint-strong: color-mix(in srgb, var(--gray-900) 94%, transparent);
+	/* Anciennes surfaces « verre » : désormais des aplats sans flou */
+	--glass-tint: var(--gray-900);
+	--glass-tint-strong: var(--gray-900);
 	--glass-sheen: none;
 	--glass-sheen-strong: none;
-	--glass-border-color: rgba(255, 255, 255, 0.18);
-	--glass-border-color-strong: rgba(255, 255, 255, 0.28);
+	--glass-border-color: var(--ligne);
+	--glass-border-color-strong: var(--ligne);
 	--glass-highlight: none;
 	--glass-highlight-strong: none;
-}
-
-:root.theme-dark {
-	color-scheme: dark;
-
-	--gray-0: #ffffff;
-	--gray-50: #f2f2f7;
-	--gray-100: #e5e5ea;
-	--gray-200: #d1d1d6;
-	--gray-300: #c7c7cc;
-	--gray-400: #aeaeb2;
-	--gray-500: #8e8e93;
-	--gray-600: #636366;
-	--gray-700: #424245;
-	--gray-800: #2d2d30;
-	--gray-900: #1d1d1f;
-	--gray-999-basis: 225, 31%, 5%;
-	--gray-999: #000000;
-
-	--accent-light: #0B628E;
-	--accent-regular: #129DE2;
-	--accent-dark: #4CBAF0;
-	--accent-overlay: hsla(200, 85%, 48%, 0.33);
-	--accent-subtle-overlay: hsla(200, 75%, 40%, 0.33);
-	--accent-text-over: var(--gray-0);
-
-	--link-color: var(--accent-dark);
-
-	--gradient-stop-1: var(--accent-light);
-	--gradient-subtle: linear-gradient(150deg, var(--gray-900) 19%, var(--gray-999) 81%);
-	--gradient-accent-orange: linear-gradient(
-		150deg,
-		var(--gray-400),
-		var(--accent-regular),
-		var(--accent-light)
-	);
-	--gradient-stroke: linear-gradient(180deg, var(--gray-600), var(--gray-800));
-
-	--shadow-sm: none;
-	--shadow-md: none;
-	--shadow-lg: none;
 }
 
 html,
 body {
 	min-height: 100%;
 	overflow-x: hidden;
-	background-color: var(--gray-999);
+	background-color: var(--fond);
 }
 
 body {
-	/* Fond gris uni (remplace l'ancien fond étoilé /assets/fond.jpg) */
-	background-color: var(--gray-800);
+	/* Franges d'interférométrie : la tuile se raccorde verticalement et coule derrière toute la page */
+	background: var(--fond) url('/assets/refonte/franges-page.svg') center top / max(100%, 1100px) auto repeat-y;
 	color: var(--gray-200);
 	font-family: var(--font-body);
+	font-size: 18px;
 	-webkit-font-smoothing: antialiased;
 	line-height: 1.5;
 }
@@ -157,35 +140,122 @@ a {
 	color: var(--link-color);
 }
 
+a:focus-visible,
+button:focus-visible {
+	outline: 3px solid #FFFFFF;
+	outline-offset: -5px;
+}
+
 h1,
 h2,
 h3,
 h4,
 h5 {
-	line-height: 1.1;
+	line-height: 1;
 	font-family: var(--font-brand);
-	font-weight: 600;
-	color: var(--gray-100);
+	font-weight: 800;
+	letter-spacing: -0.035em;
+	color: var(--gray-0);
 }
 
-h1 {
-	font-size: var(--text-5xl);
+h1 { font-size: var(--text-5xl); }
+h2 { font-size: var(--text-4xl); }
+h3 { font-size: var(--text-3xl); }
+h4 { font-size: var(--text-2xl); }
+h5 { font-size: var(--text-xl); }
+
+/* ---------- Composants de la refonte ---------- */
+
+/* Grand titre : très gras, serré */
+.l3-titre {
+	font-family: var(--font-brand);
+	font-weight: 800;
+	letter-spacing: -0.045em;
+	line-height: 0.92;
+	margin: 0;
+	color: #FFFFFF;
+}
+.l3-ombre-bleue { text-shadow: var(--ombre-titre-bleue); }
+.l3-ombre-jaune { text-shadow: var(--ombre-titre-jaune); }
+
+/* Petite capitale */
+.l3-surtitre {
+	margin: 0;
+	text-transform: uppercase;
+	font-size: 15px;
+	letter-spacing: 0.04em;
+	line-height: 1.4;
 }
 
-h2 {
-	font-size: var(--text-4xl);
+/* Rangée de blocs pleine largeur, séparés par un trait de 1 px, angles droits */
+.l3-rangee {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1px;
+	border-bottom: 1px solid var(--ligne);
 }
-
-h3 {
-	font-size: var(--text-3xl);
+.l3-case {
+	flex: 1 1 var(--base, 380px);
+	min-width: 0;
+	position: relative;
+	overflow: hidden;
+	box-shadow: 0 0 0 1px var(--ligne);
 }
+.l3-pad { padding: var(--marge); }
 
-h4 {
-	font-size: var(--text-2xl);
+/* Aplats de couleur avec leurs franges ; texte blanc, ombre douce */
+.l3-rose, .l3-bleu, .l3-jaune, .l3-creme, .l3-noir {
+	background-position: center;
+	background-size: cover;
+	background-repeat: no-repeat;
+	color: #FFFFFF;
 }
+.l3-rose { background-color: var(--rose); background-image: url('/assets/refonte/franges-rose.svg'); text-shadow: var(--ombre-douce-rose); }
+.l3-bleu { background-color: var(--bleu); background-image: url('/assets/refonte/franges-bleu.svg'); text-shadow: var(--ombre-douce-bleue); }
+.l3-jaune { background-color: var(--jaune); background-image: url('/assets/refonte/franges-jaune.svg'); text-shadow: var(--ombre-douce-jaune); }
+.l3-creme { background-color: var(--creme); background-image: url('/assets/refonte/franges-creme.svg'); color: var(--noir); }
+.l3-noir { background-color: var(--noir); background-image: url('/assets/refonte/franges-noir.svg'); }
+/* Les grands titres posés sur une couleur gardent leur ombre pleine */
+.l3-rose .l3-titre, .l3-jaune .l3-titre { text-shadow: var(--ombre-titre-bleue); }
+.l3-bleu .l3-titre { text-shadow: var(--ombre-titre-jaune); }
 
-h5 {
-	font-size: var(--text-xl);
+/* Liste de caractéristiques : libellé à gauche, valeur à droite */
+.l3-specs { margin: 0; padding: 0; list-style: none; }
+.l3-specs > * {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	border-top: 1px solid var(--ligne);
+	padding: 11px 0;
+}
+.l3-specs .l3-cle { color: var(--texte-3); }
+.l3-specs .l3-val { text-align: right; font-weight: 700; color: #FFFFFF; }
+
+/* Barre d'action colorée : prix à gauche, libellé à droite */
+.l3-barre {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 20px var(--marge);
+	text-decoration: none;
+	font-weight: 700;
+	color: #FFFFFF;
+	border: 0;
+	cursor: pointer;
+	font-family: inherit;
+	width: 100%;
+	text-align: left;
+}
+.l3-barre .l3-prix { font-size: 38px; }
+.l3-barre .l3-surtitre { font-size: 16px; }
+.l3-barre--sombre { background: var(--noir) url('/assets/refonte/franges-noir.svg') center / cover no-repeat; }
+
+/* Lien texte blanc souligné, comme dans le pied de page */
+.l3-lien { color: #FFFFFF; font-weight: 700; text-underline-offset: 0.2em; }
+
+@media (prefers-reduced-motion: no-preference) {
+	.l3-fondu { transition: opacity .35s ease, transform .5s cubic-bezier(.2, .8, .2, 1); }
 }
 
 /* Utilities */
@@ -285,3 +355,48 @@ h5 {
 		gap: 12rem;
 	}
 }
+
+/* ---------- Texte d'article (blog) ---------- */
+.l3-article {
+	max-width: 44rem;
+	margin: 0 auto;
+	padding: clamp(36px, 5vw, 72px) var(--marge) 0;
+	line-height: 1.65;
+	color: var(--texte-2);
+	box-sizing: content-box;
+}
+.l3-article h1, .l3-article h2, .l3-article h3, .l3-article h4 {
+	font-family: var(--font-brand);
+	font-weight: 800;
+	color: #FFFFFF;
+	text-align: left;
+	line-height: 1.05;
+}
+.l3-article h1 { font-size: clamp(32px, 3.4vw, 46px); letter-spacing: -0.04em; margin: 2.6rem 0 1.2rem; }
+.l3-article h2 { font-size: clamp(28px, 2.8vw, 40px); letter-spacing: -0.04em; margin: 2.6rem 0 1rem; }
+.l3-article h3 { font-size: clamp(22px, 2vw, 28px); letter-spacing: -0.03em; margin: 2rem 0 0.75rem; }
+.l3-article h4 { font-size: 20px; letter-spacing: -0.02em; margin: 1.5rem 0 0.5rem; }
+.l3-article p { margin-bottom: 1.4rem; }
+.l3-article strong { color: #FFFFFF; }
+.l3-article img { display: block; width: 100%; height: auto; margin: 2rem 0; }
+.l3-article iframe { max-width: 100%; border: 0; }
+.l3-article blockquote {
+	border-left: 4px solid var(--rose);
+	padding-left: 1.5rem;
+	margin: 2rem 0;
+	font-weight: 700;
+	color: #FFFFFF;
+}
+.l3-article ul, .l3-article ol { margin-bottom: 1.4rem; padding-left: 1.6rem; }
+.l3-article li { margin-bottom: 0.5rem; }
+.l3-article li::marker { color: var(--texte-3); }
+.l3-article a { color: #FFFFFF; font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
+.l3-article a:hover { color: var(--jaune); }
+.l3-article .button { text-decoration: none !important; }
+.l3-article table { width: 100%; border-collapse: collapse; margin: 2rem 0; font-size: 16px; }
+.l3-article th, .l3-article td { border-top: 1px solid var(--ligne); padding: 10px 12px 10px 0; text-align: left; vertical-align: top; }
+.l3-article th { color: #FFFFFF; }
+.l3-article hr { border: 0; border-top: 1px solid var(--ligne); margin: 2.5rem 0; }
+.l3-article code { background: var(--gray-800); padding: 0.15rem 0.4rem; font-size: 0.9em; color: #FFFFFF; }
+.l3-article pre { background: var(--noir); padding: 1.5rem; overflow-x: auto; margin: 2rem 0; }
+.l3-article pre code { background: transparent; padding: 0; }

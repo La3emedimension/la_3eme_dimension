@@ -70,7 +70,7 @@
           "href": "https://buy.stripe.com/00waEZ3Vo2KT0jxaGM67S09"
         },
         "heroImage": {
-          "src": "/assets/Cheshire/chesh8.png",
+          "src": "/assets/Cheshire/chesh8.webp",
           "alt": "Cheshire operating principle"
         }
       }
@@ -117,7 +117,7 @@
             "caption": "Breakdown of different elements"
           },
           {
-            "src": "/assets/Cheshire/chesh8.png",
+            "src": "/assets/Cheshire/chesh8.webp",
             "alt": "Operating principle",
             "caption": "Visual explanation of collimation principle"
           },

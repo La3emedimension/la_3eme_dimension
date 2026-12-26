@@ -14,7 +14,7 @@ seoKeywords: "open source eyepiece, Plössl eyepiece, 3D printed astronomy, DIY 
 category: "coulisses"
 ---
 
-# How to make your own Plössl!
+## How to make your own Plössl!
 ## OEP for "Open Eyepiece Project"
 
 For some time now, I've been working on an idea: designing an open source 3D printed eyepiece.

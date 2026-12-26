@@ -1,0 +1,191 @@
+---
+// En-tête d'une fiche : logo ou nom sur la couleur de l'instrument, titre, texte,
+// barre de commande, télescope détouré (ou photo). L'animation éventuelle (la petite Lumi
+// qui saute) se pose sur la barre de commande, avec lecture et pause.
+import type { Locale } from '../../i18n';
+import VideoBoucle from '../refonte/VideoBoucle.astro';
+type Couleur = 'rose' | 'bleu' | 'jaune' | 'sombre';
+interface Props {
+	locale?: Locale;
+	couleur: Couleur;
+	logo?: { src: string; alt: string; width: number; height: number; largeur?: string };
+	/** Contenu du titre principal (h1) ; le logo est dans le h1 si `logoDansTitre` */
+	titre: string;
+	logoDansTitre?: boolean;
+	sousTitre?: string;
+	texte?: string;
+	prix?: string;
+	action?: { texte: string; href: string };
+	image?: { src: string; alt: string; width?: number; height?: number; detoure?: boolean };
+	animation?: { src: string; fixe: string; alt: string; width: number; height: number };
+	badge?: string;
+	logoTexte?: string;
+	etiquettes?: string[];
+	avertissements?: string[];
+	note?: string;
+	lien?: { texte: string; href: string };
+	/** Vidéo en boucle à la place de l'image */
+	video?: { sources: { src: string; type: string }[]; poster: string; label: string; position?: string };
+	/** Résumé des avis, lien vers la section */
+	avis?: { moyenne: number; total: number; href: string; texte: string };
+}
+const { locale = 'fr', couleur, logo, titre, logoDansTitre = false, sousTitre, texte, prix, action, image, animation, badge, logoTexte, etiquettes, avertissements, note, lien, video, avis } = Astro.props;
+const externe = (h: string) => /^https?:/.test(h);
+const fond = couleur === 'sombre' ? '' : `l3-${couleur}`;
+---
+<header class:list={['tete', fond, `c-${couleur}`]}>
+	<div class="texte">
+		{logo && !logoDansTitre && <img class="logo" src={logo.src} alt="" width={logo.width} height={logo.height} style={logo.largeur ? `width: ${logo.largeur}` : undefined} />}
+		{logoDansTitre && logo
+			? <h1 class="titre-logo"><img class="logo" src={logo.src} alt={titre} width={logo.width} height={logo.height} style={logo.largeur ? `width: ${logo.largeur}` : undefined} /></h1>
+			: <h1 class:list={['l3-titre', logoTexte ? 'logo-texte' : 'titre']}>{titre}</h1>}
+		{sousTitre && <p class="l3-titre sous-titre" set:html={sousTitre} />}
+		{texte && <p class="phrase" set:html={texte} />}
+		{badge && <p class="badge">{badge}</p>}
+		{etiquettes && etiquettes.length > 0 && <ul class="etiquettes">{etiquettes.map((e) => <li set:html={e} />)}</ul>}
+		{avertissements?.map((a) => <p class="avert" set:html={a} />)}
+		{note && <p class="note" set:html={note} />}
+		{avis && (
+			<a class="avis" href={avis.href}>
+				<span class="etoiles" aria-hidden="true">★★★★★</span>
+				<span><strong>{avis.moyenne.toLocaleString(locale === 'en' ? 'en-GB' : 'fr-FR', { minimumFractionDigits: 1 })}/5</strong> · {avis.texte}</span>
+			</a>
+		)}
+		{lien && <a class="lien" href={lien.href} {...(externe(lien.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{lien.texte} →</a>}
+		<div class="espace" />
+	</div>
+	{video && (
+		<div class="visuel photo video">
+			<VideoBoucle locale={locale} label={video.label} poster={video.poster} sources={video.sources} position={video.position} />
+		</div>
+	)}
+	{!video && image && (
+		<div class:list={['visuel', { photo: !image.detoure }]}>
+			<img src={image.src} alt={image.alt} width={image.width} height={image.height} fetchpriority="high" />
+		</div>
+	)}
+	{action && (
+		<div class="commande">
+			{animation && (
+				<div class="saut" data-saut>
+					<img class="saut-img" src={animation.fixe} data-anime={animation.src} data-fixe={animation.fixe} alt={animation.alt} width={animation.width} height={animation.height} />
+				</div>
+			)}
+			<a class="l3-barre l3-barre--sombre" href={action.href} {...(externe(action.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+				{prix && <span class="l3-titre prix">{prix}</span>}
+				<span class="l3-surtitre">{action.texte}</span>
+			</a>
+		</div>
+	)}
+</header>
+
+<style>
+	.tete {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+		grid-template-rows: auto 1fr;
+		min-height: clamp(460px, 38vw, 580px);
+		border-bottom: 1px solid var(--ligne);
+		overflow: hidden;
+		color: #FFFFFF;
+	}
+	.texte {
+		grid-column: 1;
+		grid-row: 1;
+		position: relative;
+		z-index: 2;
+		display: flex;
+		flex-direction: column;
+		gap: clamp(14px, 1.6vw, 22px);
+		padding: clamp(28px, 3vw, 48px) var(--marge) 20px;
+	}
+	.logo { width: min(100%, 340px); height: auto; display: block; }
+	.c-rose .logo { filter: drop-shadow(0 4px 0 var(--bleu)) drop-shadow(0 3px 0 var(--bleu)); }
+	.c-bleu .logo { filter: none; }
+	.titre-logo { margin: 0; line-height: 0; }
+	.titre { font-size: clamp(44px, 5.6vw, 84px); }
+	.sous-titre { font-size: clamp(34px, 3.8vw, 56px); }
+	/* avec un logo, le titre passe au second plan : plus petit, pour garder le bouton d'achat visible */
+	.logo + .titre { font-size: clamp(34px, 3.8vw, 56px); }
+	.c-sombre .sous-titre, .c-sombre .titre { text-shadow: none; }
+	.phrase { max-width: 26em; font-weight: 600; font-size: clamp(17px, 1.4vw, 20px); }
+	.badge {
+		align-self: flex-start;
+		padding: 6px 12px;
+		background: var(--noir);
+		color: #FFFFFF;
+		font-weight: 700;
+		font-size: 15px;
+		text-shadow: none;
+	}
+	.avis { display: inline-flex; align-items: center; gap: 12px; align-self: flex-start; padding: 7px 14px; background: var(--noir); color: #FFFFFF; text-decoration: none; font-size: 15px; }
+	.avis:hover strong { text-decoration: underline; }
+	.etoiles { color: var(--jaune); font-size: 19px; letter-spacing: 2px; line-height: 1; }
+	.espace { flex: 1 1 auto; }
+	.logo-texte { font-size: clamp(80px, 10vw, 150px); line-height: 0.85; }
+	.etiquettes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+	.etiquettes li { padding: 5px 11px; border: 1px solid currentColor; font-size: 15px; font-weight: 700; }
+	.avert { max-width: 34em; padding: 12px 16px; background: var(--noir); color: #FFFFFF; font-size: 15px; text-shadow: none; border-left: 4px solid var(--jaune); }
+	.note { max-width: 30em; font-size: 15px; }
+	.lien { color: #FFFFFF; font-weight: 700; }
+	.visuel {
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: clamp(20px, 3vw, 48px);
+	}
+	.visuel img { width: 100%; max-height: 640px; object-fit: contain; }
+	.visuel:not(.photo) img { filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.28)); }
+	.visuel.photo { padding: 0; }
+	.visuel.video :global(.video-boucle) { position: absolute; inset: 0; }
+	.visuel.photo img { position: absolute; inset: 0; height: 100%; max-height: none; object-fit: cover; }
+	.commande {
+		grid-column: 1;
+		grid-row: 2;
+		position: relative;
+		z-index: 2;
+		align-self: start;
+		padding-bottom: clamp(24px, 3vw, 44px);
+	}
+	.commande .l3-barre { padding-top: 22px; padding-bottom: 22px; }
+	.prix { font-size: clamp(34px, 3vw, 44px); }
+	.saut {
+		position: relative;
+		/* le haut de l'animation est vide (place du saut) : on le fait remonter sous le texte */
+		width: min(100%, 360px);
+		margin: -16% 0 -2.5% var(--marge);
+		pointer-events: none;
+	}
+	.saut-img { display: block; width: 100%; height: auto; pointer-events: none; }
+
+	@media (max-width: 860px) {
+		.tete { grid-template-columns: 1fr; grid-template-rows: auto auto auto; min-height: 0; }
+		.texte { grid-row: 1; padding-bottom: 8px; }
+		.visuel { grid-column: 1; grid-row: 3; max-height: 420px; }
+		.visuel.photo { min-height: 320px; }
+		.visuel.video { height: 420px; max-height: none; }
+		.visuel img { max-height: 380px; }
+		.commande { grid-row: 2; padding-bottom: 0; }
+	}
+</style>
+
+<script>
+	// Petite Lumi qui saute : elle ne démarre que visible, et pas si les animations sont réduites.
+	// Pas de bouton pause (demande de Raphaël) : hors écran ou animations réduites, image fixe.
+	document.querySelectorAll<HTMLElement>('[data-saut]').forEach((boite) => {
+		const img = boite.querySelector<HTMLImageElement>('.saut-img')!;
+		const voulu = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+		let visible = false;
+		const maj = () => {
+			const anime = voulu && visible;
+			const src = anime ? img.dataset.anime! : img.dataset.fixe!;
+			if (!img.src.endsWith(src)) img.src = src;
+		};
+		new IntersectionObserver((e) => { visible = e.some((x) => x.isIntersecting); maj(); }, { threshold: 0.3 }).observe(boite);
+		maj();
+	});
+</script>

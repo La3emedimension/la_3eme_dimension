@@ -1,0 +1,41 @@
+---
+// Liste de questions dépliables (sans données structurées : la page les fournit déjà).
+interface Props { items: { question: string; answer: string }[]; ouvrirPremier?: boolean }
+const { items, ouvrirPremier = true } = Astro.props;
+---
+<div class="accordeon">
+	{items.map((f, i) => (
+		<details open={ouvrirPremier && i === 0}>
+			<summary><span class="q" set:html={f.question} /><span class="signe" aria-hidden="true" /></summary>
+			<div class="r" set:html={f.answer} />
+		</details>
+	))}
+</div>
+<style>
+	.accordeon { border-bottom: 1px solid var(--ligne); }
+	details + details { border-top: 1px solid var(--ligne); }
+	summary {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 24px;
+		padding: clamp(18px, 2vw, 26px) var(--marge);
+		cursor: pointer;
+		list-style: none;
+		font-weight: 800;
+		font-size: clamp(19px, 1.7vw, 24px);
+		letter-spacing: -0.02em;
+		line-height: 1.15;
+		color: #FFFFFF;
+	}
+	summary::-webkit-details-marker { display: none; }
+	summary:hover .q { text-decoration: underline; text-underline-offset: 0.18em; }
+	summary:focus-visible { outline: 3px solid var(--jaune); outline-offset: -3px; }
+	.signe { flex: none; position: relative; width: 22px; height: 22px; }
+	.signe::before, .signe::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; background: var(--rose); }
+	.signe::after { transform: rotate(90deg); transition: transform 0.2s ease; }
+	details[open] .signe::after { transform: rotate(0deg); }
+	.r { max-width: 46em; padding: 0 var(--marge) clamp(22px, 2.4vw, 32px); color: var(--texte-2); }
+	.r :global(a) { color: #FFFFFF; font-weight: 700; }
+	@media (prefers-reduced-motion: reduce) { .signe::after { transition: none; } }
+</style>

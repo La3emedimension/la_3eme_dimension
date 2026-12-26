@@ -13,6 +13,7 @@ interface Props {
 	structuredData?: object | undefined;
 	noIndex?: boolean;
 	hasAlternate?: boolean;
+	/** Ancienne option (menu par-dessus le carrousel) : sans effet depuis la refonte */
 	overlayNav?: boolean;
 }
 
@@ -59,9 +60,7 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://la3emedim.
 	</head>
 	<body>
 		<div class="stack backgrounds">
-			<div class:list={['nav-wrap', { 'nav-wrap--overlay': overlayNav }]}>
-				<Nav locale={locale} />
-			</div>
+			<Nav locale={locale} />
 			<slot />
 			<Footer locale={locale} />
 		</div>
@@ -88,34 +87,9 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://la3emedim.
 		</script>
 
 		<style>
-			:root {
-				--bg-color-light: rgba(224, 224, 229, 0.50);
-				--bg-color-dark: rgba(29, 29, 31, 0.50);
-			}
-
 			.backgrounds {
 				min-height: 100%;
 				isolation: isolate;
-				background: var(--bg-color-light);
-			}
-
-			:root.theme-dark .backgrounds {
-				background: var(--bg-color-dark);
-			}
-
-			@media (forced-colors: active) {
-				/* Deactivate custom backgrounds for high contrast users. */
-				.backgrounds {
-					background: none;
-				}
-			}
-
-			.nav-wrap--overlay {
-				position: absolute;
-				top: 0;
-				left: 0;
-				right: 0;
-				z-index: 500;
 			}
 		</style>
 	</body>

@@ -1,4 +1,5 @@
 ---
+import EntetePage from '../components/refonte/EntetePage.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 import ContactCTA from '../components/ContactCTA.astro';
@@ -6,7 +7,8 @@ import Hero from '../components/Hero.astro';
 ---
 
 <BaseLayout title="Mentions légales & CGV | La 3ème dimension" description="Mentions légales et Conditions Générales de Vente La 3ème dimension">
-	<div class="stack gap-20">
+	<EntetePage titre="Mentions légales et CGV" />
+	<div class="legal-stack">
 		<main class="legal-page">
 			<div class="legal-container">
 				<div class="legal-column">
@@ -17,7 +19,7 @@ import Hero from '../components/Hero.astro';
 					<p>Numéro SIRET : 94334362400012</p>
 					<p>Responsable de la publication : Labro Raphaël</p>
 					<p>Adresse : 266 rue du commandant Bayssade, 82600 Verdun-sur-Garonne </p>
-					<p>Téléphone : En cours de création</p>
+					<p>Téléphone : <a href="tel:+33760853870">07 60 85 38 70</a></p>
 					<p>E-mail : la3emedim@gmail.com</p>
 					<h4>Hébergement du site : </h4>
 					<p>Nom de l'hébergeur : Github</p>
@@ -42,6 +44,7 @@ import Hero from '../components/Hero.astro';
 					SIRET : 943 343 624 00012<br>
 					Adresse : 266 rue du commandant Bayssade, 82600 Verdun-sur-Garonne<br>
 					Site web : la3emedim.fr<br>
+					Téléphone : <a href="tel:+33760853870">07 60 85 38 70</a><br>
 					E-mail : la3emedim@gmail.com</p>
 
 					<h4>1. Champ d'application</h4>
@@ -123,108 +126,11 @@ import Hero from '../components/Hero.astro';
 </BaseLayout>
 
 <style>
-	.legal-page {
-		padding: var(--page-top) 1rem 2rem;
-	}
-
-	.legal-container {
-		display: flex;
-		flex-direction: column;
-		gap: 3rem;
-		max-width: 1400px;
-		margin: 0 auto;
-	}
-
-	.legal-column {
-		flex: 1;
-		min-width: 0;
-	}
-
-	.legal-column h2 {
-		color: var(--gray-0);
-		font-size: var(--text-2xl);
-		margin-bottom: 1.5rem;
-		padding-bottom: 0.5rem;
-		border-bottom: 2px solid var(--accent-regular);
-	}
-
-	h4 {
-		color: var(--gray-0);
-		font-size: var(--text-lg);
-		margin-top: 1.5rem;
-		margin-bottom: 0.5rem;
-		margin-left: 1rem;
-	}
-
-	p {
-		text-align: left;
-		font-size: 0.9rem;
-		line-height: 1.6;
-		color: var(--gray-200);
-		margin: 0.5rem 0;
-		margin-left: 1.5rem;
-		margin-right: 1rem;
-	}
-
-	ul {
-		margin-left: 3rem;
-		margin-right: 1rem;
-		color: var(--gray-200);
-		font-size: 0.9rem;
-		line-height: 1.6;
-	}
-
-	ul li {
-		margin: 0.3rem 0;
-	}
-
-	strong {
-		color: var(--gray-0);
-	}
-
-	@media (min-width: 768px) {
-		.legal-container {
-			flex-direction: row;
-			gap: 2rem;
-			align-items: flex-start;
-		}
-
-		.legal-column {
-			max-height: 80vh;
-			overflow-y: auto;
-			padding-right: 1rem;
-		}
-
-		.legal-column::-webkit-scrollbar {
-			width: 8px;
-		}
-
-		.legal-column::-webkit-scrollbar-track {
-			background: var(--gray-999);
-			border-radius: 4px;
-		}
-
-		.legal-column::-webkit-scrollbar-thumb {
-			background: var(--accent-regular);
-			border-radius: 4px;
-		}
-
-		.legal-column::-webkit-scrollbar-thumb:hover {
-			background: var(--accent-dark);
-		}
-	}
-
-	@media (min-width: 1024px) {
-		.legal-page {
-			padding: var(--page-top) 2rem 3rem;
-		}
-
-		p {
-			font-size: 1rem;
-		}
-
-		ul {
-			font-size: 1rem;
-		}
-	}
+	.legal-page { border-top: 1px solid var(--ligne); }
+	.legal-container { display: flex; flex-wrap: wrap; gap: 1px; }
+	.legal-column { flex: 1 1 420px; box-shadow: 0 0 0 1px var(--ligne); padding: clamp(36px, 4vw, 64px) var(--marge); color: var(--texte-2); font-size: 16px; }
+	.legal-column h2 { font-size: clamp(32px, 3.4vw, 48px); line-height: 1; letter-spacing: -0.035em; color: #FFFFFF; margin-bottom: 0.8em; }
+	.legal-column h4 { margin: 1.6em 0 0.4em; color: #FFFFFF; font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+	.legal-column p { margin: 0 0 0.4em; max-width: 46em; }
+	.legal-column a { color: #FFFFFF; font-weight: 700; }
 </style>

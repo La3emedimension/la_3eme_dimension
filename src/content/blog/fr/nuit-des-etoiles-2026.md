@@ -10,7 +10,7 @@ seoKeywords: "Nuit des Étoiles 2026, Cité de l'espace Toulouse, atelier téles
 category: "evenements"
 ---
 
-# La 3ème Dimension à la Nuit des Étoiles 2026, à la Cité de l'espace
+## La 3ème Dimension à la Nuit des Étoiles 2026, à la Cité de l'espace
 
 Le **vendredi 7 août 2026**, la Cité de l'espace à Toulouse ouvre ses portes en nocturne pour la **Nuit des Étoiles**, organisée par l'Association Française d'Astronomie sur le thème *« Des nuits des étoiles à la nuit de l'étoile »*. Observation du ciel, ateliers, spectacles, et surtout les **Perséides**, la pluie d'étoiles filantes la plus spectaculaire de l'année.
 

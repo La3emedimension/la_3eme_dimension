@@ -12,7 +12,6 @@ import Lightbox from '../components/Lightbox.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import RelatedProducts from '../components/RelatedProducts.astro';
 import ProductFAQ from '../components/ProductFAQ.astro';
-import ShareButton from '../components/ShareButton.astro';
 import ProductTimings from '../components/ProductTimings.astro';
 import ProductReviews from '../components/ProductReviews.astro';
 import { useTranslations, localePath, type Locale } from '../i18n';
@@ -218,7 +217,6 @@ const finalStructuredData = mergedProductSchema
     />
   )}
 
-  <ShareButton title={productName} url={Astro.url.href} />
 
   {faqs && faqs.length > 0 && (
     <ProductFAQ faqs={faqs} productName={productName} />

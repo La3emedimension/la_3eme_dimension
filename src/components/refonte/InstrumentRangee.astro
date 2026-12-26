@@ -1,0 +1,84 @@
+---
+// Une rangée d'instrument : logo sur sa couleur, média (photo ou vidéo), puis texte,
+// caractéristiques et barre de prix.
+interface Props {
+	couleur: 'rose' | 'bleu' | 'jaune';
+	id?: string;
+	logo?: { src: string; alt: string; width: number; height: number; largeur: string };
+	logoTexte?: string;
+	titre: string;
+	texte: string;
+	specs: [string, string][];
+	prix: string;
+	action: string;
+	href: string;
+	fondMedia?: 'creme' | 'aucun';
+}
+const { couleur, id, logo, logoTexte, titre, texte, specs, prix, action, href, fondMedia = 'aucun' } = Astro.props;
+---
+<div class="l3-rangee" id={id}>
+	<div class:list={['l3-case', 'case-logo', `l3-${couleur}`, couleur]}>
+		{logo
+			? <img class="logo" src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} style={`width: ${logo.largeur}`} loading="lazy" />
+			: <span class="l3-titre logo-texte">{logoTexte}</span>}
+	</div>
+	<div class:list={['l3-case', 'case-media', { 'l3-creme': fondMedia === 'creme' }]}>
+		<slot name="media" />
+	</div>
+	<div class:list={['l3-case', 'case-texte', `l3-${couleur}`, couleur]}>
+		<div class="corps">
+			<h3 class="l3-titre">{titre}</h3>
+			<p>{texte}</p>
+			<ul class="l3-specs">
+				{specs.map(([k, v]) => <li><span class="l3-cle">{k}</span><span class="l3-val">{v}</span></li>)}
+			</ul>
+		</div>
+		<a class:list={['l3-barre', 'l3-barre--sombre', couleur]} href={href}>
+			<span class="l3-titre l3-prix">{prix}</span>
+			<span class="l3-surtitre">{action}</span>
+		</a>
+	</div>
+</div>
+
+<style>
+	.case-logo, .case-media, .case-texte { --base: 380px; }
+	.case-logo {
+		min-height: clamp(380px, 38vw, 560px);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	.logo { max-width: 380px; height: auto; }
+	.rose .logo, .jaune .logo-texte { filter: drop-shadow(0 4px 0 var(--bleu)) drop-shadow(0 4px 0 var(--bleu)) drop-shadow(0 4px 0 var(--bleu)); }
+	.bleu .logo { filter: none; }
+	.logo-texte { font-size: clamp(100px, 9.6vw, 140px); text-shadow: none !important; }
+	.case-media { min-height: clamp(340px, 38vw, 560px); }
+	.case-media :global(img) {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.case-texte { display: flex; flex-direction: column; }
+	.corps {
+		padding: var(--marge);
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+		flex: 1 1 auto;
+	}
+	.corps h3 { line-height: 1; font-size: clamp(30px, 3vw, 42px); }
+	/* Texte sur la couleur de l'instrument : blanc, avec une ombre douce pour la lecture */
+	.case-texte { color: #FFFFFF; }
+	.corps p { color: #FFFFFF; font-weight: 600; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
+	.rose .corps h3, .jaune .corps h3 { text-shadow: var(--ombre-titre-bleue); }
+	.bleu .corps h3 { text-shadow: var(--ombre-titre-jaune); }
+	.case-texte .l3-specs > :global(*) { border-color: rgba(255, 255, 255, 0.45); }
+	.case-texte .l3-specs :global(.l3-cle) { color: #FFFFFF; opacity: 0.9; }
+	.jaune .corps p, .jaune .l3-specs :global(.l3-cle) { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+	.l3-specs { margin-top: auto; padding-top: 8px; }
+	.l3-barre.rose .l3-prix, .l3-barre.l3-rose .l3-prix, .l3-barre.l3-jaune .l3-prix { text-shadow: var(--ombre-titre-bleue); }
+	.l3-barre.l3-bleu .l3-prix, .l3-barre.bleu .l3-prix { text-shadow: var(--ombre-titre-jaune); }
+	.l3-barre.jaune .l3-prix { text-shadow: var(--ombre-titre-bleue); }
+</style>

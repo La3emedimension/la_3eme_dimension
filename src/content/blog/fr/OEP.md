@@ -14,7 +14,7 @@ seoKeywords: "oculaire open source, oculaire Plössl, impression 3D astronomie, 
 category: "coulisses"
 ---
 
-# Comment fabriquer son propre Plössl !
+## Comment fabriquer son propre Plössl !
 ## OEP pour "Open Eyepiece Project"
 
 Depuis quelque temps, je travaille sur une idée : concevoir un oculaire open source imprimé en 3D.

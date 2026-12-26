@@ -10,7 +10,7 @@ seoKeywords: "MIF Expo Paris, Salon Made in France, artisanat français, lunette
 category: "evenements"
 ---
 
-# La 3ème Dimension au Salon Made in France 2026
+## La 3ème Dimension au Salon Made in France 2026
 
 Du **12 au 15 novembre 2026**, **La 3ème Dimension** sera présente au **MIF Expo**, le salon Made in France, à Paris, Porte de Versailles.
 

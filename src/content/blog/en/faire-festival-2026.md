@@ -10,7 +10,7 @@ seoKeywords: "Faire Festival Toulouse, RoseLab, maker event, 3D printed telescop
 category: "evenements"
 ---
 
-# La 3ème Dimension at Faire Festival 2026
+## La 3ème Dimension at Faire Festival 2026
 
 From May 28 to 30, 2026, the **Faire Festival** takes over **La Cité, RoseLab** in Toulouse. Three days to learn, create, repair and share around making, DIY and the circular economy.
 

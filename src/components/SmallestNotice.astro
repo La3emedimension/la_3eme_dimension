@@ -1,0 +1,259 @@
+---
+import { getCollection } from 'astro:content';
+import FicheLayout from '../layouts/FicheLayout.astro';
+import Tete from './fiche/Tete.astro';
+import Videos from './fiche/Videos.astro';
+import AssemblyGuide from './AssemblyGuide.astro';
+import TravelSection from './TravelSection.astro';
+import CommunityMap from './CommunityMap.astro';
+import { type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const en = locale === 'en';
+
+const products = await getCollection('products');
+const smallestProduct = products.find(product => product.id.includes('smallest') && product.id.startsWith(locale)) ?? products.find(product => product.id.includes('smallest'));
+
+if (!smallestProduct) {
+	console.error('Available product IDs:', products.map(p => p.id));
+	throw new Error('Smallest product not found');
+}
+
+const productConfig = smallestProduct.data;
+
+// Modify for notice page - adjust title and description
+const noticeConfig = {
+	...productConfig,
+	seoTitle: (en ? "Smallest manual - Assembly guide | La 3ème dimension" : "Notice Smallest - Guide de montage | La 3ème dimension"),
+	seoDescription: (en ? "Complete assembly manual for the Smallest telescope. Step-by-step guide, observing tips and technical information." : "Notice de montage complète du télescope Smallest. Guide pas à pas, conseils d'observation et informations techniques."),
+	sections: [
+		...productConfig.sections.map(section => {
+			if (section.type === 'hero') {
+				const { primaryCta, ...sectionData } = section.data;
+				return {
+					...section,
+					data: {
+						...sectionData,
+						title: (en ? "Smallest manual" : "Notice Smallest"),
+						tagline: (en ? "Complete assembly guide" : "Guide de montage complet"),
+						description: (en ? "Assembly manual for your Smallest telescope. Follow the steps to assemble your telescope in a few minutes and enjoy the starry sky." : "Notice de montage de votre télescope Smallest. Suivez les étapes pour assembler votre télescope en quelques minutes et profiter du ciel étoilé."),
+						warning: (en ? "⚠️ Never look at the Sun: risk of serious and irreversible eye damage." : "⚠️ Ne jamais regarder le soleil, Risque de lésions oculaires graves et irréversibles."),
+						primaryCta: { "text": (en ? "Download the PDF manual" : "Télécharger la notice PDF"), "href": "/assets/smallest-assembly-01.pdf" }
+					}
+				};
+			}
+			return section;
+		}).slice(0, 1), // Hero seulement
+
+		// Ajouter la section Notice de montage après le hero
+		{
+			type: 'custom',
+			id: 'section-assembly-guide',
+			customComponent: AssemblyGuide,
+			data: {
+				title: (en ? "Assembly manual" : "Notice de montage"),
+				subtitle: "",
+				steps: [
+					{
+						number: 1,
+						title: "",
+						description: (en ? "Secure the assembly with the 4 screws A (M4x25) to hold the structure." : "Fixer l'ensemble avec les 4 vis A (M4x25) pour maintenir la structure."),
+						image: "/assets/smallestmontage3.png",
+						alt: (en ? "Fastening with M4x25 screws" : "Fixation avec vis M4x25")
+					},
+					{
+						number: 2,
+						title: "",
+						description: (en ? "Attach the primary mirror to its holder with the screws B (M4x40)." : "Fixer le miroir primaire sur son support avec les vis B (M4x40)."),
+						image: "/assets/smallestmontage4.png",
+						alt: (en ? "Attaching the primary mirror" : "Fixation du miroir primaire")
+					},
+					{
+						number: 3,
+						title: "",
+						description: (en ? "Join the two half-circles (arcs) with the screws E (M4x25)." : "Assembler les deux demi-cercles (arcs) avec les vis E (M4x25)."),
+						image: "/assets/smallestmontage5.png",
+						alt: (en ? "Joining the half-circles" : "Assemblage des demi-cercles")
+					},
+					{
+						number: 4,
+						title: "",
+						description: (en ? "Assemble the focuser and attach the arcs to the structure with the screws C, D and F (M4x25)." : "Assembler le porte-oculaire et fixer les arcs sur la structure avec les vis C, D et F (M4x25)."),
+						image: "/assets/smallestmontage6.png",
+						alt: (en ? "Assembling the focuser and attaching the arcs" : "Assemblage du porte-oculaire et fixation des arcs")
+					},
+					{
+						number: 5,
+						title: "",
+						description: (en ? "Place the assembly on the Dobsonian base (altazimuth mount)." : "Positionner l'ensemble sur la base Dobson (monture altazimutale)."),
+						image: "/assets/smallestmontage7.png",
+						alt: (en ? "Mounting on the Dobsonian base" : "Montage sur la base Dobson")
+					},
+					{
+						number: 6,
+						title: "",
+						description: (en ? "Secure the primary mirror for good. Your Smallest telescope is ready to observe!" : "Fixer définitivement le miroir primaire. Votre télescope Smallest est prêt pour l'observation !"),
+						image: "/assets/smallestmontage8.png",
+						alt: (en ? "Final mirror fastening - assembled telescope" : "Fixation finale du miroir - télescope assemblé")
+					}
+				]
+			}
+		},
+
+		// Ajouter la section Retrait/ajout du miroir dans le barillet
+		{
+			type: 'custom',
+			id: 'section-mirror-cell',
+			customComponent: AssemblyGuide,
+			data: {
+				title: (en ? "Removing or adding a mirror in the cell" : "Retirer ou ajouter un miroir dans le barillet"),
+				subtitle: "",
+				steps: [
+					{
+						number: 1,
+						title: "",
+						description: (en ? "Remove the light shield." : "Retirer le pare-lumière."),
+						image: "/assets/Smallestmontage1.jpeg",
+						alt: (en ? "Removing the light shield" : "Retrait du pare-lumière")
+					},
+					{
+						number: 2,
+						title: "",
+						description: (en ? "Remove the top screw so you can take off the primary mirror's protective screen." : "Retirer la vis supérieure pour pouvoir retirer l'écran de protection du miroir primaire."),
+						image: "/assets/Smallestmontage2.jpeg",
+						alt: (en ? "Removing the top screw and the protective screen" : "Retrait de la vis supérieure et de l'écran de protection")
+					},
+					{
+						number: 3,
+						title: "",
+						description: (en ? "Remove the 3 screws marked by the pink circle, then remove the chamfer mask and the 3 black anti-drop pads. You can then place the mirror.<br><strong>⚠️ Caution:</strong> do not overtighten the screws; they should barely touch, otherwise they can distort the optics and cause astigmatism." : "Retirer l'ensemble des 3 vis indiquées par le cercle rose, puis retirer le masque de chanfrein et les 3 patins antichute noirs. Vous pouvez alors placer le miroir.<br><strong>⚠️ Attention :</strong> ne pas trop serrer les vis, elles doivent être à peine en contact, cela peut déformer l'optique et créer de l'astigmatisme."),
+						image: "/assets/Smallestmontage3.jpeg",
+						alt: (en ? "Removing the screws, the chamfer mask and the anti-drop pads" : "Retrait des vis, du masque de chanfrein et des patins antichute")
+					}
+				]
+			}
+		},
+
+		// Ajouter la section vidéo après la notice
+		...productConfig.sections.filter(section => section.type === 'video'),
+
+		// Ajouter la section voyage après la vidéo
+		{
+			type: 'custom',
+			id: 'section-voyage',
+			customComponent: TravelSection,
+			data: {
+				title: (en ? "Need to travel? The counterweight is removable." : "Vous avez besoin de voyager ? Le leste est amovible."),
+				description: (en ? "To make your Smallest easier to carry, the counterweight can be removed. Find out how in this section." : "Pour faciliter le transport de votre télescope Smallest, le leste peut être retiré. Découvrez comment dans cette section."),
+				image: { src: "/assets/smallest-poids.jpg", alt: (en ? "Smallest - Weight and portability" : "Smallest - Poids et portabilité") }
+			}
+		},
+
+		// Ajouter la section rangement après le voyage
+		{
+			type: 'custom',
+			id: 'section-rangement',
+			customComponent: TravelSection,
+			data: {
+				title: (en ? "Storage" : "Rangement"),
+				description: (en ? "Between observing sessions, store your Smallest away from dust and moisture." : "Entre deux observations, rangez votre télescope Smallest à l'abri de la poussière et de l'humidité."),
+				image: { src: "/assets/smallestrangement.png", alt: (en ? "Smallest - Storing the telescope" : "Smallest - Rangement du télescope") }
+			}
+		},
+
+		// Ajouter la carte de la communauté
+		{
+			type: 'custom',
+			id: 'section-community',
+			customComponent: CommunityMap,
+			data: {
+				title: (en ? "Community map" : "Carte de la communauté"),
+				locale
+			}
+		}
+	],
+
+	// Mise à jour de la navigation pour inclure la section montage
+	navigationItems: [
+		{ "id": "section-hero", "label": (en ? "Overview" : "Présentation") },
+		{ "id": "section-assembly-guide", "label": (en ? "Manual" : "Notice") },
+		{ "id": "section-mirror-cell", "label": (en ? "Mirror cell" : "Barillet") },
+		{ "id": "section-video", "label": (en ? "Assembly" : "Montage") },
+		{ "id": "section-voyage", "label": (en ? "Transport" : "Transport") },
+		{ "id": "section-rangement", "label": (en ? "Storage" : "Rangement") },
+		{ "id": "section-community", "label": (en ? "Community" : "Communauté") }
+	]
+};
+const hero = noticeConfig.sections[0].data;
+---
+
+<FicheLayout product={{ ...smallestProduct, data: noticeConfig }} locale={locale}>
+	<div class="notice-smallest">
+		<Tete
+			locale={locale}
+			couleur="bleu"
+			logo={{ src: '/assets/refonte/logo-smallest-jaune.png', alt: 'Smallest', width: 1059, height: 316, largeur: 'min(100%, 380px)' }}
+			titre={hero.title}
+			logoDansTitre
+			texte={hero.description}
+			image={{ src: '/assets/refonte/smallest-detoure.webp', alt: en ? 'The assembled Smallest' : 'Le Smallest monté', width: 1112, height: 736, detoure: true }}
+			action={{ texte: hero.primaryCta.text, href: hero.primaryCta.href }}
+		/>
+		<div class="l3-rangee"><p class="l3-case avert" style="--base: 100%" set:html={hero.warning} /></div>
+		<nav class="sommaire" aria-label={en ? 'In this manual' : 'Dans cette notice'}>
+			<ul>{noticeConfig.navigationItems.filter((n) => n.id !== 'section-hero').map((n) => <li><a href={`#${n.id}`}>{n.label}</a></li>)}</ul>
+		</nav>
+		{noticeConfig.sections.slice(1).map((section: any) => {
+			if (section.type === 'video') {
+				return <Videos id={section.id} titre={section.data.title} sousTitre={section.data.description} videos={[{ videoId: section.data.videoId, videoTitle: section.data.videoTitle }]} locale={locale} />;
+			}
+			const Component = section.customComponent;
+			return <section id={section.id} class="outil"><Component {...section.data} locale={locale} /></section>;
+		})}
+	</div>
+</FicheLayout>
+
+<div id="sn-card" style="display:none;position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;background:#111112;border:1px solid #4B4B52;border-top:6px solid #3F93E0;padding:1.25rem 1.5rem;box-shadow:0 8px 32px rgba(0,0,0,0.4);max-width:280px;">
+  <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#7DBBF2;margin-bottom:0.75rem;">🔭 {en ? 'Product card' : 'Carte produit'}</div>
+  <div style="margin-bottom:0.5rem;">
+    <div style="font-size:0.7rem;color:#9A9AA2;margin-bottom:0.15rem;">{en ? 'Product' : 'Produit'}</div>
+    <div style="font-size:0.95rem;font-weight:600;color:#fff;">{en ? 'Smallest telescope' : 'Télescope Smallest'}</div>
+  </div>
+  <div style="margin-bottom:0.5rem;">
+    <div style="font-size:0.7rem;color:#9A9AA2;margin-bottom:0.15rem;">{en ? 'Serial number' : 'Numéro de série'}</div>
+    <div id="sn-value" style="font-size:1rem;font-weight:700;font-family:monospace;color:#7DBBF2;letter-spacing:0.1em;"></div>
+  </div>
+  <div id="sn-date-row" style="display:none;margin-bottom:0.5rem;">
+    <div style="font-size:0.7rem;color:#9A9AA2;margin-bottom:0.15rem;">{en ? 'Purchase date' : 'Date d’achat'}</div>
+    <div id="sn-date" style="font-size:0.9rem;font-weight:500;color:#e2e8f0;"></div>
+  </div>
+  <div style="margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid #4B4B52;font-size:0.7rem;color:#9A9AA2;">La 3ème Dimension — la3emedim.fr</div>
+</div>
+
+<script is:inline>
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    const sn = params.get('sn');
+    if (!sn) return;
+    if (!/^SMA\d{7}$/.test(sn)) return;
+    document.getElementById('sn-value').textContent = sn;
+    const d = params.get('d');
+    if (d && d.length === 8) {
+      const dateStr = d.slice(6,8) + '/' + d.slice(4,6) + '/' + d.slice(0,4);
+      document.getElementById('sn-date').textContent = dateStr;
+      document.getElementById('sn-date-row').style.display = 'block';
+    }
+    document.getElementById('sn-card').style.display = 'block';
+  })();
+</script>
+
+<style>
+	.avert { margin: 0; padding: 20px var(--marge); font-weight: 700; color: #FFFFFF; background: var(--noir); border-left: 6px solid var(--jaune); }
+	.sommaire { border-bottom: 1px solid var(--ligne); position: sticky; top: 0; z-index: 40; background: var(--fond); }
+	.sommaire ul { display: flex; gap: 4px 26px; overflow-x: auto; margin: 0; padding: 14px var(--marge); list-style: none; scrollbar-width: none; }
+	.sommaire a { color: #FFFFFF; font-weight: 700; white-space: nowrap; text-decoration: none; }
+	.sommaire a:hover { text-decoration: underline; }
+	.notice-smallest :global(section[id]) { scroll-margin-top: 56px; }
+	.outil { border-bottom: 1px solid var(--ligne); }
+</style>

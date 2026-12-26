@@ -17,10 +17,12 @@ category: "actualites"
 
 A great way to end the year: the **[Lumi educational refractor](/en/product/lumi/)** is featured in the **Technofolies** section of **Science & Vie #1311**, the December 2026 issue.
 
+<!-- image à ajouter dans public/assets/presse/page-science-et-vie-1311.jpg
 <figure>
   <img src="/assets/presse/page-science-et-vie-1311.jpg" alt="Lumi in the Technofolies section of Science & Vie #1311" style="margin-bottom: 0.5rem;">
   <figcaption style="text-align: center; font-size: 0.9rem; color: var(--gray-400);">Science & Vie #1311, December 2026, Technofolies section.</figcaption>
 </figure>
+-->
 
 ## A telescope to understand as much as to use
 

@@ -16,7 +16,7 @@ seoKeywords: "ZWO seestar S50, 3D printed accessories, seestar baffle, bahtinov 
 category: "astronomie"
 ---
 
-**See the product page:** <a class="button" href="/en/product/SeestarS50/">Order</a>
+**Order:** <a class="button" href="mailto:la3emedim@gmail.com?subject=Order%20Seestar%20S50%20pack">Order by email</a>
 
 ## The project
 

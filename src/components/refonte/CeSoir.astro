@@ -1,0 +1,52 @@
+---
+// « Ce soir » : ce que montre l'instrument, en quatre gravures à franges.
+import type { Locale } from '../../i18n';
+interface Props {
+	locale?: Locale;
+	avecTextes?: boolean;
+	/** Objets à afficher à la place des quatre par défaut ; sans gravure, le texte prend la case */
+	items?: { img?: string; nom: string; texte: string }[];
+}
+const { locale = 'fr', avecTextes = false, items } = Astro.props;
+const objets = items ?? (locale === 'en'
+	? [
+		{ img: 'lune', nom: 'The Moon', texte: 'The seas, the craters and the relief along the shadow line.' },
+		{ img: 'jupiter', nom: 'Jupiter', texte: 'A small disc, often with its moons alongside.' },
+		{ img: 'saturne', nom: 'Saturn', texte: 'Tiny, but clearly there.' },
+		{ img: 'amas', nom: 'Star clusters', texte: 'Faint glows, best found under a dark sky.' },
+	]
+	: [
+		{ img: 'lune', nom: 'La Lune', texte: 'Les mers, les cratères et le relief à la limite de l’ombre.' },
+		{ img: 'jupiter', nom: 'Jupiter', texte: 'Un petit disque, souvent accompagné de ses satellites.' },
+		{ img: 'saturne', nom: 'Saturne', texte: 'Minuscule, mais bien là.' },
+		{ img: 'amas', nom: 'Les amas', texte: 'Des lueurs diffuses, à chercher sous un ciel bien noir.' },
+	]);
+---
+<div class="l3-rangee">
+	{objets.map((o) => (
+		<div class="l3-case objet">
+			{o.img && <img src={`/assets/refonte/gravure-${o.img}.svg`} alt="" width="480" height="480" loading="lazy" />}
+			<h3 class:list={['l3-titre', { seul: !o.img }]} set:html={o.nom} />
+			{(avecTextes || !o.img) && <p set:html={o.texte} />}
+		</div>
+	))}
+</div>
+
+<style>
+	.objet { --base: 170px; padding-bottom: clamp(20px, 2.4vw, 32px); }
+	img { display: block; width: 100%; height: auto; }
+	h3 {
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+		font-size: clamp(22px, 2.3vw, 32px);
+		padding: 0 var(--marge);
+	}
+	h3.seul { padding-top: clamp(28px, 3vw, 44px); }
+	p :global(a) { color: #FFFFFF; font-weight: 700; }
+	p {
+		margin: 8px 0 0;
+		padding: 0 var(--marge);
+		color: var(--texte-2);
+		font-size: 15px;
+	}
+</style>

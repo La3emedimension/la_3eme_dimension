@@ -1,7 +1,8 @@
 ---
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import Icon from "../../../components/Icon.astro";
+import ArticleEntete from "../../../components/refonte/ArticleEntete.astro";
+import ArticlePied from "../../../components/refonte/ArticlePied.astro";
 import Lightbox from "../../../components/Lightbox.astro";
 import GameLauncher from "../../../components/GameLauncher.astro";
 import { localePath, type Locale } from '../../../i18n';
@@ -53,72 +54,29 @@ const formatDate = (date: Date) => {
   ogImage={entry.data.img ? `https://la3emedim.fr${entry.data.img}` : "https://la3emedim.fr/assets/preview.png"}
   hasAlternate={hasAlternate}
 >
-  <div class="stack gap-20 lg:gap-48">
-    <div class="wrapper">
-      <header class="blog-header">
-        <nav class="breadcrumb">
-          <a href={localePath('/blog/', locale)}>
-            <Icon icon="arrow-left" size="1em" />
-            Back to blog
-          </a>
-        </nav>
+  <ArticleEntete
+    locale={locale}
+    titre={entry.data.title}
+    date={entry.data.publishDate}
+    rubrique={entry.data.category}
+    img={entry.data.img}
+    imgAlt={entry.data.img_alt}
+    masquerImage={hideTopHeroImage}
+    filigrane={isSergePortrait ? 'M@s' : undefined}
+    credit={isFlorianPortrait ? 'photo: Laurent Vivé' : undefined}
+  />
 
-        <div class="article-meta">
-          <time datetime={entry.data.publishDate.toISOString()}>
-            {formatDate(entry.data.publishDate)}
-          </time>
-          <h1>{entry.data.title}</h1>
-        </div>
 
-        {entry.data.img && !hideTopHeroImage && (
-          <div class={isSergePortrait ? "hero-image-wrapper with-watermark" : "hero-image-wrapper"}>
-            <img src={entry.data.img} alt={entry.data.title} class="hero-image" loading="eager" decoding="async" />
-            {isSergePortrait && (
-              <div class="watermark">M@s</div>
-            )}
-          </div>
-        )}
-        {isFlorianPortrait && (
-          <p class="photo-credit">photo: Laurent Vivé</p>
-        )}
-      </header>
-
-      <main class="blog-content">
+      <main class="blog-content l3-article">
         <Content />
         {(entrySlug === 'jeu-collimation-telescope' || entrySlug === 'jeu-lumi-astronomie') && <GameLauncher closeLabel="Close the game" closeText="Close" />}
       </main>
 
-      <footer class="blog-footer">
-        <nav class="back-to-blog">
-          <a href={localePath('/blog/', locale)}>
-            <Icon icon="arrow-left" size="1em" />
-            View all articles
-          </a>
-        </nav>
-      </footer>
-    </div>
-  </div>
+  <ArticlePied locale={locale} titre={entry.data.title} />
 
   <Lightbox locale={locale} />
 </BaseLayout>
 
 <style>
-  .blog-header { padding-top: var(--page-top); margin-bottom: 3rem; }
-  .breadcrumb { margin-bottom: 2rem; }
-  .breadcrumb a { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--accent-regular); text-decoration: none; font-size: var(--text-sm); font-weight: 500; }
-  .article-meta { text-align: center; margin-bottom: 2rem; }
-  .article-meta time { display: block; font-size: var(--text-sm); color: var(--gray-400); text-transform: uppercase; margin-bottom: 1rem; }
-  .article-meta h1 { font-size: var(--text-4xl); font-weight: 700; background: var(--gradient-accent); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0; }
-  .hero-image-wrapper { position: relative; width: 100%; }
-  .hero-image { width: 100%; max-height: 400px; object-fit: cover; border-radius: 1rem; box-shadow: var(--shadow-md); }
-  .hero-image-wrapper.with-watermark .watermark { position: absolute; bottom: 10px; right: 20px; color: rgba(255, 255, 255, 0.7); font-size: var(--text-sm); font-weight: 600; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8); pointer-events: none; z-index: 10; }
-  .photo-credit { text-align: right; font-size: var(--text-xs); color: var(--gray-400); font-style: italic; margin-top: 0.5rem; margin-bottom: 1rem; }
-  .blog-content { max-width: 65ch; margin: 0 auto; line-height: 1.7; }
-  .blog-content :global(h2) { font-size: var(--text-2xl); font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--gray-100); }
-  .blog-content :global(p) { margin-bottom: 1.5rem; color: var(--gray-300); }
-  .blog-content :global(img) { width: 100%; height: auto; border-radius: 0.5rem; margin: 2rem 0; box-shadow: var(--shadow-sm); }
-  .blog-content :global(.button) { color: white !important; text-decoration: none !important; }
-  .blog-content :global(.button:hover) { color: white !important; }
-  .blog-footer { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--gray-800); text-align: center; }
-  .back-to-blog a { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--accent-regular); text-decoration: none; font-weight: 500; padding: 0.75rem 1.5rem; border: 1px solid var(--accent-regular); border-radius: 2rem; }
+  .starmap-embed { margin: 3rem 0; }
 </style>

@@ -9,8 +9,8 @@ export const en: Translations = {
   },
   footer: {
     tagline: 'Design, manufacturing and 3D printing workshop',
-    copyright: 'La 3eme dimension | Siret: 94334362400012',
-    legalMention: 'Legal notice / T&C',
+    copyright: 'La 3ème Dimension · Siret 943 343 624 00012',
+    legalMention: 'Legal notice and T&C',
   },
   contact: {
     title: 'A question about our products?',

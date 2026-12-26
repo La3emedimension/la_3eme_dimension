@@ -1,7 +1,8 @@
 ---
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Icon from "../../components/Icon.astro";
+import ArticleEntete from "../../components/refonte/ArticleEntete.astro";
+import ArticlePied from "../../components/refonte/ArticlePied.astro";
 import FocalCalculator from "../../components/FocalCalculator.astro";
 import StarMap from "../../components/StarMap.astro";
 import GameLauncher from "../../components/GameLauncher.astro";
@@ -156,43 +157,20 @@ const formatDate = (date: Date) => {
   structuredData={structuredData}
   hasAlternate={hasAlternate}
 >
-  <div class="stack gap-20 lg:gap-48">
-    <div class="wrapper">
-      <header class="blog-header">
-        <nav class="breadcrumb">
-          <a href={localePath('/blog/', locale)}>
-            <Icon icon="arrow-left" size="1em" />
-            Retour au blog
-          </a>
-        </nav>
-        
-        <div class="article-meta">
-          <time datetime={entry.data.publishDate.toISOString()}>
-            {formatDate(entry.data.publishDate)}
-          </time>
-          <h1>{entry.data.title}</h1>
-        </div>
+  <ArticleEntete
+    locale={locale}
+    titre={entry.data.title}
+    date={entry.data.publishDate}
+    rubrique={entry.data.category}
+    img={entry.data.img}
+    imgAlt={entry.data.img_alt}
+    masquerImage={hideTopHeroImage}
+    filigrane={isSergePortrait ? 'M@s' : undefined}
+    credit={isFlorianPortrait ? 'photo: Laurent Vivé' : undefined}
+  />
 
-        {entry.data.img && !hideTopHeroImage && (
-          <div class={isSergePortrait ? "hero-image-wrapper with-watermark" : "hero-image-wrapper"}>
-            <img
-              src={entry.data.img}
-              alt={entry.data.title}
-              class="hero-image"
-              loading="eager"
-              decoding="async"
-            />
-            {isSergePortrait && (
-              <div class="watermark">M@s</div>
-            )}
-          </div>
-        )}
-        {isFlorianPortrait && (
-          <p class="photo-credit">photo: Laurent Vivé</p>
-        )}
-      </header>
 
-      <main class="blog-content">
+      <main class="blog-content l3-article">
         <Content />
         {(entrySlug === 'jeu-collimation-telescope' || entrySlug === 'jeu-lumi-astronomie') && <GameLauncher closeLabel="Fermer le jeu" />}
       </main>
@@ -218,263 +196,13 @@ const formatDate = (date: Date) => {
         </div>
       )}
 
-      <footer class="blog-footer">
-        <nav class="back-to-blog">
-          <a href={localePath('/blog/', locale)}>
-            <Icon icon="arrow-left" size="1em" />
-            Voir tous les articles
-          </a>
-        </nav>
-      </footer>
-    </div>
-  </div>
+  <ArticlePied locale={locale} titre={entry.data.title} />
 
   <Lightbox locale={locale} />
 </BaseLayout>
 
 <style>
-  .blog-header {
-    padding-top: var(--page-top);
-    margin-bottom: 3rem;
-  }
-
-  .breadcrumb {
-    margin-bottom: 2rem;
-  }
-
-  .breadcrumb a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--accent-regular);
-    text-decoration: none;
-    font-size: var(--text-sm);
-    font-weight: 500;
-    transition: color var(--theme-transition);
-  }
-
-  .breadcrumb a:hover {
-    color: var(--accent-light);
-  }
-
-  .article-meta {
-    text-align: center;
-    margin-bottom: 2rem;
-  }
-
-  .article-meta time {
-    display: block;
-    font-size: var(--text-sm);
-    color: var(--gray-400);
-    text-transform: uppercase;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    margin-bottom: 1rem;
-  }
-
-  .article-meta h1 {
-    font-size: var(--text-4xl);
-    font-weight: 700;
-    line-height: 1.2;
-    background: var(--gradient-accent);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin: 0;
-  }
-
-  .hero-image-wrapper {
-    position: relative;
-    width: 100%;
-  }
-
-  .hero-image {
-    width: 100%;
-    max-height: 400px;
-    object-fit: cover;
-    object-position: center 70%;
-    border-radius: 1rem;
-    box-shadow: var(--shadow-md);
-  }
-
-  .hero-image-wrapper.with-watermark .watermark {
-    position: absolute;
-    bottom: 10px;
-    right: 20px;
-    color: rgba(255, 255, 255, 0.7);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
-    pointer-events: none;
-    z-index: 10;
-  }
-
-  .photo-credit {
-    text-align: right;
-    font-size: var(--text-xs);
-    color: var(--gray-400);
-    font-style: italic;
-    margin-top: 0.5rem;
-    margin-bottom: 1rem;
-  }
-
-  .blog-content {
-    max-width: 65ch;
-    margin: 0 auto;
-    line-height: 1.7;
-  }
-
-  .blog-content :global(h1) {
-    font-size: var(--text-3xl);
-    font-weight: 700;
-    margin-top: 2.5rem;
-    margin-bottom: 1.5rem;
-    color: var(--gray-0);
-    text-align: left;
-  }
-
-  .blog-content :global(h2) {
-    font-size: var(--text-2xl);
-    font-weight: 600;
-    margin-top: 2rem;
-    margin-bottom: 1rem;
-    color: var(--gray-100);
-    text-align: left;
-  }
-
-  .blog-content :global(h3) {
-    font-size: var(--text-xl);
-    font-weight: 600;
-    margin-top: 1.5rem;
-    margin-bottom: 0.75rem;
-    color: var(--gray-200);
-    text-align: left;
-  }
-
-  .blog-content :global(h4) {
-    font-size: var(--text-lg);
-    font-weight: 600;
-    margin-top: 1.25rem;
-    margin-bottom: 0.5rem;
-    color: var(--gray-300);
-    text-align: left;
-  }
-
-  .blog-content :global(p) {
-    margin-bottom: 1.5rem;
-    color: var(--gray-300);
-  }
-
-  .blog-content :global(img) {
-    width: 100%;
-    height: auto;
-    border-radius: 0.5rem;
-    margin: 2rem 0;
-    box-shadow: var(--shadow-sm);
-  }
-
-  .blog-content :global(blockquote) {
-    border-left: 4px solid var(--accent-regular);
-    padding-left: 1.5rem;
-    margin: 2rem 0;
-    font-style: italic;
-    color: var(--gray-400);
-  }
-
-  .blog-content :global(ul),
-  .blog-content :global(ol) {
-    margin-bottom: 1.5rem;
-    padding-left: 2rem;
-  }
-
-  .blog-content :global(li) {
-    margin-bottom: 0.5rem;
-    color: var(--gray-300);
-  }
-
-  .blog-content :global(a) {
-    color: var(--accent-regular);
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
-    transition: color var(--theme-transition);
-  }
-
-  .blog-content :global(a:hover) {
-    color: var(--accent-light);
-  }
-
-  .blog-content :global(.button) {
-    color: white !important;
-    text-decoration: none !important;
-  }
-
-  .blog-content :global(.button:hover) {
-    color: white !important;
-  }
-
-  .blog-content :global(code) {
-    background: var(--gray-800);
-    padding: 0.25rem 0.5rem;
-    border-radius: 0.25rem;
-    font-size: 0.9em;
-    color: var(--gray-100);
-  }
-
-  .blog-content :global(pre) {
-    background: var(--gray-800);
-    padding: 1.5rem;
-    border-radius: 0.5rem;
-    overflow-x: auto;
-    margin: 2rem 0;
-  }
-
-  .blog-content :global(pre code) {
-    background: transparent;
-    padding: 0;
-  }
-
-  .starmap-embed {
-    margin: 3rem 0;
-  }
-
-  .blog-footer {
-    margin-top: 4rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--gray-800);
-    text-align: center;
-  }
-
-  .back-to-blog a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--accent-regular);
-    text-decoration: none;
-    font-weight: 500;
-    padding: 0.75rem 1.5rem;
-    border: 1px solid var(--accent-regular);
-    border-radius: 2rem;
-    transition: all var(--theme-transition);
-  }
-
-  .back-to-blog a:hover {
-    background: var(--accent-regular);
-    color: var(--accent-text-over);
-  }
-
-  @media (max-width: 50em) {
-    .article-meta h1 {
-      font-size: var(--text-3xl);
-    }
-
-    .blog-content {
-      max-width: none;
-    }
-
-    .hero-image {
-      max-height: 300px;
-    }
-  }
+  .starmap-embed { margin: 3rem auto; max-width: 1200px; padding: 0 var(--marge); }
 
   /* Styles pour le calculateur de focale */
   .focal-calculator-wrapper {
@@ -483,11 +211,8 @@ const formatDate = (date: Date) => {
 
   .focal-calculator {
     padding: 2rem;
-    background: var(--gradient-subtle);
-    background: var(--glass-sheen), var(--glass-tint);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
-    backdrop-filter: blur(20px) saturate(160%);
-    border-radius: 1rem;
+        background: var(--glass-sheen), var(--glass-tint);
+            border-radius: 0;
     border: 1px solid var(--glass-border-color);
     box-shadow: var(--glass-highlight);
   }
@@ -512,7 +237,7 @@ const formatDate = (date: Date) => {
     width: 100%;
     padding: 0.75rem;
     border: 1px solid var(--gray-700);
-    border-radius: 0.5rem;
+    border-radius: 0;
     background: var(--gray-900);
     color: var(--gray-100);
     font-size: var(--text-base);
@@ -536,7 +261,7 @@ const formatDate = (date: Date) => {
     background: var(--accent-regular);
     color: var(--accent-text-over);
     border: none;
-    border-radius: 0.5rem;
+    border-radius: 0;
     font-size: var(--text-base);
     font-weight: 600;
     cursor: pointer;
@@ -553,7 +278,7 @@ const formatDate = (date: Date) => {
   .focal-calculator .result {
     background: var(--gray-800);
     padding: 1.25rem;
-    border-radius: 0.75rem;
+    border-radius: 0;
     text-align: center;
     margin-bottom: 2rem;
     opacity: 0;
@@ -577,7 +302,7 @@ const formatDate = (date: Date) => {
   .recommendations {
     background: var(--gray-950);
     padding: 1.5rem;
-    border-radius: 0.75rem;
+    border-radius: 0;
     border: 1px solid var(--gray-800);
   }
 

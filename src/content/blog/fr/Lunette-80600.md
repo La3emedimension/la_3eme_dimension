@@ -13,7 +13,7 @@ seoKeywords: "construire lunette astronomique, lunette 80/600, fabrication instr
 category: "astronomie"
 ---
 
-# Une idée !
+## Une idée !
 
 Depuis longtemps, je voulais me lancer dans la construction d’une lunette artisanale. Mon objectif était de tirer parti d’un doublet achromatique industriel de 80 mm de diamètre et 600 mm de focale pour créer une lunette.
 

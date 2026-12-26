@@ -1,0 +1,68 @@
+---
+// Page « Carte de la communauté », commune au français et à l'anglais.
+import type { Locale } from '../../i18n';
+import CommunityMap from '../CommunityMap.astro';
+import EntetePage from './EntetePage.astro';
+import Numeros from '../fiche/Numeros.astro';
+interface Props { locale: Locale; nombre: number }
+const { locale, nombre } = Astro.props;
+const en = locale === 'en';
+const t = en ? {
+	titre: 'The Community Map',
+	texte: `<p>Discover ${nombre} community interactions. Explore creations and observation outings through an interactive map.</p>`,
+	partage: 'Share your experience!',
+	partageTexte: 'Have you built a telescope or taken it out for observation? Join our community and share your experience!',
+	etapes: [['Take photos', 'Photograph your build and observation outings'], ['Send us your info', 'Title, your name, location and your photos'], ['Appear on the map', 'Your build will be added to the community map'], ['Share your observations/builds', 'A short description of the location or your build.']],
+	mail: 'mailto:la3emedim@gmail.com?subject=Build sharing&body=Hello,%0D%0A%0D%0AI would like to share my build on the community map.%0D%0A%0D%0ATitle:%0D%0AMy name/username:%0D%0AGPS coordinates (latitude, longitude):%0D%0ADescription:%0D%0AWeb link (optional):%0D%0A%0D%0AI am attaching the photos.%0D%0A%0D%0AThank you!',
+	bouton: 'Share my build',
+	mobile: '<strong>Mobile:</strong> Long press on the map to get your exact coordinates',
+	conseils: 'Tips for great photos',
+	liste: ['Take a clear main photo of your telescope', 'Add photos from your observation outings', 'Show your modifications or improvements', 'Indicate the location of your build or outing', 'Smartphone photos are perfect'],
+	reseaux: 'Share on social media too',
+	reseauxTexte: 'Use #SmallestTelescope #La3emeDimension so we can see your creations!',
+} : {
+	titre: 'La carte de la communauté',
+	texte: `<p>Découvrez les ${nombre} interactions de la communauté. Explorez les créations et sorties d’observation à travers une carte interactive.</p>`,
+	partage: 'Partagez votre expérience !',
+	partageTexte: 'Vous avez construit un télescope ou vous l’avez emmené en sortie d’observation ? Rejoignez notre communauté et partagez votre expérience !',
+	etapes: [['Prenez des photos', 'Photographiez votre construction et vos sorties d’observation'], ['Envoyez-nous vos infos', 'Titre, votre nom, localisation et vos photos'], ['Apparaissez sur la carte', 'Votre construction sera ajoutée à la carte communautaire'], ['Partagez vos observations/constructions', 'Une petite description de quelques mots du lieu ou de votre fabrication.']],
+	mail: 'mailto:la3emedim@gmail.com?subject=Partage de construction&body=Bonjour,%0D%0A%0D%0AJe souhaite partager ma construction sur la carte communautaire.%0D%0A%0D%0ATitre :%0D%0AMon nom/pseudo :%0D%0ACoordonnées GPS (latitude, longitude) :%0D%0ADescription :%0D%0ALien web (optionnel) :%0D%0A%0D%0AJe joins les photos en pièce jointe.%0D%0A%0D%0AMerci !',
+	bouton: 'Partager ma construction',
+	mobile: '<strong>Mobile :</strong> Appuyez longuement sur la carte pour obtenir vos coordonnées exactes',
+	conseils: 'Conseils pour de belles photos',
+	liste: ['Prenez une photo principale claire de votre télescope', 'Ajoutez des photos de vos sorties d’observation', 'Montrez vos modifications ou améliorations', 'Indiquez le lieu de votre construction ou sortie', 'Les photos prises au smartphone sont parfaites'],
+	reseaux: 'Partagez aussi sur les réseaux',
+	reseauxTexte: 'Utilisez #SmallestTelescope #La3emeDimension pour que nous puissions voir vos créations !',
+};
+---
+<EntetePage titre={t.titre} texte={t.texte} couleur="bleu" />
+<main>
+	<section class="carte"><CommunityMap title="" height="600px" locale={locale} /></section>
+	<div class="l3-rangee">
+		<div class="l3-case l3-rose intro">
+			<h2 class="l3-titre">{t.partage}</h2>
+			<p>{t.partageTexte}</p>
+		</div>
+		<div class="l3-case conseils">
+			<h3 class="l3-titre">{t.conseils}</h3>
+			<ul class="l3-specs">{t.liste.map((x) => <li><span>{x}</span></li>)}</ul>
+			<h4 class="l3-surtitre">{t.reseaux}</h4>
+			<p>{t.reseauxTexte}</p>
+		</div>
+	</div>
+	<Numeros items={t.etapes.map(([titre, texte]) => ({ titre, texte }))} base="240px" />
+	<div class="l3-rangee">
+		<a class="l3-case l3-barre l3-bleu" href={t.mail}><span class="l3-surtitre">{t.bouton}</span><span aria-hidden="true">→</span></a>
+		<p class="l3-case note" set:html={t.mobile} />
+	</div>
+</main>
+<style>
+	.carte { border-bottom: 1px solid var(--ligne); }
+	.intro { --base: 420px; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: clamp(40px, 5vw, 76px) var(--marge); font-weight: 600; }
+	.intro h2 { font-size: clamp(40px, 4.6vw, 68px); }
+	.conseils { --base: 380px; display: flex; flex-direction: column; gap: 14px; padding: clamp(40px, 5vw, 76px) var(--marge); color: var(--texte-2); }
+	.conseils h3 { font-size: clamp(26px, 2.4vw, 34px); color: #FFFFFF; }
+	.conseils h4 { margin-top: 10px; color: var(--texte-3); }
+	.l3-barre { --base: 340px; padding-top: 26px; padding-bottom: 26px; }
+	.note { --base: 340px; margin: 0; display: block; align-self: center; padding: 20px var(--marge); color: var(--texte-2); }
+</style>

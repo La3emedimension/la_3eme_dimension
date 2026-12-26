@@ -17,10 +17,12 @@ category: "actualites"
 
 Belle surprise pour finir l'année : la **[lunette astronomique pédagogique Lumi](/product/lumi/)** figure dans la rubrique **Technofolies** du **numéro 1311 de Science & Vie**, daté de décembre 2026.
 
+<!-- image à ajouter dans public/assets/presse/page-science-et-vie-1311.jpg
 <figure>
   <img src="/assets/presse/page-science-et-vie-1311.jpg" alt="La Lumi dans la rubrique Technofolies de Science & Vie n°1311" style="margin-bottom: 0.5rem;">
   <figcaption style="text-align: center; font-size: 0.9rem; color: var(--gray-400);">Science & Vie n°1311, décembre 2026, rubrique Technofolies.</figcaption>
 </figure>
+-->
 
 ## Une lunette à comprendre autant qu'à utiliser
 

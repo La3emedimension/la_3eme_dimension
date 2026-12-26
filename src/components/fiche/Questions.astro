@@ -1,0 +1,42 @@
+---
+// Questions fréquentes : question à gauche, réponse à droite. Données structurées FAQPage.
+import type { Locale } from '../../i18n';
+interface Props { items: { question: string; answer: string }[]; locale?: Locale; titre?: string; schema?: boolean; id?: string }
+const { items, locale = 'fr', titre, schema = true, id } = Astro.props;
+const donnees = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: items.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+---
+<section class="l3-rangee" id={id} aria-labelledby={`${id ?? 'q'}-titre`}>
+	<div class="l3-case" style="--base: 100%">
+		<h2 class="l3-titre" id={`${id ?? 'q'}-titre`}>{titre ?? (locale === 'en' ? 'Questions' : 'Questions')}</h2>
+		<dl>
+			{items.map((f) => (
+				<div class="q">
+					<dt set:html={f.question} />
+					<dd set:html={f.answer} />
+				</div>
+			))}
+		</dl>
+	</div>
+</section>
+{schema && items.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(donnees)} />}
+<style>
+	.l3-case { padding: clamp(44px, 6vw, 88px) var(--marge) clamp(28px, 3vw, 44px); }
+	h2 { font-size: clamp(38px, 4.4vw, 64px); margin-bottom: clamp(24px, 3vw, 40px); }
+	dl { margin: 0; }
+	.q {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+		gap: 10px clamp(20px, 4vw, 64px);
+		padding: clamp(16px, 1.8vw, 24px) 0;
+		border-top: 1px solid var(--ligne);
+	}
+	dt { font-weight: 700; color: #FFFFFF; font-size: 18px; }
+	dd { margin: 0; color: var(--texte-2); font-size: 16px; }
+	dd :global(strong) { color: #FFFFFF; }
+	dd :global(a) { color: #FFFFFF; font-weight: 700; }
+	@media (max-width: 700px) { .q { grid-template-columns: 1fr; } }
+</style>

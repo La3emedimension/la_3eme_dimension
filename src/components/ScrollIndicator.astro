@@ -1,15 +1,18 @@
 ---
-// ScrollIndicator component for homepage
+// Bouton « défiler vers la suite », affiché en bas de l'écran tant qu'on n'a pas défilé
+import type { Locale } from '../i18n';
+interface Props { locale?: Locale }
+const { locale = 'fr' } = Astro.props;
 ---
 
-<div class="scroll-indicator" id="scroll-indicator">
-	<div class="scroll-bubble">
+<button type="button" class="scroll-indicator" id="scroll-indicator" aria-label={locale === 'en' ? 'Scroll down' : 'Défiler vers la suite'}>
+	<span class="scroll-bubble">
 		<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 			<path d="M7 14L12 19L17 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 			<path d="M7 5L12 10L17 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 		</svg>
-	</div>
-</div>
+	</span>
+</button>
 
 <script>
 	// Scroll indicator functionality
@@ -43,83 +46,32 @@
 <style>
 	.scroll-indicator {
 		position: fixed;
-		bottom: 2rem;
+		bottom: 1.5rem;
 		left: 0;
 		right: 0;
 		width: fit-content;
+		margin: 0 auto;
+		padding: 0;
+		border: 0;
+		background: none;
 		z-index: 100;
-		transition: opacity 0.3s ease, transform 0.3s ease;
 		cursor: pointer;
 		opacity: 1;
-		animation: bounce 2s infinite;
-		margin-left: auto;
-		margin-right: auto;
+		transition: opacity 0.3s ease, transform 0.3s ease;
 	}
-
-	.scroll-indicator.hidden {
-		opacity: 0;
-		transform: translateY(20px);
-		pointer-events: none;
-	}
-
+	.scroll-indicator.hidden { opacity: 0; transform: translateY(20px); pointer-events: none; }
 	.scroll-bubble {
-		background: var(--accent-regular);
-		color: var(--accent-text-over);
-		width: 3.5rem;
-		height: 3.5rem;
-		border-radius: 50%;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		box-shadow: var(--shadow-lg);
-		border: 2px solid rgba(255, 255, 255, 0.2);
-		backdrop-filter: blur(10px);
-		transition: all 0.3s ease;
+		width: 52px;
+		height: 52px;
+		display: grid;
+		place-items: center;
+		color: #FFFFFF;
+		background: var(--noir) url('/assets/refonte/franges-noir.svg') center / cover;
+		box-shadow: 0 0 0 1px var(--ligne), 0 0 0 4px rgba(17, 17, 18, 0.4);
 	}
-
-	.scroll-bubble:hover {
-		transform: scale(1.1);
-		box-shadow: var(--shadow-xl);
-		background: var(--accent-dark);
-	}
-
-	.scroll-bubble svg {
-		opacity: 0.9;
-	}
-
-	@keyframes bounce {
-		0%, 20%, 50%, 80%, 100% {
-			transform: translateY(0);
-		}
-		40% {
-			transform: translateY(-8px);
-		}
-		60% {
-			transform: translateY(-4px);
-		}
-	}
-
-	/* Only show on homepage with sufficient viewport height */
-	@media (max-height: 600px) {
-		.scroll-indicator {
-			display: none;
-		}
-	}
-
-	/* Responsive sizing */
-	@media (max-width: 50em) {
-		.scroll-indicator {
-			bottom: 1.5rem;
-		}
-		
-		.scroll-bubble {
-			width: 3rem;
-			height: 3rem;
-		}
-		
-		.scroll-bubble svg {
-			width: 20px;
-			height: 20px;
-		}
+	.scroll-indicator:hover .scroll-bubble, .scroll-indicator:focus-visible .scroll-bubble { background: var(--rose); }
+	@media (prefers-reduced-motion: no-preference) {
+		.scroll-indicator:not(.hidden) .scroll-bubble { animation: rebond 2s ease-in-out infinite; }
+		@keyframes rebond { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-8px); } 60% { transform: translateY(-4px); } }
 	}
 </style>

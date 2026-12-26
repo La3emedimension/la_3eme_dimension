@@ -1,0 +1,75 @@
+---
+// La presse : une ligne par parution (titre en couleur, ce qui en est dit, date).
+// Les vidéos s'ouvrent dans la page ; les couvertures s'agrandissent.
+import Bandeau from '../refonte/Bandeau.astro';
+import type { Locale } from '../../i18n';
+interface Item { kind?: string; source: string; date?: string; text: string; href?: string; videoId?: string; videoTitle?: string; image?: { src: string; alt: string } }
+interface Props { titre: string; intro?: string; items: Item[]; locale?: Locale; id?: string }
+const { titre, intro, items, locale = 'fr', id } = Astro.props;
+const couleurs = ['var(--jaune)', 'var(--bleu)', 'var(--rose)'];
+const lire = locale === 'en' ? 'Play the video' : 'Voir la vidéo';
+const lienLocal = (h: string) => (locale === 'en' && h.startsWith('/blog/') ? `/en${h}` : h);
+---
+<section id={id}>
+	<Bandeau titre={titre} sousTitre={intro} />
+	<ul class="presse">
+		{items.map((it, i) => (
+			<li data-presse={it.videoId ? it.videoId : undefined} data-titre={it.videoTitle}>
+				<div class="ligne">
+					<span class="l3-titre source" style={`color: ${couleurs[i % 3]}`}>{it.source}</span>
+					<span class="texte">
+						{it.kind && <span class="genre">{it.kind}</span>}
+						<span set:html={it.text} />
+					</span>
+					<span class="fin">
+						{it.date && <span class="date">{it.date}</span>}
+						{it.href && <a class="lien" href={/^https?:/.test(it.href) ? it.href : lienLocal(it.href)} {...(/^https?:/.test(it.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{locale === 'en' ? 'Read' : 'Lire'} →</a>}
+						{it.videoId && <button type="button" class="lien">{lire} ▶</button>}
+						{it.image && <img class="couv lightbox-trigger" src={it.image.src} alt={it.image.alt} data-src={it.image.src} data-caption={it.image.alt} loading="lazy" />}
+					</span>
+				</div>
+				{it.videoId && <div class="lecteur" hidden />}
+			</li>
+		))}
+	</ul>
+</section>
+<style>
+	.presse { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--ligne); }
+	li + li { border-top: 1px solid var(--ligne); }
+	.ligne {
+		display: grid;
+		grid-template-columns: minmax(200px, 1.1fr) 2fr auto;
+		align-items: center;
+		gap: 10px clamp(16px, 2vw, 32px);
+		padding: clamp(16px, 1.8vw, 24px) var(--marge);
+	}
+	.source { font-size: clamp(26px, 2.6vw, 38px); line-height: 1.02; letter-spacing: -0.035em; }
+	.texte { color: var(--texte-2); font-size: 16px; }
+	.genre { display: block; color: var(--texte-3); font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px; }
+	.fin { display: flex; align-items: center; gap: 18px; justify-content: flex-end; }
+	.date { color: var(--texte-3); font-size: 15px; white-space: nowrap; }
+	.lien { color: #FFFFFF; font: inherit; font-weight: 700; font-size: 15px; white-space: nowrap; background: none; border: 0; padding: 6px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
+	.couv { width: 46px; height: 60px; object-fit: cover; cursor: zoom-in; }
+	.lecteur { position: relative; aspect-ratio: 16 / 9; max-height: 80vh; margin: 0 var(--marge) var(--marge); background: var(--noir); }
+	.lecteur :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+	@media (max-width: 760px) {
+		.ligne { grid-template-columns: 1fr; }
+		.fin { justify-content: flex-start; }
+	}
+</style>
+<script>
+	document.querySelectorAll<HTMLElement>('[data-presse]').forEach((li) => {
+		const b = li.querySelector<HTMLButtonElement>('button.lien');
+		const zone = li.querySelector<HTMLElement>('.lecteur')!;
+		b?.addEventListener('click', () => {
+			if (!zone.hidden) { zone.hidden = true; zone.replaceChildren(); return; }
+			const f = document.createElement('iframe');
+			f.src = `https://www.youtube-nocookie.com/embed/${li.dataset.presse}?autoplay=1&rel=0&playsinline=1`;
+			f.title = li.dataset.titre || '';
+			f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+			f.allowFullscreen = true;
+			zone.replaceChildren(f);
+			zone.hidden = false;
+		});
+	});
+</script>

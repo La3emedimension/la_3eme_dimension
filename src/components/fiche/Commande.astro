@@ -1,0 +1,118 @@
+---
+// Bloc de commande : ce qui est inclus, les options, la note de délai, puis la grande barre
+// colorée « Commander … » avec le prix. Le lien (Stripe ou mail) vient de la fiche produit.
+import type { Locale } from '../../i18n';
+interface Props {
+	locale?: Locale;
+	couleur: 'rose' | 'bleu' | 'jaune';
+	titre: string;
+	prix?: string;
+	priceNote?: string;
+	included?: string[];
+	ctaText?: string;
+	ctaHref?: string;
+	afterCtaNote?: string;
+	optionsTitle?: string;
+	options?: { title: string; description?: string; priceNote?: string; included?: string[]; ctaText?: string; ctaHref?: string; afterCtaNote?: string }[];
+	layout?: string;
+	secondaryCtaText?: string;
+	secondaryCtaHref?: string;
+	contactText?: string;
+	contactHref?: string;
+	barre: string;
+	id?: string;
+}
+const p = Astro.props;
+const en = p.locale === 'en';
+const externe = (h?: string) => !!h && /^https?:/.test(h);
+const cible = (h?: string) => (externe(h) ? { target: '_blank', rel: 'noopener noreferrer' } : {});
+---
+{p.layout === 'cards' ? (
+<section id={p.id} aria-labelledby={`${p.id ?? 'commande'}-titre`}>
+	<div class="l3-rangee"><div class="l3-case entete-cartes" style="--base: 100%"><h2 class="l3-titre" id={`${p.id ?? 'commande'}-titre`}>{p.titre}</h2>{p.priceNote && <p class="note">{p.priceNote}</p>}</div></div>
+	<div class="l3-rangee">
+		{(p.options ?? []).map((o) => (
+			<div class="l3-case carte">
+				<div class="carte-corps">
+					<h3 class="l3-titre">{o.title}</h3>
+					{o.priceNote && <p class="l3-titre carte-prix">{o.priceNote}</p>}
+					{o.included && <ul class="inclus">{o.included.map((x) => <li set:html={x} />)}</ul>}
+					{o.description && <p class="note" set:html={o.description} />}
+					{o.afterCtaNote && <p class="apres" set:html={o.afterCtaNote} />}
+				</div>
+				{o.ctaHref && <a class:list={['l3-barre', `l3-${p.couleur}`]} href={o.ctaHref} {...cible(o.ctaHref)}><span class="l3-surtitre">{o.ctaText || (en ? 'Order' : 'Commander')}</span><span aria-hidden="true">→</span></a>}
+			</div>
+		))}
+	</div>
+</section>
+) : (
+<section id={p.id} aria-labelledby={`${p.id ?? 'commande'}-titre`}>
+	<div class="l3-rangee">
+		<div class="l3-case detail">
+			<h2 class="l3-titre" id={`${p.id ?? 'commande'}-titre`}>{p.titre}</h2>
+			{p.priceNote && <p class="note">{p.priceNote}</p>}
+			{p.included && p.included.length > 0 && (
+				<>
+					<h3 class="l3-surtitre">{en ? 'Included' : 'Inclus'}</h3>
+					<ul class="inclus">{p.included.map((x) => <li set:html={x} />)}</ul>
+				</>
+			)}
+		</div>
+		<div class="l3-case action">
+			{p.prix && <p class="l3-titre montant">{p.prix}</p>}
+			{p.ctaHref && (
+				<a class:list={['l3-barre', `l3-${p.couleur}`, 'principal']} href={p.ctaHref} {...cible(p.ctaHref)}>
+					<span class="l3-surtitre">{p.ctaText}</span><span aria-hidden="true">→</span>
+				</a>
+			)}
+			{p.afterCtaNote && <p class="apres" set:html={p.afterCtaNote} />}
+			{p.options && p.options.length > 0 && (
+				<div class="options">
+					{p.optionsTitle && <h3 class="l3-surtitre">{p.optionsTitle}</h3>}
+					<ul class="l3-specs">{p.options.map((o) => <li><span class="l3-cle" set:html={o.title} /><span class="l3-val" set:html={o.description} /></li>)}</ul>
+				</div>
+			)}
+			{p.secondaryCtaHref && <a class="lien" href={p.secondaryCtaHref}>{p.secondaryCtaText} →</a>}
+			{p.contactHref && <a class="lien" href={p.contactHref}>{p.contactText} →</a>}
+		</div>
+	</div>
+	{p.ctaHref && (
+		<a class:list={['finale', `l3-${p.couleur}`]} href={p.ctaHref} {...cible(p.ctaHref)}>
+			<span class="l3-titre">{p.barre}</span>
+			{p.prix && <span class="l3-titre">{p.prix}</span>}
+		</a>
+	)}
+</section>
+)}
+<style>
+	.entete-cartes { padding: clamp(40px, 5vw, 76px) var(--marge) clamp(20px, 2vw, 30px); display: flex; flex-direction: column; gap: 12px; }
+	.carte { --base: 300px; display: flex; flex-direction: column; }
+	.carte-corps { flex: 1 1 auto; display: flex; flex-direction: column; gap: 12px; padding: clamp(26px, 3vw, 40px) var(--marge); }
+	.carte h3 { font-size: clamp(26px, 2.4vw, 34px); line-height: 1.02; }
+	.carte-prix { font-size: clamp(30px, 2.8vw, 40px); color: var(--jaune); }
+	.detail { --base: 420px; display: flex; flex-direction: column; gap: 16px; padding: clamp(40px, 5vw, 76px) var(--marge); }
+	h2 { font-size: clamp(38px, 4.2vw, 62px); }
+	.note { color: var(--texte-2); }
+	h3 { color: var(--texte-3); margin-top: 10px; }
+	.inclus { margin: 0; padding: 0; list-style: none; }
+	.inclus li { padding: 10px 0; border-top: 1px solid var(--ligne); color: #FFFFFF; }
+	.inclus li::before { content: '+ '; color: var(--texte-3); }
+	.action { --base: 380px; display: flex; flex-direction: column; gap: 18px; padding: clamp(40px, 5vw, 76px) var(--marge); }
+	.montant { font-size: clamp(64px, 7vw, 104px); }
+	.principal { padding-left: 24px; padding-right: 24px; }
+	.apres { color: var(--texte-2); font-size: 16px; }
+	.options { display: flex; flex-direction: column; gap: 6px; }
+	.lien { color: #FFFFFF; font-weight: 700; }
+	.finale {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 10px 24px;
+		padding: clamp(30px, 3.6vw, 52px) var(--marge);
+		text-decoration: none;
+		border-bottom: 1px solid var(--ligne);
+	}
+	.finale .l3-titre { font-size: clamp(40px, 5.4vw, 84px); }
+	.finale:hover .l3-titre:first-child { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 0.1em; }
+</style>

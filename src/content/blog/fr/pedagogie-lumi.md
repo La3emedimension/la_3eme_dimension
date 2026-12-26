@@ -15,7 +15,7 @@ seoKeywords: "pédagogie astronomie enfant, apprendre en construisant, lunette a
 category: "coulisses"
 ---
 
-# La pédagogie par l'objet
+## La pédagogie par l'objet
 
 Quand on demande à un enfant comment fonctionne une lunette astronomique, il hausse les épaules. Quand on lui met les pièces entre les mains et qu'on le laisse comprendre par où passe la lumière, il vous l'explique lui-même dix minutes plus tard. C'est cette différence qui a guidé la conception de la **Lumi**, notre lunette astronomique pédagogique.
 

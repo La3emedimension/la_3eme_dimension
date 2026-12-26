@@ -1,0 +1,41 @@
+---
+// « À voir en vrai » : la Lumi et le Smallest exposés à La Clef des Étoiles.
+import type { Locale } from '../../i18n';
+interface Props {
+	locale?: Locale;
+	/** Instrument mis en avant ; sans précision, les deux */
+	instrument?: 'lumi' | 'smallest';
+	couleur?: 'bleu' | 'rose' | 'jaune';
+}
+const { locale = 'fr', instrument, couleur = 'bleu' } = Astro.props;
+const en = locale === 'en';
+const sujet = instrument === 'lumi' ? (en ? 'The Lumi is' : 'La Lumi est exposée')
+	: instrument === 'smallest' ? (en ? 'The Smallest is' : 'Le Smallest est exposé')
+	: (en ? 'The Lumi and the Smallest are' : 'La Lumi et le Smallest sont exposés');
+const texte = en ? `${sujet} on display at La Clef des Étoiles. You can try it there.` : `${sujet} à La Clef des Étoiles. On peut l’essayer sur place.`;
+---
+<div class="l3-rangee">
+	<div class="l3-case bloc">
+		<div class:list={['corps', `l3-${couleur}`]}>
+			<h2 class="l3-titre">{en ? 'See it for real' : 'À voir en vrai'}</h2>
+			<p>{texte}</p>
+		</div>
+		<a class="l3-barre l3-barre--sombre" href="https://laclefdesetoiles.com/" target="_blank" rel="noopener noreferrer">
+			<span class="l3-surtitre">{en ? 'Visit La Clef des Étoiles' : 'Aller à La Clef des Étoiles'}</span><span aria-hidden="true">→</span>
+		</a>
+	</div>
+	<slot />
+</div>
+
+<style>
+	.bloc { --base: 420px; display: flex; flex-direction: column; }
+	.corps {
+		flex: 1 1 auto;
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+		padding: clamp(36px, 5vw, 72px) var(--marge);
+	}
+	h2 { font-size: clamp(40px, 5vw, 72px); }
+	p { max-width: 26em; font-weight: 600; }
+</style>

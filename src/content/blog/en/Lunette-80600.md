@@ -13,7 +13,7 @@ seoKeywords: "build astronomical refractor, 80/600 refractor, DIY optical instru
 category: "astronomie"
 ---
 
-# An idea!
+## An idea!
 
 For a long time, I wanted to start building a homemade telescope. My goal was to take advantage of an industrial achromatic doublet of 80mm diameter and 600mm focal length to create a refractor.
 

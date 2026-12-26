@@ -92,7 +92,7 @@
           "href": "mailto:la3emedim@gmail.com?subject=Order 150/750 mirror for Smallest"
         },
         "heroImage": {
-          "src": "/assets/miroir150/150-750.png",
+          "src": "/assets/miroir150/150-750.webp",
           "alt": "150/750 Parabolic Mirror for Smallest telescope - Interferometer tested primary and 35mm secondary"
         },
         "showFabLogo": false
@@ -105,7 +105,7 @@
         "title": "Gallery",
         "images": [
           {
-            "src": "/assets/miroir150/150-750.png",
+            "src": "/assets/miroir150/150-750.webp",
             "alt": "150/750 Mirror for Smallest - Complete primary and secondary set",
             "caption": "Complete set: 150mm f/5 primary + 35mm secondary mirror"
           },

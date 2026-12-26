@@ -29,7 +29,6 @@ const t = locale === 'en' ? {
   next: 'Next',
   ctaQuestion: 'Bought this product?',
   ctaButton: 'Leave a review',
-  mailSubject: (name: string) => `Review for ${name}`,
   dateLocale: 'en-GB'
 } : {
   title: 'Avis clients',
@@ -40,7 +39,6 @@ const t = locale === 'en' ? {
   next: 'Suivant',
   ctaQuestion: 'Vous avez acheté ce produit ?',
   ctaButton: 'Laisser un avis',
-  mailSubject: (name: string) => `Avis sur ${name}`,
   dateLocale: 'fr-FR'
 };
 
@@ -77,92 +75,81 @@ const reviewsStructuredData = {
 };
 
 const renderStars = (rating: number) => Array.from({ length: 5 }, (_, i) => i < rating);
+// Couleur du nom selon l'instrument cité, sinon en alternance
+const couleurAuteur = (r: Review, i: number) => {
+  const txt = `${r.title} ${r.content}`.toLowerCase();
+  if (/smallest|cheshire|collimation|dobson|miroir|mirror/.test(txt)) return 'bleu';
+  if (/lumi|lunette|fille|daughter|kit/.test(txt)) return 'rose';
+  return ['rose', 'bleu', 'jaune'][i % 3];
+};
+const formatDate = (d: string) => new Date(d).toLocaleDateString(t.dateLocale, { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 
-<section class="reviews-section" id="reviews">
-  <div class="reviews-container">
-    <div class="reviews-header">
-      <h2>{t.title}</h2>
-      <div class="rating-summary">
-        <div class="stars-large">
-          {renderStars(Math.round(averageRating)).map(filled => (
-            <span class={filled ? "star filled" : "star empty"}>★</span>
-          ))}
-        </div>
-        <p class="rating-text">
-          {locale === 'en' ? (
-            <><strong>{averageRating.toFixed(1)}</strong> / 5 based on <strong>{totalReviews}</strong> review{totalReviews > 1 ? 's' : ''}</>
-          ) : (
-            <><strong>{averageRating.toFixed(1)}</strong> / 5 basé sur <strong>{totalReviews}</strong> avis</>
-          )}
-        </p>
-      </div>
+<section class="avis" id="reviews" aria-labelledby="avis-titre">
+  <div class="l3-rangee">
+    <div class="l3-case entete" style="--base: 100%">
+      <h2 class="l3-titre" id="avis-titre">{t.title}</h2>
+      <p class="note">
+        <span class="etoiles" aria-hidden="true">{renderStars(Math.round(averageRating)).map(f => <span class={f ? 'pleine' : ''}>★</span>)}</span>
+        {locale === 'en'
+          ? <><strong>{averageRating.toFixed(1)}</strong> / 5, {totalReviews} review{totalReviews > 1 ? 's' : ''}</>
+          : <><strong>{averageRating.toFixed(1).replace('.', ',')}</strong> / 5, {totalReviews} avis</>}
+      </p>
     </div>
+  </div>
 
-    <div class="reviews-carousel">
-      {groups.map((group, gi) => (
-        <div class={`reviews-slide${gi === 0 ? ' active' : ''}`}>
-          {group.map((review) => (
-            <article class="review-card">
-              <div class="review-header">
-                <div class="review-author">
-                  <div class="author-avatar">
-                    {review.author.charAt(0).toUpperCase()}
-                  </div>
-                  <div class="author-info">
-                    <p class="author-name">
-                      {review.author}
-                      {review.verified && <span class="verified-badge" title="Achat vérifié">✓</span>}
-                    </p>
-                    <p class="review-date">{new Date(review.date).toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
-                  </div>
-                </div>
-                <div class="review-stars">
-                  {renderStars(review.rating).map(filled => (
-                    <span class={filled ? "star filled" : "star empty"}>★</span>
-                  ))}
-                </div>
-              </div>
-              <h3 class="review-title">{review.title}</h3>
-              <p class="review-content">{review.content}</p>
+  <div class:list={['reviews-carousel', { seul: reviews.length === 1 }]} tabindex="0" aria-label={t.title}>
+        {reviews.map((review, ri) => (
+          <article class="l3-case avis-case">
+            <figure>
               {review.images && review.images.length > 0 && (
-                <div class="review-images">
-                  {review.images.map((src, i) => (
-                    <img
-                      src={src}
-                      alt={`Photo de ${review.author} ${i + 1}`}
-                      class="review-image lightbox-trigger"
-                      data-src={src}
-                      data-caption={`Photo de ${review.author}`}
-                      loading="lazy"
-                    />
-                  ))}
-                </div>
+                <img
+                  src={review.images[0]}
+                  alt={t.photoAlt(review.author, 0)}
+                  class="photo lightbox-trigger"
+                  data-src={review.images[0]}
+                  data-caption={t.photoCaption(review.author)}
+                  loading="lazy"
+                />
               )}
-            </article>
+              <blockquote>
+                <p class="l3-titre citation">« {review.title} »</p>
+                <p class="texte">{review.content}</p>
+                {review.images && review.images.length > 1 && (
+                  <div class="vignettes">
+                    {review.images.slice(1).map((src, i) => (
+                      <img src={src} alt={t.photoAlt(review.author, i + 1)} class="lightbox-trigger" data-src={src} data-caption={t.photoCaption(review.author)} loading="lazy" />
+                    ))}
+                  </div>
+                )}
+                <footer class={`auteur c-${couleurAuteur(review, ri)}`}>
+                  {review.author}
+                  {review.verified && <span class="verifie">, {t.verifiedPurchase.toLowerCase()}</span>}
+                  <span class="date">, {formatDate(review.date)}</span>
+                  <span class="sr-only">, {review.rating} / 5</span>
+                </footer>
+              </blockquote>
+            </figure>
+          </article>
+        ))}
+  </div>
+
+  <div class="l3-rangee pied-avis">
+    {reviews.length > 1 && (
+      <div class="l3-case carousel-nav" hidden={groups.length < 2}>
+        <button class="carousel-btn carousel-prev" aria-label={t.previous}>←</button>
+        <div class="carousel-dots">
+          {groups.map((_, i) => (
+            <button class={`dot ${i === 0 ? 'active' : ''}`} aria-label={`${i + 1} / ${groups.length}`}></button>
           ))}
         </div>
-      ))}
-
-      {groups.length > 1 && (
-        <div class="carousel-nav">
-          <button class="carousel-btn carousel-prev" aria-label="Précédent">&#8593;</button>
-          <div class="carousel-dots">
-            {groups.map((_, i) => (
-              <button class={`dot ${i === 0 ? 'active' : ''}`} data-index={i}></button>
-            ))}
-          </div>
-          <button class="carousel-btn carousel-next" aria-label="Suivant">&#8595;</button>
-        </div>
-      )}
-    </div>
-
-    <div class="reviews-cta">
-      <p>Vous avez acheté ce produit ?</p>
-      <a href={`mailto:la3emedim@gmail.com?subject=Avis sur ${productName}`} class="cta-button">
-        Laisser un avis
-      </a>
-    </div>
+        <button class="carousel-btn carousel-next" aria-label={t.next}>→</button>
+      </div>
+    )}
+    <a href="https://g.page/r/CVsrjbsmDUykEAE/review" target="_blank" rel="noopener noreferrer" class="l3-case l3-barre l3-barre--sombre cta">
+      <span>{t.ctaQuestion}</span>
+      <span class="l3-surtitre">{t.ctaButton}</span>
+    </a>
   </div>
 </section>
 
@@ -171,304 +158,153 @@ const renderStars = (rating: number) => Array.from({ length: 5 }, (_, i) => i < 
 )}
 
 <script>
-  document.querySelectorAll('.reviews-carousel').forEach((carousel) => {
-    const slides = Array.from(carousel.querySelectorAll('.reviews-slide'));
-    const dots = Array.from(carousel.querySelectorAll('.dot'));
-    const total = slides.length;
-    let current = 0;
-
-    function goTo(index: number) {
-      slides[current].classList.remove('active');
-      current = (index + total) % total;
-      slides[current].classList.add('active');
-      dots.forEach((dot, i) => dot.classList.toggle('active', i === current));
-    }
-
-    carousel.querySelector('.carousel-prev')?.addEventListener('click', () => goTo(current - 1));
-    carousel.querySelector('.carousel-next')?.addEventListener('click', () => goTo(current + 1));
-    dots.forEach((dot, i) => dot.addEventListener('click', () => goTo(i)));
+  // Avis : une piste qui glisse (doigt, trackpad, flèches, points), calée carte par carte
+  document.querySelectorAll<HTMLElement>('.avis').forEach((section) => {
+    const piste = section.querySelector<HTMLElement>('.reviews-carousel');
+    const nav = section.querySelector<HTMLElement>('.carousel-nav');
+    const points = section.querySelector<HTMLElement>('.carousel-dots');
+    if (!piste || !nav || !points) return;
+    const doux = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth') as ScrollBehavior;
+    // Un pas = les cartes entièrement visibles (2 sur ordinateur, 1 sur mobile)
+    const cartes = () => piste.children.length;
+    const pas = () => {
+      const c = (piste.firstElementChild as HTMLElement | null)?.offsetWidth || piste.clientWidth;
+      return c * Math.max(1, Math.floor((piste.clientWidth + 2) / c));
+    };
+    const parVue = () => Math.max(1, Math.round(pas() / ((piste.firstElementChild as HTMLElement | null)?.offsetWidth || 1)));
+    const pages = () => Math.max(1, Math.ceil(Math.max(0, cartes() - parVue()) / parVue()) + 1);
+    const actuelle = () => {
+      const fin = piste.scrollLeft + piste.clientWidth >= piste.scrollWidth - 4;
+      return fin ? pages() - 1 : Math.min(pages() - 1, Math.round(piste.scrollLeft / pas()));
+    };
+    const aller = (n: number) => piste.scrollTo({ left: n * pas(), behavior: doux() });
+    let n = 0;
+    const construire = () => {
+      n = pages();
+      nav.hidden = n < 2;
+      points.replaceChildren(...Array.from({ length: n }, (_, i) => {
+        const b = document.createElement('button');
+        b.className = 'dot';
+        b.setAttribute('aria-label', `${i + 1} / ${n}`);
+        b.addEventListener('click', () => aller(i));
+        return b;
+      }));
+      marquer();
+    };
+    const marquer = () => {
+      const a = actuelle();
+      points.querySelectorAll('.dot').forEach((d, i) => {
+        d.classList.toggle('active', i === a);
+        d.setAttribute('aria-current', i === a ? 'true' : 'false');
+      });
+    };
+    let attente = 0;
+    piste.addEventListener('scroll', () => { cancelAnimationFrame(attente); attente = requestAnimationFrame(marquer); }, { passive: true });
+    section.querySelector('.carousel-prev')?.addEventListener('click', () => { const a = actuelle(); aller(a === 0 ? n - 1 : a - 1); });
+    section.querySelector('.carousel-next')?.addEventListener('click', () => { const a = actuelle(); aller(a >= n - 1 ? 0 : a + 1); });
+    let r = 0;
+    addEventListener('resize', () => { clearTimeout(r); r = window.setTimeout(construire, 150); });
+    construire();
   });
 </script>
 
-
 <style>
-  .reviews-section {
-    padding: 4rem 0;
-    background: var(--gradient-subtle);
-  }
-
-  .reviews-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 2rem;
-  }
-
-  .reviews-header {
-    text-align: center;
-    margin-bottom: 3rem;
-  }
-
-  .reviews-header h2 {
-    font-size: var(--text-3xl);
-    color: var(--gray-0);
-    margin-bottom: 1.5rem;
-  }
-
-  .rating-summary {
+  .entete {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem;
+    gap: 14px clamp(16px, 2vw, 28px);
+    padding: clamp(44px, 6.5vw, 96px) var(--marge);
   }
+  .entete h2 { font-size: clamp(46px, 6.6vw, 96px); }
+  .note { color: #E6E6EA; }
+  .etoiles { color: var(--ligne); letter-spacing: 0.1em; margin-right: 0.5em; }
+  .etoiles .pleine { color: var(--jaune); }
 
-  .stars-large {
-    display: flex;
-    gap: 0.25rem;
-  }
-
-  .star { font-style: normal; line-height: 1; }
-  .stars-large .star { font-size: 1.75rem; }
-  .review-stars .star { font-size: 1.1rem; }
-  .star.filled { color: #FFD700; }
-  .star.empty { color: #4a4a4a; }
-
-  .rating-text {
-    font-size: var(--text-lg);
-    color: var(--gray-300);
-  }
-
-  .rating-text strong { color: var(--gray-0); }
-
+  /* Piste d'avis : deux cartes visibles sur ordinateur, une et un bout de la suivante sur mobile */
   .reviews-carousel {
-    margin-bottom: 3rem;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 50%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
   }
-
-  .reviews-slide {
-    display: none;
-    flex-direction: column;
-    gap: 1.5rem;
+  .reviews-carousel::-webkit-scrollbar { display: none; }
+  .reviews-carousel:focus-visible { outline: 2px solid #FFFFFF; outline-offset: -2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .reviews-carousel { scroll-behavior: smooth; }
   }
-
-  .reviews-slide.active {
+  @media (max-width: 760px) {
+    .reviews-carousel { grid-auto-columns: 88%; }
+  }
+  .reviews-carousel.seul { grid-auto-columns: 100%; }
+  .avis-case { scroll-snap-align: start; }
+  figure {
+    margin: 0;
+    height: 100%;
     display: flex;
+    flex-direction: column;
   }
+  .photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+  blockquote {
+    margin: 0;
+    flex: 1 1 auto;
+    padding: clamp(28px, 3.4vw, 50px) var(--marge);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .citation {
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-size: clamp(30px, 3.2vw, 46px);
+  }
+  .texte { color: var(--texte-2); }
+  .vignettes { display: flex; gap: 1px; flex-wrap: wrap; }
+  .vignettes img { width: 96px; height: 72px; object-fit: cover; }
+  .auteur { margin-top: auto; font-weight: 700; }
+  .auteur .verifie, .auteur .date { font-weight: 400; color: var(--texte-3); }
+  .c-rose { color: var(--rose); }
+  .c-bleu { color: var(--bleu-texte); }
+  .c-jaune { color: var(--jaune); }
 
   .carousel-nav {
+    --base: 260px;
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    margin-top: 1.5rem;
-  }
-
-  .carousel-btn {
-    background: var(--gray-800);
-    background: var(--glass-sheen), var(--glass-tint);
-    -webkit-backdrop-filter: blur(16px) saturate(150%);
-    backdrop-filter: blur(16px) saturate(150%);
-    border: 1px solid var(--glass-border-color);
-    box-shadow: var(--glass-highlight);
-    color: var(--gray-0);
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: 1.1rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s ease;
-  }
-
-  .carousel-btn:hover {
-    background: var(--accent-regular);
-    border-color: var(--accent-regular);
-  }
-
-  .carousel-dots {
-    display: flex;
-    gap: 0.5rem;
-  }
-
-  .dot {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: var(--gray-600);
-    border: none;
-    cursor: pointer;
-    transition: all 0.3s ease;
-  }
-
-  .dot.active {
-    background: var(--accent-regular);
-    width: 1.5rem;
-    border-radius: 0.25rem;
-  }
-
-  /* Cards */
-  .review-card {
-    background: var(--gray-999);
-    background: var(--glass-sheen), var(--glass-tint);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
-    backdrop-filter: blur(20px) saturate(160%);
-    border: 1px solid var(--glass-border-color);
-    box-shadow: var(--glass-highlight);
-    border-radius: 1rem;
-    padding: 1.5rem;
-    transition: all 0.3s ease;
-  }
-
-  .review-card:hover {
-    border-color: var(--accent-regular);
-    box-shadow: var(--shadow-md);
-    transform: translateY(-2px);
-  }
-
-  .review-header {
-    display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 1rem;
+    gap: 16px;
+    padding: 12px var(--marge);
   }
-
-  .review-author {
-    display: flex;
-    gap: 0.75rem;
-    align-items: center;
-  }
-
-  .author-avatar {
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 50%;
-    background: var(--accent-regular);
-    color: var(--accent-text-over);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: var(--text-lg);
-    flex-shrink: 0;
-  }
-
-  .author-info {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-  }
-
-  .author-name {
-    font-weight: 600;
-    color: var(--gray-0);
-    font-size: var(--text-base);
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .verified-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.2rem;
-    height: 1.2rem;
-    background: #10b981;
-    color: white;
-    border-radius: 50%;
-    font-size: 0.7rem;
-    font-weight: bold;
-  }
-
-  .review-date {
-    font-size: var(--text-sm);
-    color: var(--gray-400);
-  }
-
-  .review-stars {
-    display: flex;
-    gap: 0.2rem;
-  }
-
-  .review-title {
-    font-size: var(--text-lg);
-    font-weight: 600;
-    color: var(--gray-0);
-    margin-bottom: 0.75rem;
-  }
-
-  .review-content {
-    font-size: var(--text-base);
-    color: var(--gray-300);
-    line-height: 1.6;
-  }
-
-  .review-images {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 0.75rem;
-    margin-top: 1.25rem;
-  }
-
-  .review-image {
-    width: 100%;
-    aspect-ratio: 1;
-    object-fit: cover;
-    border-radius: 0.5rem;
+  .carousel-btn {
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--ligne);
+    background: transparent;
+    color: #FFFFFF;
+    font-size: 22px;
     cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
-
-  .review-image:hover {
-    transform: scale(1.03);
-    box-shadow: var(--shadow-md);
+  .carousel-btn:hover { background: #FFFFFF; color: var(--noir); }
+  .carousel-nav[hidden] { display: none; }
+  .carousel-dots { display: flex; gap: 8px; }
+  .dot {
+    width: 28px;
+    height: 6px;
+    padding: 0;
+    border: 0;
+    background: var(--ligne);
+    cursor: pointer;
+    transition: background .25s ease, width .25s ease;
   }
-
-  /* CTA */
-  .reviews-cta {
-    text-align: center;
-    padding: 2rem;
-    background: linear-gradient(135deg, var(--gray-999) 0%, var(--gray-900) 100%);
-    background: var(--glass-sheen), var(--glass-tint);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
-    backdrop-filter: blur(20px) saturate(160%);
-    border-radius: 1rem;
-    border: 1px solid var(--glass-border-color);
-    box-shadow: var(--glass-highlight);
-  }
-
-  .reviews-cta p {
-    font-size: var(--text-lg);
-    color: var(--gray-300);
-    margin-bottom: 1rem;
-  }
-
-  .cta-button {
-    display: inline-block;
-    padding: 0.75rem 2rem;
-    background-color: var(--accent-regular);
-    color: var(--accent-text-over);
-    border: 1px solid var(--accent-regular);
-    border-radius: 999rem;
-    font-size: var(--text-md);
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.3s ease;
-  }
-
-  .cta-button:hover {
-    background-color: var(--accent-dark);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-  }
-
-  @media (max-width: 50em) {
-    .reviews-container {
-      padding: 0 1rem;
-    }
-
-    .reviews-header h2 {
-      font-size: var(--text-2xl);
-    }
-  }
+  .dot.active { background: #FFFFFF; width: 40px; }
+  @media (prefers-reduced-motion: reduce) { .dot { transition: none; } }
+  .cta { --base: 380px; box-shadow: 0 0 0 1px var(--ligne); }
 </style>

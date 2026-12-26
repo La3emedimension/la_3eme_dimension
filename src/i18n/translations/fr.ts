@@ -5,12 +5,12 @@ export const fr: Translations = {
     shop: 'Boutique',
     work: 'Réalisations',
     blog: 'Blog',
-    about: 'A propos',
+    about: 'À propos',
   },
   footer: {
     tagline: 'Conception, réalisation et atelier autour de l\'impression 3D',
-    copyright: 'La 3eme dimension | Siret : 94334362400012',
-    legalMention: 'Mentions légales / CGV',
+    copyright: 'La 3ème Dimension · Siret 943 343 624 00012',
+    legalMention: 'Mentions légales et CGV',
   },
   contact: {
     title: 'Une question sur nos produits ?',

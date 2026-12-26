@@ -46,86 +46,60 @@ const mailtoHref = `mailto:${email}?subject=${encodeURIComponent(t.subject)}&bod
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		padding: 1.5rem;
-		background: rgba(0, 0, 0, 0.32);
-		-webkit-backdrop-filter: blur(18px) saturate(135%);
-		backdrop-filter: blur(18px) saturate(135%);
+		padding: var(--marge);
+		background: rgba(17, 17, 18, 0.72);
 		opacity: 1;
 		transition: opacity 0.25s ease;
 	}
-
-	.preorder-notice-overlay[hidden] {
-		display: none;
-	}
-
-	.preorder-notice-overlay.is-closing {
-		opacity: 0;
-		pointer-events: none;
-	}
-
+	.preorder-notice-overlay[hidden] { display: none; }
+	.preorder-notice-overlay.is-closing { opacity: 0; pointer-events: none; }
 	.preorder-notice-card {
 		position: relative;
-		max-width: 480px;
+		max-width: 520px;
 		width: 100%;
-		background: var(--gray-900);
-		background: var(--glass-sheen), var(--glass-tint);
-		-webkit-backdrop-filter: blur(20px) saturate(160%);
-		backdrop-filter: blur(20px) saturate(160%);
-		border: 1px solid rgba(255, 255, 255, 0.2);
-		border-radius: 1.25rem;
-		padding: 2rem 1.75rem;
-		box-shadow:
-			0 8px 32px rgba(0, 0, 0, 0.3);
+		background: var(--jaune) url('/assets/refonte/franges-jaune.svg') center / cover;
+		box-shadow: 0 0 0 1px var(--ligne), 0 24px 60px rgba(0, 0, 0, 0.45);
 	}
-
 	.preorder-notice-close {
 		position: absolute;
-		top: 0.6rem;
-		right: 0.6rem;
-		width: 2rem;
-		height: 2rem;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		background: rgba(255, 255, 255, 0.12);
-		-webkit-backdrop-filter: blur(6px);
-		backdrop-filter: blur(6px);
-		border: 1px solid rgba(255, 255, 255, 0.2);
-		border-radius: 50%;
-		color: var(--gray-100);
-		font-size: 1.4rem;
+		top: 10px;
+		right: 10px;
+		width: 40px;
+		height: 40px;
+		display: grid;
+		place-items: center;
+		padding: 0;
+		background: var(--noir);
+		border: 0;
+		color: #FFFFFF;
+		font-size: 26px;
 		line-height: 1;
 		cursor: pointer;
-		padding: 0;
 	}
-
-	.preorder-notice-close:hover {
-		background: rgba(255, 255, 255, 0.22);
-	}
-
 	.preorder-notice-text {
-		margin: 0 0 1.25rem;
-		font-size: var(--text-base);
-		line-height: 1.6;
-		color: var(--gray-100);
-		text-align: center;
+		margin: 0;
+		padding: 56px var(--marge) 32px;
+		color: #FFFFFF;
+		font-weight: 700;
+		font-size: clamp(20px, 2vw, 24px);
+		line-height: 1.25;
+		text-shadow: var(--ombre-douce-jaune);
 	}
-
 	.preorder-notice-cta {
-		display: block;
-		text-align: center;
-		padding: 0.75rem 1.5rem;
-		font-size: var(--text-base);
-		font-weight: 600;
-		background: var(--accent-regular);
-		color: var(--accent-text-over);
-		border-radius: 0.5rem;
+		display: flex;
+		justify-content: space-between;
+		padding: 20px var(--marge);
+		background: var(--noir) url('/assets/refonte/franges-noir.svg') center / cover;
+		color: #FFFFFF;
+		font-weight: 800;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		font-size: 15px;
 		text-decoration: none;
 	}
-
-	.preorder-notice-cta:hover {
-		background: var(--accent-dark);
-	}
+	.preorder-notice-cta::after { content: '→'; }
+	.preorder-notice-cta:hover { text-decoration: underline; }
+	@media (prefers-reduced-motion: reduce) { .preorder-notice-overlay { transition: none; } }
 </style>
 
 <script define:vars={{ storageKey }}>

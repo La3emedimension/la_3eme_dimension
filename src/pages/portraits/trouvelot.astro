@@ -8,8 +8,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   keywords="etienne leopold trouvelot, illustration astronomique, pastel astronomique, harvard observatory, art astronomique"
   hasAlternate={false}
 >
-  <div class="stack gap-20 lg:gap-48">
-    <div class="wrapper stack gap-8 lg:gap-20">
+  <div>
+    <div class="wrapper">
       <header class="hero">
         <h1>Étienne Léopold Trouvelot (1827-1895)</h1>
         <p class="subtitle">Le maître de l'illustration astronomique</p>
@@ -51,7 +51,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         </div>
 
         <div class="navigation-back">
-          <a href="/blog/astro-dessin" class="back-link">
+          <a href="/blog/astro-dessin/" class="back-link">
             ← Retour à la découverte de l'astro-dessin
           </a>
         </div>
@@ -61,98 +61,23 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 </BaseLayout>
 
 <style>
-  .hero {
-    text-align: center;
-    padding: 3rem 0;
-  }
-
-  .hero h1 {
-    font-size: var(--text-4xl);
-    font-weight: 700;
-    margin-bottom: 1rem;
-    background: var(--gradient-accent);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .subtitle {
-    font-size: var(--text-xl);
-    color: var(--accent-regular);
-    font-weight: 600;
-  }
-
-  .portrait-content {
-    max-width: 800px;
-    margin: 0 auto;
-  }
-
-  .content-grid {
-    background: var(--gray-999);
-    background: var(--glass-sheen), var(--glass-tint);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
-    backdrop-filter: blur(20px) saturate(160%);
-    padding: 3rem;
-    border-radius: 1rem;
-    border: 1px solid var(--glass-border-color);
-    box-shadow: var(--glass-highlight);
-    margin-bottom: 2rem;
-  }
-
-  .text-content section {
-    margin-bottom: 2rem;
-  }
-
-  .text-content h2 {
-    color: var(--accent-regular);
-    font-size: var(--text-2xl);
-    margin-bottom: 1rem;
-  }
-
-  .text-content p {
-    color: var(--gray-300);
-    line-height: 1.7;
-    margin-bottom: 1rem;
-  }
-
-  .text-content ul {
-    color: var(--gray-300);
-    line-height: 1.7;
-    padding-left: 1.5rem;
-  }
-
-  .text-content li {
-    margin-bottom: 0.5rem;
-  }
-
-  .navigation-back {
-    text-align: center;
-  }
-
-  .back-link {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.75rem 1.5rem;
-    background-color: var(--accent-regular);
-    color: var(--accent-text-over);
-    text-decoration: none;
-    border-radius: 0.5rem;
-    font-weight: 600;
-    transition: all 0.3s ease;
-  }
-
-  .back-link:hover {
-    background-color: var(--accent-dark);
-    transform: translateY(-2px);
-  }
-
-  @media (max-width: 50em) {
-    .content-grid {
-      padding: 2rem;
-    }
-    
-    .hero h1 {
-      font-size: var(--text-3xl);
-    }
-  }
+  .wrapper { max-width: none; width: 100%; margin: 0; padding: 0; gap: 0; }
+  .hero { padding: clamp(44px, 6vw, 96px) var(--marge) clamp(36px, 4vw, 64px); border-bottom: 1px solid var(--ligne); display: flex; flex-direction: column; gap: 18px; text-align: left; }
+  .hero h1 { font-size: clamp(44px, 5vw, 76px); line-height: 0.95; letter-spacing: -0.045em; font-weight: 800; color: #FFFFFF; max-width: 14em; }
+  .subtitle { font-size: clamp(18px, 1.6vw, 22px); color: var(--jaune); font-weight: 700; }
+  .portrait-content { display: block; }
+  .content-grid { display: block; }
+  .text-content { display: flex; flex-wrap: wrap; gap: 1px; }
+  .text-content section { flex: 1 1 380px; box-shadow: 0 0 0 1px var(--ligne); padding: clamp(32px, 3.6vw, 56px) var(--marge); color: var(--texte-2); }
+  .text-content h2 { font-size: clamp(28px, 2.6vw, 38px); line-height: 1; letter-spacing: -0.035em; color: #FFFFFF; margin-bottom: 0.6em; }
+  .text-content section:nth-child(3n + 1) h2 { color: var(--rose); }
+  .text-content section:nth-child(3n + 2) h2 { color: var(--bleu-texte); }
+  .text-content section:nth-child(3n + 3) h2 { color: var(--jaune); }
+  .text-content ul { padding-left: 1.1em; }
+  .text-content li { margin-bottom: 0.5em; }
+  .text-content strong { color: #FFFFFF; }
+  .text-content img { max-width: 100%; height: auto; }
+  .navigation-back { border-top: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); }
+  .back-link { display: flex; padding: 22px var(--marge); color: #FFFFFF; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 15px; text-decoration: none; background: var(--noir) url('/assets/refonte/franges-noir.svg') center / cover; }
+  .back-link:hover { text-decoration: underline; }
 </style>

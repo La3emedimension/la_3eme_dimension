@@ -51,7 +51,7 @@
           { "icon": "terminal-window", "text": "Easy to use" }
         ],
         "primaryCta": { "text": "Contact me", "href": "mailto:la3emedim@gmail.com" },
-        "heroImage": { "src": "/assets/seestars50.png", "alt": "Seestar equipped with light shield and cap" },
+        "heroImage": { "src": "/assets/seestars50.webp", "alt": "Seestar equipped with light shield and cap" },
         "afterCtaNote": "As each part is handcrafted, please allow approximately 7 days for manufacturing, plus shipping time."
       }
     },

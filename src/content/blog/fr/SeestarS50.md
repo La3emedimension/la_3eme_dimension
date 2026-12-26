@@ -16,7 +16,7 @@ seoKeywords: "ZWO seestar S50, accessoires impression 3D, baffle seestar, masque
 category: "astronomie"
 ---
 
-**Voir la fiche produit :** <a class="button" href="/product/SeestarS50/">Commander</a>
+**Commander :** <a class="button" href="mailto:la3emedim@gmail.com?subject=Commande%20pack%20Seestar%20S50">Commander par mail</a>
 
 ## Le projet
 

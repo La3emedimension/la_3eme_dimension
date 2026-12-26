@@ -1,0 +1,201 @@
+---
+// Page Blog de la refonte, commune au français et à l'anglais : article à la une,
+// filtres par rubrique, liste de tous les articles, puis deux outils interactifs mis en avant.
+import { getLocalizedCollection, getSlugWithoutLocale } from '../../lib/collections';
+import { localePath, type Locale } from '../../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const en = locale === 'en';
+const lien = (p: string) => localePath(p, locale);
+
+const RUBRIQUES: Record<string, { fr: string; en: string; c: string }> = {
+	pedagogie: { fr: 'Pédagogie', en: 'Learning', c: '#FFD200' },
+	actualites: { fr: 'Presse', en: 'Press', c: '#7DBBF2' },
+	evenements: { fr: 'Événements', en: 'Events', c: '#F78CB7' },
+	coulisses: { fr: 'Coulisses', en: 'Behind the scenes', c: '#F4F1EA' },
+	portraits: { fr: 'Portraits', en: 'Portraits', c: '#C8B6F2' },
+	astronomie: { fr: 'Astronomie', en: 'Astronomy', c: '#9FD0A8' },
+};
+const ORDRE = ['pedagogie', 'actualites', 'evenements', 'coulisses', 'portraits', 'astronomie'];
+
+const articles = (await getLocalizedCollection('blog', locale))
+	.filter(({ data }) => data.draft !== true)
+	.sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
+const slugDe = (id: string) => getSlugWithoutLocale(id, locale);
+const trouve = (slug: string) => articles.find((a) => slugDe(a.id) === slug);
+const rubriques = ORDRE.filter((r) => articles.some((a) => a.data.category === r));
+
+const formatDate = (d: Date) => d.toLocaleDateString(en ? 'en-GB' : 'fr-FR', { year: 'numeric', month: 'long', day: 'numeric' });
+
+const une = trouve('jeu-lumi-astronomie');
+const outils = [
+	{ slug: 'observer-la-lune-carte-interactive', c: 'jaune', titre: en ? 'The Moon, up close' : 'La Lune, de près', texte: en ? 'An interactive map to put a name on the seas and craters.' : 'Une carte interactive pour mettre un nom sur les mers et les cratères.', action: en ? 'Open the map' : 'Ouvrir la carte' },
+	{ slug: 'carte-du-ciel-interactive', c: 'rose', titre: en ? 'What to see tonight' : 'Que voir ce soir', texte: en ? 'The interactive sky chart, for your date and place.' : 'La carte du ciel interactive, pour votre date et votre lieu.', action: en ? 'Open the chart' : 'Ouvrir la carte' },
+	{ slug: 'guide-choisir-telescope-portable-2026', c: 'bleu', titre: en ? 'Choosing a telescope' : 'Choisir son télescope', texte: en ? 'The complete guide to finding an instrument you will actually take out.' : 'Le guide complet pour trouver un instrument qu’on emporte vraiment.', action: en ? 'Read the guide' : 'Lire le guide' },
+].filter((o) => trouve(o.slug));
+
+const t = en ? {
+	titre: 'Blog',
+	intro: 'Guides to observe, games to learn, and the workshop behind the scenes.',
+	uneTexte: 'Learn to point a telescope by playing, with Hubble the owl. Free, in your browser.',
+	jouer: 'Play',
+	filtres: 'Filter articles by topic',
+	tout: 'All',
+	vide: 'No articles yet. Come back soon!',
+} : {
+	titre: 'Blog',
+	intro: 'Des guides pour observer, des jeux pour apprendre, et les coulisses de l’atelier.',
+	uneTexte: 'Apprenez à pointer une lunette en jouant, avec Hubble le hibou. Gratuit, dans le navigateur.',
+	jouer: 'Jouer',
+	filtres: 'Filtrer les articles par rubrique',
+	tout: 'Tout',
+	vide: 'Aucun article pour le moment. Revenez bientôt !',
+};
+---
+
+<div class="l3-rangee">
+	<div class="l3-case entete" style="--base: 100%">
+		<h1 class="l3-titre">{t.titre}</h1>
+		<p>{t.intro}</p>
+	</div>
+</div>
+
+{une && (
+	<div class="l3-rangee">
+		<a class="l3-case une-image" href={lien(`/blog/${slugDe(une.id)}/`)} tabindex="-1" aria-hidden="true">
+			{une.data.img && <img src={une.data.img} alt="" />}
+		</a>
+		<div class="l3-case une-texte">
+			<div class="l3-rose corps">
+				<h2 class="l3-titre">{en ? 'The Lumi sky game' : 'La Lumi, le jeu du ciel'}</h2>
+				<p>{t.uneTexte}</p>
+			</div>
+			<a class="l3-barre l3-barre--sombre" href={lien(`/blog/${slugDe(une.id)}/`)}><span class="l3-surtitre">{t.jouer}</span><span aria-hidden="true">→</span></a>
+		</div>
+	</div>
+)}
+
+{rubriques.length > 0 && (
+	<div class="filtres l3-rangee" role="group" aria-label={t.filtres} data-filtres>
+		<button type="button" class="l3-case filtre" data-filtre="tout" aria-pressed="true" style="--c: #FFFFFF">{t.tout}</button>
+		{rubriques.map((r) => (
+			<button type="button" class="l3-case filtre" data-filtre={r} aria-pressed="false" style={`--c: ${RUBRIQUES[r].c}`}>{RUBRIQUES[r][locale]}</button>
+		))}
+	</div>
+)}
+
+{articles.length === 0
+	? <p class="vide">{t.vide}</p>
+	: (
+		<ul class="liste" data-liste>
+			{articles.map((a) => {
+				const r = a.data.category ? RUBRIQUES[a.data.category] : undefined;
+				return (
+					<li data-rubrique={a.data.category ?? 'autre'}>
+						<a href={lien(`/blog/${slugDe(a.id)}/`)}>
+							<span class="rubrique" style={r ? `color: ${r.c}` : undefined}>{r ? r[locale] : ''}</span>
+							<span class="l3-titre titre">{a.data.title}</span>
+							<time datetime={a.data.publishDate.toISOString()}>{formatDate(a.data.publishDate)}</time>
+						</a>
+					</li>
+				);
+			})}
+		</ul>
+	)}
+
+{outils.length > 0 && (
+	<div class="l3-rangee">
+		{outils.map((o) => (
+			<div class="l3-case outil">
+				<div class:list={['corps', `l3-${o.c}`]}>
+					<h2 class="l3-titre">{o.titre}</h2>
+					<p>{o.texte}</p>
+				</div>
+				<a class="l3-barre l3-barre--sombre" href={lien(`/blog/${o.slug}/`)}><span class="l3-surtitre">{o.action}</span><span aria-hidden="true">→</span></a>
+			</div>
+		))}
+	</div>
+)}
+
+<style>
+	/* Titre à gauche, phrase courte à droite, alignés sur la même ligne de base */
+	.entete {
+		padding: clamp(32px, 4vw, 60px) var(--marge) clamp(28px, 3vw, 44px);
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: flex-end;
+		gap: 14px 48px;
+	}
+	h1 { font-size: clamp(44px, 5vw, 76px); }
+	.entete p { max-width: 26em; padding-bottom: 0.5em; font-size: 16px; line-height: 1.5; color: var(--texte-3); }
+
+	.une-image { --base: 480px; flex-grow: 4; min-height: clamp(280px, 36vw, 540px); display: block; }
+	.une-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+	.une-texte, .outil { --base: 360px; display: flex; flex-direction: column; }
+	.une-texte { flex-grow: 3; }
+	.corps {
+		flex: 1 1 auto;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 18px;
+		padding: clamp(36px, 4vw, 64px) var(--marge);
+	}
+	.corps h2 { font-size: clamp(40px, 4.6vw, 68px); }
+	.corps p { max-width: 26em; font-weight: 600; }
+	.outil .corps { justify-content: flex-start; }
+
+	.filtre {
+		--base: 130px;
+		padding: 14px 16px;
+		border: 0;
+		background: transparent;
+		color: #FFFFFF;
+		font: inherit;
+		font-size: 16px;
+		font-weight: 700;
+		cursor: pointer;
+	}
+	.filtre:hover { background: rgba(255, 255, 255, 0.06); }
+	.filtre[aria-pressed='true'] { background: var(--c); color: var(--noir); }
+
+	.liste { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--ligne); }
+	.liste li + li { border-top: 1px solid var(--ligne); }
+	.liste li[hidden] { display: none; }
+	.liste a {
+		display: grid;
+		grid-template-columns: minmax(110px, 9vw) 1fr auto;
+		align-items: baseline;
+		gap: 8px clamp(16px, 2vw, 28px);
+		padding: clamp(18px, 2vw, 26px) var(--marge);
+		color: #FFFFFF;
+		text-decoration: none;
+	}
+	.liste a:hover { background: rgba(255, 255, 255, 0.04); }
+	.liste a:hover .titre { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+	.rubrique { font-size: 15px; font-weight: 700; }
+	.titre { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.08; letter-spacing: -0.03em; }
+	time { font-size: 15px; color: var(--texte-3); white-space: nowrap; }
+	@media (max-width: 700px) {
+		.liste a { grid-template-columns: 1fr auto; }
+		.titre { grid-column: 1 / -1; grid-row: 2; }
+	}
+	.vide { padding: var(--marge); }
+</style>
+
+<script>
+	// Filtre des articles par rubrique
+	const filtres = document.querySelector<HTMLElement>('[data-filtres]');
+	const liste = document.querySelector<HTMLElement>('[data-liste]');
+	if (filtres && liste) {
+		const boutons = [...filtres.querySelectorAll<HTMLButtonElement>('[data-filtre]')];
+		const lignes = [...liste.querySelectorAll<HTMLElement>('[data-rubrique]')];
+		boutons.forEach((b) => b.addEventListener('click', () => {
+			const f = b.dataset.filtre;
+			boutons.forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+			lignes.forEach((l) => { l.hidden = !(f === 'tout' || l.dataset.rubrique === f); });
+		}));
+	}
+</script>

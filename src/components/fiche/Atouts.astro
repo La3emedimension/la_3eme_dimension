@@ -1,0 +1,22 @@
+---
+// Rangée d'atouts : titre en couleur, texte court. Peut porter une icône (ancienne fiche).
+interface Props { items: { titre: string; texte: string }[]; base?: string; titreSection?: string }
+const { items, base = '280px', titreSection } = Astro.props;
+const couleurs = ['var(--bleu-texte)', 'var(--jaune)', 'var(--rose)'];
+---
+{titreSection && <h2 class="sr-only">{titreSection}</h2>}
+<div class="l3-rangee">
+	{items.map((it, i) => (
+		<div class="l3-case atout" style={`--base: ${base}`}>
+			<h3 class="l3-titre" style={`color: ${couleurs[i % 3]}`} set:html={it.titre} />
+			<div class="x" set:html={it.texte} />
+		</div>
+	))}
+</div>
+<style>
+	.atout { display: flex; flex-direction: column; gap: 12px; padding: clamp(26px, 3vw, 44px) var(--marge); }
+	h3 { font-size: clamp(28px, 2.6vw, 38px); line-height: 1; }
+	.x { color: var(--texte-2); }
+	.x :global(a) { color: #FFFFFF; font-weight: 700; }
+	.x :global(strong) { color: #FFFFFF; }
+</style>

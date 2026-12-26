@@ -167,7 +167,7 @@
         "title": "Complete gallery",
         "images": [
           {
-            "src": "/assets/Smallestmoon.JPG",
+            "src": "/assets/smallestmoon.webp",
             "alt": "Photo of the Moon taken through the Smallest",
             "caption": "Image taken with an iPhone 14, handheld behind an Explore Scientific 14 mm 82° field of view eyepiece"
           },
@@ -314,7 +314,7 @@
         "title": "Community map",
         "description": "Here you can share your observations and builds",
         "ctaText": "Community map",
-        "ctaHref": "https://la3emedim.fr/en/community-map",
+        "ctaHref": "https://la3emedim.fr/en/carte-communaute/",
         "discordText": "Join the Discord",
         "discordHref": "https://discord.gg/PmNhTSpWCt",
         "features": [

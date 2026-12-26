@@ -10,7 +10,7 @@ seoKeywords: "MIF Expo Paris, Made in France show, French craftsmanship, Lumi re
 category: "evenements"
 ---
 
-# La 3ème Dimension at the Made in France Show 2026
+## La 3ème Dimension at the Made in France Show 2026
 
 From **November 12 to 15, 2026**, **La 3ème Dimension** will be at **MIF Expo**, the Made in France show, in Paris, Porte de Versailles.
 

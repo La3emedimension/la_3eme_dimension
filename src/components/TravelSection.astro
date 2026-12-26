@@ -36,73 +36,13 @@ const { title, description, image } = Astro.props;
 </section>
 
 <style>
-	.travel-section {
-		padding: 4rem 0;
-		background: var(--gradient-subtle);
-	}
-
-	.travel-header {
-		text-align: center;
-		max-width: 50rem;
-		margin: 0 auto;
-	}
-
-	.travel-header h2 {
-		font-size: var(--text-3xl);
-		font-weight: 700;
-		color: var(--gray-0);
-		margin-bottom: 1rem;
-	}
-
-	.description {
-		font-size: var(--text-lg);
-		color: var(--gray-300);
-		line-height: 1.6;
-	}
-
-	.travel-content {
-		margin-top: 2rem;
-	}
-
-	.image-container {
-		display: flex;
-		justify-content: center;
-	}
-
-	.travel-image {
-		max-width: 600px;
-		width: 100%;
-		border-radius: 1rem;
-		box-shadow: var(--shadow-lg);
-		cursor: pointer;
-		transition: transform 0.2s ease, opacity 0.2s ease;
-	}
-
-	.travel-image:hover {
-		transform: scale(1.02);
-		opacity: 0.9;
-	}
-
-	.media-placeholder {
-		background: var(--gray-900);
-		border: 2px dashed var(--gray-700);
-		border-radius: 1rem;
-		padding: 4rem 2rem;
-		text-align: center;
-		color: var(--gray-400);
-	}
-
-	@media (max-width: 50em) {
-		.travel-section {
-			padding: 3rem 0;
-		}
-
-		.travel-header h2 {
-			font-size: var(--text-2xl);
-		}
-
-		.description {
-			font-size: var(--text-base);
-		}
-	}
+	.travel-section { border-bottom: 1px solid var(--ligne); }
+	.wrapper { max-width: none; width: 100%; margin: 0; padding: 0; display: flex; flex-direction: row; flex-wrap: wrap; gap: 1px; }
+	.travel-header { flex: 1 1 380px; display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: clamp(40px, 5vw, 76px) var(--marge); }
+	h2 { font-size: clamp(36px, 3.8vw, 56px); line-height: 0.98; letter-spacing: -0.04em; color: #FFFFFF; }
+	.description { color: var(--texte-2); }
+	.travel-content { flex: 1.3 1 480px; position: relative; min-height: clamp(320px, 34vw, 520px); box-shadow: 0 0 0 1px var(--ligne); }
+	.image-container { position: absolute; inset: 0; }
+	.travel-image { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+	.media-placeholder { display: grid; place-items: center; height: 100%; color: var(--texte-3); }
 </style>

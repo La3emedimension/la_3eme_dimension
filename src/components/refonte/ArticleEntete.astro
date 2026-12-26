@@ -1,0 +1,93 @@
+---
+// En-tête d'un article du blog : retour au blog, rubrique, date, titre, image.
+import { localePath, type Locale } from '../../i18n';
+interface Props {
+	locale: Locale;
+	titre: string;
+	date: Date;
+	rubrique?: string;
+	img?: string;
+	imgAlt?: string;
+	masquerImage?: boolean;
+	filigrane?: string;
+	credit?: string;
+}
+const { locale, titre, date, rubrique, img, imgAlt, masquerImage = false, filigrane, credit } = Astro.props;
+const en = locale === 'en';
+const RUBRIQUES: Record<string, { fr: string; en: string; c: string }> = {
+	pedagogie: { fr: 'Pédagogie', en: 'Learning', c: '#FFD200' },
+	actualites: { fr: 'Presse', en: 'Press', c: '#7DBBF2' },
+	evenements: { fr: 'Événements', en: 'Events', c: '#F78CB7' },
+	coulisses: { fr: 'Coulisses', en: 'Behind the scenes', c: '#F4F1EA' },
+	portraits: { fr: 'Portraits', en: 'Portraits', c: '#C8B6F2' },
+	astronomie: { fr: 'Astronomie', en: 'Astronomy', c: '#9FD0A8' },
+};
+const r = rubrique ? RUBRIQUES[rubrique] : undefined;
+const dateTexte = date.toLocaleDateString(en ? 'en-GB' : 'fr-FR', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+<header class="article-entete">
+	<div class="l3-rangee">
+		<div class="l3-case haut" style="--base: 100%">
+			<p class="meta">
+				<a href={localePath('/blog/', locale)} class="retour">← Blog</a>
+				{r && <span class="rubrique" style={`color: ${r.c}`}>{r[locale]}</span>}
+				<time datetime={date.toISOString()}>{dateTexte}</time>
+			</p>
+			<h1 class="l3-titre">{titre}</h1>
+		</div>
+	</div>
+	{img && !masquerImage && (
+		<div class="l3-rangee">
+			<div class="l3-case image" style="--base: 100%">
+				<img src={img} alt={imgAlt || titre} loading="eager" decoding="async" />
+				{filigrane && <span class="filigrane">{filigrane}</span>}
+			</div>
+		</div>
+	)}
+	{credit && <p class="credit">{credit}</p>}
+</header>
+
+<style>
+	.haut {
+		padding: clamp(40px, 6vw, 88px) var(--marge) clamp(32px, 4.4vw, 64px);
+		display: flex;
+		flex-direction: column;
+		gap: clamp(18px, 2.2vw, 30px);
+	}
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px 24px;
+		font-size: 15px;
+		font-weight: 700;
+		color: var(--texte-3);
+	}
+	.meta time { font-weight: 400; }
+	.retour { color: #FFFFFF; }
+	h1 { font-size: clamp(44px, 5vw, 76px); max-width: 18em; }
+	.image { max-height: 620px; }
+	.image img {
+		display: block;
+		width: 100%;
+		max-height: 620px;
+		object-fit: cover;
+		object-position: center 70%;
+	}
+	.filigrane {
+		position: absolute;
+		bottom: 10px;
+		right: 20px;
+		color: rgba(255, 255, 255, 0.7);
+		font-size: 14px;
+		font-weight: 600;
+		text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+		pointer-events: none;
+	}
+	.credit {
+		text-align: right;
+		font-size: 13px;
+		color: var(--texte-3);
+		font-style: italic;
+		padding: 8px var(--marge) 0;
+	}
+</style>

@@ -1,0 +1,166 @@
+---
+// Page « À propos », commune au français et à l'anglais.
+import type { Locale } from '../../i18n';
+import Chiffres from '../fiche/Chiffres.astro';
+import TexteImage from '../fiche/TexteImage.astro';
+import Atouts from '../fiche/Atouts.astro';
+import Video from '../fiche/Video.astro';
+import Bandeau from './Bandeau.astro';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const en = locale === 'en';
+const b = (p: string) => (en ? `/en${p}` : p);
+
+const presse: [string, string, string][] = [
+	['Ciel & Espace', '/blog/test-lumi-ciel-et-espace/', en ? 'A full review of the Lumi educational refractor.' : 'Test complet de la lunette astronomique pédagogique Lumi.'],
+	['Ciel & Espace, ' + (en ? 'special issue' : 'hors-série'), '/blog/lumi-hors-serie-ciel-et-espace/', en ? 'Lumi featured in “Which telescope to see the planets?”' : 'La Lumi citée dans « Quel télescope pour voir les planètes ? »'],
+	['Science & Vie', '/blog/lumi-science-et-vie-1311-technofolies/', en ? 'The Lumi in the Technofolies section.' : 'La Lumi dans la rubrique Technofolies.'],
+	['RTS', '/blog/rts-telescope-nomade-impression-3d/', en ? 'The 3D-printed travel telescope.' : 'Le télescope nomade imprimé en 3D.'],
+	['La Dépêche du Midi', '/blog/la-depeche-salon-made-in-france-2026/', en ? 'The workshop featured ahead of the Made in France show.' : 'L’atelier présenté avant le Salon Made in France.'],
+	['Sud Radio', '/blog/sud-radio-cest-ca-la-france-mif-2026/', en ? 'On “C’est ça la France” at the Made in France show.' : 'Passage dans « C’est ça la France » au Salon Made in France.'],
+	['L’Opinion', '/blog/lopinion-portrait-la3edim/', en ? 'A portrait of La 3ème Dimension, a Tarn-et-Garonne workshop.' : 'Portrait de La 3ème Dimension, entreprise du Tarn-et-Garonne.'],
+	['Hacker News', '/blog/hackernews-smallest/', en ? 'The Smallest hit the front page, sparking dozens of comments on 3D printing in astronomy.' : 'Le Smallest en une, des dizaines de commentaires sur l’impression 3D en astronomie.'],
+	['Radio Totem', '/blog/radio-totem-salon-made-in-france-2026/', en ? '3D-printed refractor kits made in Verdun-sur-Garonne.' : 'Des lunettes astronomiques en kit imprimées en 3D à Verdun-sur-Garonne.'],
+	['Hackaday', '/blog/hackaday-smallest/', '« Build your own telescope, the modern way. »'],
+	['La Gazette du Midi', '/blog/gazette-du-midi-telescopes-imprimes-3d/', en ? '3D-printed telescopes to make astronomy accessible.' : 'Des télescopes imprimés en 3D pour démocratiser l’astronomie.'],
+	['Les Nautes de Paris', '/blog/nautes-de-paris-mif-2026/', en ? 'A look back at the Made in France show and its craftspeople.' : 'Retour sur le Salon Made in France et les savoir-faire des artisans.'],
+	[en ? '“Vivre de l’impression 3D”' : '« Vivre de l’impression 3D »', '/blog/livre-vivre-de-l-impression-3d-mathilde-berchon/', en ? 'La 3ème Dimension in Mathilde Berchon’s book.' : 'La 3ème Dimension dans le livre de Mathilde Berchon.'],
+];
+const couleurs = ['var(--jaune)', 'var(--bleu-texte)', 'var(--rose)'];
+
+const t = en ? {
+	titre: 'I wanted a telescope I could take anywhere',
+	debut: '<p>La 3ème Dimension was born from an observation: portable telescopes on the market often make frustrating compromises between size and optical quality. I wanted to design an instrument that fits in a backpack, assembles in minutes, and delivers real performance.</p>',
+	signature: 'Raphaël Labro, founder',
+	portrait: 'Raphaël Labro, founder of La 3ème Dimension, in his workshop',
+	chiffres: [['150 mm', 'the mirror of the first one, the Smallest'], ['28,000', 'views of its free version on Printables'], ['3', 'instruments today'], ['82', 'Tarn-et-Garonne, where everything is made']] as [string, string][],
+	partageTitre: 'Shared first',
+	partage: '<p>That’s how the Smallest was born, a 150/750 Newtonian telescope fully 3D printable. The project has passed 28,000 views on Printables, with 1,290 downloads, 716 likes and 11 makes shared by builders, and brings together an active community.</p><p>For uncompromising quality, I offer an assembled and optimized version: removable carbon tubes for even more compact storage, removable counterweights for perfect balance according to your eyepieces, all tested and guaranteed for 2 years.</p>',
+	partageAlt: 'Raphaël sets up the Smallest at night, next to a vineyard',
+	phrase: 'Good design shouldn’t need explaining.',
+	principes: [
+		{ titre: 'Useful', texte: 'Every part exists for a precise reason. If it doesn’t make the instrument simpler or better, it goes.' },
+		{ titre: 'Obvious', texte: 'An instrument should make sense once it’s in your hands. The Lumi goes together without instructions: each module fits only one way.' },
+		{ titre: 'Lasting', texte: 'Carefully chosen materials, and optical parts recycled or repaired when possible.' },
+	],
+	avantTitre: 'Before that',
+	avant: '<p>My background combines woodworking, industrial design and, since 2016, communication and design. This dual technical and visual expertise guides my approach to design: functional, robust, and refined objects.</p>',
+	frise: [['First', 'woodworking'], ['Then', 'industrial design'], ['Since 2016', 'communication and design'], ['Today', 'La 3ème Dimension']] as [string, string][],
+	videos: 'See more',
+	presse: 'Featured in the press',
+	presseSous: 'Press, radio, books and websites',
+	lire: 'Read',
+} : {
+	titre: 'Je voulais un télescope à emporter partout',
+	debut: '<p>La 3ème Dimension est née d’une frustration personnelle : je voulais un télescope performant que je pouvais emmener partout en rando, en voyage, sans avoir besoin de voiture. Les solutions du commerce m’imposaient toujours le même choix : soit compact, soit de qualité. J’ai décidé de concevoir celui qui me manquait.</p>',
+	signature: 'Raphaël Labro, fondateur',
+	portrait: 'Raphaël Labro, fondateur de La 3ème Dimension, dans son atelier',
+	chiffres: [['150 mm', 'le miroir du premier, le Smallest'], ['28 000', 'vues de sa version libre sur Printables'], ['3', 'instruments aujourd’hui'], ['82', 'le Tarn-et-Garonne, où tout est fabriqué']] as [string, string][],
+	partageTitre: 'D’abord partagé',
+	partage: '<p>C’est ainsi qu’est né le Smallest, un Newton 150/750 entièrement imprimable en 3D. Pensé d’abord pour mes propres contraintes, la version 1 a trouvé son public : plus de 28 000 vues sur Printables, 1 290 téléchargements, 716 j’aime, 11 impressions partagées par des makers, et une communauté active de constructeurs qui l’adaptent à leurs besoins.</p><p>Pour ceux qui veulent aller plus loin, je propose une version assemblée et optimisée : tubes carbone démontables, lestage amovible pour un équilibrage parfait, le tout testé et garanti 2 ans.</p>',
+	partageAlt: 'Raphaël monte le Smallest de nuit, au bord d’une vigne',
+	phrase: 'Un bon design ne devrait pas s’expliquer.',
+	principes: [
+		{ titre: 'Utile', texte: 'Chaque pièce existe pour une raison précise. Rien que ce qui sert l’observation. Si un élément ne rend pas l’instrument plus simple ou plus performant, il n’a pas sa place.' },
+		{ titre: 'Évident', texte: 'Je conçois mes instruments pour qu’ils se comprennent en les prenant en main, pas en lisant une notice. La <a href="/product/lumi/">Lumi</a> en est un bon exemple.' },
+		{ titre: 'Durable', texte: 'Des matières choisies, et des pièces optiques recyclées ou réparées quand c’est possible.' },
+	],
+	avantTitre: 'Avant ça',
+	avant: '<p>Mon parcours mêle travail du bois, dessin industriel et, depuis 2016, communication et design. Cette double compétence nourrit ma façon de concevoir : des objets où la forme découle de l’usage, pensés pour qu’on oublie l’outil au profit de l’expérience.</p>',
+	frise: [['D’abord', 'le travail du bois'], ['Ensuite', 'le dessin industriel'], ['Depuis 2016', 'la communication et le design'], ['Aujourd’hui', 'La 3ème Dimension']] as [string, string][],
+	videos: 'Pour en voir plus',
+	presse: 'Ils en parlent',
+	presseSous: 'Presse, radio, livres et sites',
+	lire: 'Lire',
+};
+const videos = [
+	{ id: 'H0fV6cGduQg', titre: en ? 'The Bambu Lab Inspire interview' : 'L’interview de Bambu Lab Inspire' },
+	{ id: '1LoWq3-n61s', titre: en ? 'Couche par couche, with RGT Lab' : 'Couche par couche, avec RGT Lab', debut: 4591, lien: 'https://www.youtube.com/@RgtLab3D' },
+	{ id: 'iXZobQ6eKE8', titre: en ? 'Optics round table 2026' : 'Table ronde optique 2026' },
+];
+---
+<div class="apropos">
+	<header class="l3-rangee tete">
+		<div class="l3-case texte">
+			<h1 class="l3-titre">{t.titre}</h1>
+			<div class="x" set:html={t.debut} />
+			<p class="signature">— {t.signature}</p>
+		</div>
+		<div class="l3-case portrait">
+			<img src="/assets/portrait.jpg" alt={t.portrait} width="1040" height="1513" fetchpriority="high" class="lightbox-trigger" data-src="/assets/portrait.jpg" data-caption={t.portrait} />
+		</div>
+	</header>
+
+	<Chiffres items={t.chiffres} />
+
+	<TexteImage titre={t.partageTitre} texte={t.partage} image={{ src: '/assets/smallestnuit_5.jpg', alt: t.partageAlt }} inverse />
+
+	<div class="l3-rangee"><p class="l3-case l3-jaune l3-titre phrase" style="--base: 100%">{t.phrase}</p></div>
+
+	<Atouts items={t.principes} base="300px" />
+
+	<div class="l3-rangee">
+		<div class="l3-case avant">
+			<h2 class="l3-titre">{t.avantTitre}</h2>
+			<div class="x" set:html={t.avant} />
+		</div>
+		<ol class="l3-case frise">
+			{t.frise.map(([q, v], i) => <li><span class="l3-surtitre" style={`color: ${couleurs[i % 3]}`}>{q}</span><span class="l3-titre">{v}</span></li>)}
+		</ol>
+	</div>
+
+	<section>
+		<Bandeau titre={t.videos} />
+		<div class="l3-rangee">
+			{videos.map((v) => (
+				<div class="l3-case video">
+					<Video videoId={v.id} titre={v.titre} locale={locale} debut={v.debut} />
+					<p class="leg">{v.lien ? <a href={v.lien} target="_blank" rel="noopener noreferrer">{v.titre}</a> : v.titre}</p>
+				</div>
+			))}
+		</div>
+	</section>
+
+	<section>
+		<Bandeau titre={t.presse} sousTitre={t.presseSous} />
+		<ul class="presse">
+			{presse.map(([nom, lien, texte], i) => (
+				<li>
+					<a href={b(lien)}>
+						<span class="l3-titre nom" style={`color: ${couleurs[i % 3]}`}>{nom}</span>
+						<span class="desc">{texte}</span>
+						<span class="lire">{t.lire} →</span>
+					</a>
+				</li>
+			))}
+		</ul>
+	</section>
+</div>
+
+<style>
+	.texte { --base: 480px; flex-grow: 1.2; display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: clamp(40px, 5vw, 88px) var(--marge); }
+	h1 { font-size: clamp(44px, 5vw, 76px); }
+	.x { color: var(--texte-2); max-width: 34em; }
+	.x :global(p + p) { margin-top: 0.8em; }
+	.signature { font-weight: 700; }
+	.portrait { --base: 340px; min-height: clamp(420px, 44vw, 680px); }
+	.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+	.phrase { margin: 0; padding: clamp(48px, 7vw, 110px) var(--marge); font-size: clamp(44px, 6.4vw, 104px); line-height: 0.95; }
+	.avant { --base: 420px; display: flex; flex-direction: column; gap: 18px; padding: clamp(40px, 5vw, 76px) var(--marge); }
+	.avant h2 { font-size: clamp(40px, 4.4vw, 64px); }
+	.frise { --base: 420px; list-style: none; margin: 0; padding: clamp(28px, 3vw, 48px) var(--marge); display: flex; flex-direction: column; }
+	.frise li { display: flex; flex-direction: column; gap: 4px; padding: 16px 0; border-top: 1px solid var(--ligne); }
+	.frise li:first-child { border-top: 0; }
+	.frise .l3-titre { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.05; }
+	.video { --base: 340px; display: flex; flex-direction: column; }
+	.leg { padding: 18px var(--marge) 24px; font-weight: 700; }
+	.leg a { color: #FFFFFF; }
+	.presse { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--ligne); }
+	.presse li + li { border-top: 1px solid var(--ligne); }
+	.presse a { display: grid; grid-template-columns: minmax(200px, 1fr) 2fr auto; align-items: center; gap: 8px 32px; padding: clamp(16px, 1.8vw, 24px) var(--marge); text-decoration: none; color: #FFFFFF; }
+	.nom { font-size: clamp(26px, 2.6vw, 38px); line-height: 1.02; }
+	.desc { color: var(--texte-2); }
+	.lire { font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
+	.presse a:hover .nom { text-decoration: underline; text-decoration-thickness: 3px; }
+	@media (max-width: 760px) { .presse a { grid-template-columns: 1fr; } }
+</style>

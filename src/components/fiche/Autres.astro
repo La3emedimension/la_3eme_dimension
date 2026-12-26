@@ -1,0 +1,45 @@
+---
+// « Autour » : d'autres fiches de la boutique, en cartes photo comme sur la boutique.
+import { getLocalizedDataCollection, getSlugWithoutLocale } from '../../lib/collections';
+import { localePath, type Locale } from '../../i18n';
+import Bandeau from '../refonte/Bandeau.astro';
+interface Props { locale?: Locale; actuel: string; slugs?: string[]; max?: number }
+const { locale = 'fr', actuel, slugs, max = 3 } = Astro.props;
+const en = locale === 'en';
+const tous = (await getLocalizedDataCollection('products', locale)).filter((p) => !p.data.draft);
+const choisis = (slugs
+	? slugs.map((s) => tous.find((p) => getSlugWithoutLocale(p.id, locale) === s)).filter((p): p is NonNullable<typeof p> => !!p)
+	: tous).filter((p) => getSlugWithoutLocale(p.id, locale) !== actuel).slice(0, max);
+const couleurs = ['var(--rose)', 'var(--jaune)', 'var(--bleu-texte)'];
+---
+{choisis.length > 0 && (
+	<section>
+		<Bandeau titre={en ? 'Around' : 'Autour'} sousTitre={en ? 'Our other products' : 'Nos autres produits'} />
+		<div class="l3-rangee">
+			{choisis.map((p, i) => {
+				const slug = getSlugWithoutLocale(p.id, locale);
+				const h = p.data.sections.find((s) => s.type === 'hero')?.data;
+				const img = p.data.shopImage?.src ?? h?.heroImage?.src;
+				return (
+					<a class="l3-case carte" href={localePath(`/product/${slug}/`, locale)}>
+						{img && <img src={img} alt={p.data.shopImage?.alt ?? h?.heroImage?.alt ?? ''} loading="lazy" />}
+						<span class="txt">
+							<span class="l3-titre nom">{h?.title ?? slug}</span>
+							<span class="desc">{h?.shopTagline ?? h?.tagline}</span>
+							{p.data.price && <span class="l3-titre prix" style={`color: ${couleurs[i % 3]}`}>{String(p.data.price).replace(/\s*€/, '\u00a0€')}</span>}
+						</span>
+					</a>
+				);
+			})}
+		</div>
+	</section>
+)}
+<style>
+	.carte { --base: 300px; display: flex; flex-direction: column; text-decoration: none; color: #FFFFFF; }
+	img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; background: var(--creme); }
+	.txt { flex: 1 1 auto; display: flex; flex-direction: column; gap: 10px; padding: clamp(22px, 2.4vw, 34px) var(--marge); }
+	.nom { font-size: clamp(26px, 2.4vw, 34px); line-height: 1.02; }
+	.carte:hover .nom { text-decoration: underline; text-decoration-thickness: 3px; }
+	.desc { color: var(--texte-2); }
+	.prix { margin-top: auto; font-size: 26px; }
+</style>
