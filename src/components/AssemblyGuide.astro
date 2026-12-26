@@ -1,4 +1,5 @@
 ---
+import { vignette } from '../lib/vignette';
 import Lightbox from './Lightbox.astro';
 import type { Locale } from '../i18n';
 import { getImageDimensions } from '../lib/imageDimensions';
@@ -63,7 +64,7 @@ await Promise.all(
                     <div class="image-with-text">
                       {img.description && <p class="image-description">{img.description}</p>}
                       <img
-                        src={img.src}
+                        src={vignette(img.src, 1280)}
                         alt={img.alt}
                         loading="lazy"
                         width={imageDimensions.get(img.src)?.width}
@@ -77,7 +78,7 @@ await Promise.all(
                 </div>
               ) : step.image && (
                 <img
-                  src={step.image}
+                  src={vignette(step.image, 1280)}
                   alt={step.alt}
                   loading="lazy"
                   width={imageDimensions.get(step.image)?.width}

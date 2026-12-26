@@ -1,4 +1,6 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import { getCollection } from 'astro:content';
 import { getAlternatePath, type Locale } from '../i18n';
 
@@ -27,10 +29,10 @@ if (segments[0] === 'product' && segments[1]) {
   const slug = decodeURIComponent(segments[1]);
   alternateExists = blogEntries.some(e => e.id.replace(/\.md$/, '') === `${targetLocale}/${slug}`);
 } else {
-  const pageModules = import.meta.glob('/src/pages/**/*.astro');
+  // Simple test d'existence du fichier (un import.meta.glob des pages attachait les styles de tout le site à chaque page)
   const routeSlug = routePath === '' ? 'index' : routePath;
-  const filePath = `/src/pages/${targetLocale === 'en' ? 'en/' : ''}${routeSlug}.astro`;
-  alternateExists = filePath in pageModules;
+  const filePath = path.join(process.cwd(), 'src/pages', targetLocale === 'en' ? 'en' : '', `${routeSlug}.astro`);
+  alternateExists = fs.existsSync(filePath);
 }
 
 const href = alternateExists ? alternatePath : (targetLocale === 'en' ? '/en/' : '/');

@@ -16,8 +16,19 @@ export function initVideosBoucle(racine: ParentNode = document) {
 		}
 	}, { threshold: 0.25 });
 
+	// Images d'attente différées : posées un peu avant que la vidéo n'arrive à l'écran
+	const approche = new IntersectionObserver((entrees) => {
+		for (const e of entrees) {
+			if (!e.isIntersecting) continue;
+			const video = (e.target as HTMLElement).querySelector('video')!;
+			if (video.dataset.poster) { video.poster = video.dataset.poster; delete video.dataset.poster; }
+			approche.unobserve(e.target);
+		}
+	}, { rootMargin: '600px 0px' });
+
 	boites.forEach((boite) => {
 		boite.dataset.pret = '1';
+		if (boite.querySelector('video[data-poster]')) approche.observe(boite);
 		// Choix initial : lecture automatique, sauf animations réduites
 		boite.dataset.voulu = reduit() ? 'pause' : 'lecture';
 		const video = boite.querySelector('video')!;

@@ -1,4 +1,5 @@
 ---
+import { vignette, jeuVignettes } from '../lib/vignette';
 import type { Locale } from '../i18n';
 
 interface Props {
@@ -48,7 +49,7 @@ const { title = t.title, description = t.description } = Astro.props;
 
   <div class="moonmap-stage-wrap">
     <div class="moonmap-stage" data-moonmap-stage>
-      <img src="/assets/Moon.jpg" alt={t.alt} class="moonmap-img" data-moonmap-img />
+      <img src={vignette('/assets/Moon.jpg', 1280)} alt={t.alt} class="moonmap-img" data-moonmap-img />
       <div class="moonmap-zones" data-moonmap-zones></div>
       <div class="moonmap-tooltip" data-moonmap-tooltip hidden></div>
     </div>
@@ -87,7 +88,7 @@ const { title = t.title, description = t.description } = Astro.props;
   <button type="button" class="moonmap-fs-close" data-moonmap-fullscreen-close aria-label={t.closeFs}>×</button>
 
   <div class="moonmap-stage moonmap-stage--fs" data-moonmap-stage>
-    <img src="/assets/Moon.jpg" alt={t.altFs} class="moonmap-img" data-moonmap-img />
+    <img src="/assets/Moon.jpg" alt={t.altFs} class="moonmap-img" data-moonmap-img loading="lazy" />
     <div class="moonmap-zones" data-moonmap-zones></div>
     <div class="moonmap-tooltip" data-moonmap-tooltip hidden></div>
   </div>

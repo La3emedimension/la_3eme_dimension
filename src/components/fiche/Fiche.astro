@@ -1,4 +1,5 @@
 ---
+import { vignette } from '../../lib/vignette';
 // Fiche produit de la refonte. Le contenu vient du JSON du produit ; pour les trois instruments,
 // src/lib/fiches.ts ajoute la couleur, les chiffres, les blocs de la maquette et l'ordre.
 // Toute section du JSON qui n'est pas placée par le plan s'affiche quand même, avant la commande :
@@ -187,7 +188,7 @@ const galerieImages = (s: any) => {
 					<div class="l3-rangee">
 						{b.photos.map((p) => (
 							<figure class="l3-case deux">
-								<img src={p.src} alt={p.alt} loading="lazy" class="lightbox-trigger" data-src={p.src} data-caption={p.alt} style={p.position ? `object-position: ${p.position}` : undefined} />
+								<img src={vignette(p.src)} alt={p.alt} loading="lazy" class="lightbox-trigger" data-src={p.src} data-caption={p.alt} style={p.position ? `object-position: ${p.position}` : undefined} />
 								<figcaption><span class="l3-titre">{p.titre}</span><span>{p.legende}</span></figcaption>
 							</figure>
 						))}

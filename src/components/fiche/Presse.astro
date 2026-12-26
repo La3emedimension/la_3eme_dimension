@@ -1,4 +1,5 @@
 ---
+import { vignette } from '../../lib/vignette';
 // La presse : une ligne par parution (titre en couleur, ce qui en est dit, date).
 // Les vidéos s'ouvrent dans la page ; les couvertures s'agrandissent.
 import Bandeau from '../refonte/Bandeau.astro';
@@ -25,7 +26,7 @@ const lienLocal = (h: string) => (locale === 'en' && h.startsWith('/blog/') ? `/
 						{it.date && <span class="date">{it.date}</span>}
 						{it.href && <a class="lien" href={/^https?:/.test(it.href) ? it.href : lienLocal(it.href)} {...(/^https?:/.test(it.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{locale === 'en' ? 'Read' : 'Lire'} →</a>}
 						{it.videoId && <button type="button" class="lien">{lire} ▶</button>}
-						{it.image && <img class="couv lightbox-trigger" src={it.image.src} alt={it.image.alt} data-src={it.image.src} data-caption={it.image.alt} loading="lazy" />}
+						{it.image && <img class="couv lightbox-trigger" src={vignette(it.image.src)} alt={it.image.alt} data-src={it.image.src} data-caption={it.image.alt} loading="lazy" />}
 					</span>
 				</div>
 				{it.videoId && <div class="lecteur" hidden />}

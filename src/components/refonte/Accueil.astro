@@ -80,25 +80,25 @@ const presse = [
 
 // Mêmes labels et liens que le pied de page, avec les logos officiels déjà présents dans /assets
 const labels = [
-	{ nom: en ? 'Made in France' : 'Fabriqué en France', href: 'https://www.entreprises.gouv.fr/fr/industrie/politique-industrielle/made-france', img: '/assets/fab_bloc_rvb.png', w: 827, h: 1122, blanc: true },
-	{ nom: 'La French Fab', href: 'https://www.lafrenchfab.fr/', img: '/assets/refonte/french-fab-blanc.png', w: 966, h: 966 },
-	{ nom: en ? 'Made in Occitanie' : 'Fabriqué en Occitanie', href: 'https://www.fabrique-en-occitanie.fr/', img: '/assets/LOGO-FAB-OCC-Q.png', w: 787, h: 787, blanc: true },
+	{ nom: en ? 'Made in France' : 'Fabriqué en France', href: 'https://www.entreprises.gouv.fr/fr/industrie/politique-industrielle/made-france', img: '/assets/fab_bloc_rvb.webp', w: 827, h: 1122, blanc: true },
+	{ nom: 'La French Fab', href: 'https://www.lafrenchfab.fr/', img: '/assets/refonte/french-fab-blanc.webp', w: 966, h: 966 },
+	{ nom: en ? 'Made in Occitanie' : 'Fabriqué en Occitanie', href: 'https://www.fabrique-en-occitanie.fr/', img: '/assets/LOGO-FAB-OCC-Q.webp', w: 787, h: 787, blanc: true },
 ];
 
 const partenaires = [
-	{ nom: 'La Clef des Étoiles', href: 'https://laclefdesetoiles.com/', img: '/assets/refonte/partenaires/laclef.png' },
-	{ nom: 'Neptunion 31', href: 'https://neptunion31.com/', img: '/assets/refonte/partenaires/neptunion31.png' },
-	{ nom: 'GAPRA', href: 'https://www.gapra.fr/', img: '/assets/refonte/partenaires/gapra.png' },
-	{ nom: 'Roselab', href: 'https://roselab.fab-manager.com/#!/', img: '/assets/refonte/partenaires/logo-roselab-noir.png' },
-	{ nom: 'Faire Festival', href: 'https://www.fairefestival.fr/', img: '/assets/refonte/partenaires/faire-festival.png' },
-	{ nom: 'Gallifrey Optics', href: 'http://gallifrey-optics.fr/', img: '/assets/refonte/partenaires/gallifreyoptics.png' },
-	{ nom: 'RGT Lab', href: 'https://rgt-lab.fr/', img: '/assets/refonte/partenaires/rgtlab.png' },
-	{ nom: 'Escale sous les étoiles', href: 'https://escalesouslesetoiles.fr/', img: '/assets/refonte/partenaires/escalesouslesetoiles.png' },
-	{ nom: '450 000 Années Lumière', href: 'https://www.afastronomie.fr/structures/450-000-annees-lumiere', img: '/assets/refonte/partenaires/logo450000.png' },
-	{ nom: 'Astro-Fr', href: 'https://www.astro-fr.fr/', img: '/assets/refonte/partenaires/afrlogo.png' },
-	{ nom: 'Bambu Lab', href: 'https://bambulab.com/fr-fr', img: '/assets/refonte/partenaires/bambulab.png' },
-	{ nom: 'Futur Fab', href: 'https://www.futurfab.fr/', img: '/assets/refonte/partenaires/futurfab.png' },
-	{ nom: 'Turing Express', href: 'https://turing-express.fr/', img: '/assets/refonte/partenaires/turing-express.png' },
+	{ nom: 'La Clef des Étoiles', href: 'https://laclefdesetoiles.com/', img: '/assets/refonte/partenaires/laclef.webp' },
+	{ nom: 'Neptunion 31', href: 'https://neptunion31.com/', img: '/assets/refonte/partenaires/neptunion31.webp' },
+	{ nom: 'GAPRA', href: 'https://www.gapra.fr/', img: '/assets/refonte/partenaires/gapra.webp' },
+	{ nom: 'Roselab', href: 'https://roselab.fab-manager.com/#!/', img: '/assets/refonte/partenaires/logo-roselab-noir.webp' },
+	{ nom: 'Faire Festival', href: 'https://www.fairefestival.fr/', img: '/assets/refonte/partenaires/faire-festival.webp' },
+	{ nom: 'Gallifrey Optics', href: 'http://gallifrey-optics.fr/', img: '/assets/refonte/partenaires/gallifreyoptics.webp' },
+	{ nom: 'RGT Lab', href: 'https://rgt-lab.fr/', img: '/assets/refonte/partenaires/rgtlab.webp' },
+	{ nom: 'Escale sous les étoiles', href: 'https://escalesouslesetoiles.fr/', img: '/assets/refonte/partenaires/escalesouslesetoiles.webp' },
+	{ nom: '450 000 Années Lumière', href: 'https://www.afastronomie.fr/structures/450-000-annees-lumiere', img: '/assets/refonte/partenaires/logo450000.webp' },
+	{ nom: 'Astro-Fr', href: 'https://www.astro-fr.fr/', img: '/assets/refonte/partenaires/afrlogo.webp' },
+	{ nom: 'Bambu Lab', href: 'https://bambulab.com/fr-fr', img: '/assets/refonte/partenaires/bambulab.webp' },
+	{ nom: 'Futur Fab', href: 'https://www.futurfab.fr/', img: '/assets/refonte/partenaires/futurfab.webp' },
+	{ nom: 'Turing Express', href: 'https://turing-express.fr/', img: '/assets/refonte/partenaires/turing-express.webp' },
 ];
 ---
 
@@ -180,14 +180,14 @@ const partenaires = [
 
 <Bandeau titre={t.instruments} id="boutique" compact />
 
-<InstrumentRangee couleur="rose" id="lumi" logo={{ src: '/assets/refonte/logo-lumi.png', alt: 'Lumi', width: 1095, height: 579, largeur: '58%' }} titre={t.lumi.titre} texte={t.lumi.texte} specs={t.lumi.specs} prix={prix.lumi} action={t.lumi.action} href={lien('/product/lumi/')}>
-	<VideoBoucle slot="media" locale={locale} label={t.videoLumi} poster="/assets/Carroussel.jpg" sources={[{ src: '/assets/Carroussel.webm', type: 'video/webm; codecs="vp9"' }, { src: '/assets/Carroussel.mp4', type: 'video/mp4' }]} />
+<InstrumentRangee couleur="rose" id="lumi" logo={{ src: '/assets/refonte/logo-lumi.webp', alt: 'Lumi', width: 1095, height: 579, largeur: '58%' }} titre={t.lumi.titre} texte={t.lumi.texte} specs={t.lumi.specs} prix={prix.lumi} action={t.lumi.action} href={lien('/product/lumi/')}>
+	<VideoBoucle slot="media" differe locale={locale} label={t.videoLumi} poster="/assets/Carroussel.jpg" sources={[{ src: '/assets/Carroussel.webm', type: 'video/webm; codecs="vp9"' }, { src: '/assets/Carroussel.mp4', type: 'video/mp4' }]} />
 </InstrumentRangee>
-<InstrumentRangee couleur="bleu" id="smallest" logo={{ src: '/assets/refonte/logo-smallest-jaune.png', alt: 'Smallest', width: 1059, height: 316, largeur: '74%' }} titre={t.smallest.titre} texte={t.smallest.texte} specs={t.smallest.specs} prix={prix.smallest} action={t.smallest.action} href={lien('/product/smallest/')}>
-	<VideoBoucle slot="media" locale={locale} label={t.videoSmallest} poster="/assets/carroussel2.jpg" sources={[{ src: '/assets/carroussel2.webm', type: 'video/webm; codecs="vp9"' }, { src: '/assets/carroussel2.mp4', type: 'video/mp4' }]} />
+<InstrumentRangee couleur="bleu" id="smallest" logo={{ src: '/assets/refonte/logo-smallest-jaune.webp', alt: 'Smallest', width: 1059, height: 316, largeur: '74%' }} titre={t.smallest.titre} texte={t.smallest.texte} specs={t.smallest.specs} prix={prix.smallest} action={t.smallest.action} href={lien('/product/smallest/')}>
+	<VideoBoucle slot="media" differe locale={locale} label={t.videoSmallest} poster="/assets/carroussel2.jpg" sources={[{ src: '/assets/carroussel2.webm', type: 'video/webm; codecs="vp9"' }, { src: '/assets/carroussel2.mp4', type: 'video/mp4' }]} />
 </InstrumentRangee>
 <InstrumentRangee couleur="jaune" id="picco" logoTexte="Picco" titre={t.picco.titre} texte={t.picco.texte} specs={t.picco.specs} prix={prix.picco} action={t.picco.action} href={lien('/product/picco/')}>
-	<VideoBoucle slot="media" locale={locale} label={t.videoPicco} poster="/assets/Picco-web.jpg" sources={[{ src: '/assets/Picco-web.webm', type: 'video/webm; codecs="vp9"' }, { src: '/assets/Picco-web.mp4', type: 'video/mp4' }]} />
+	<VideoBoucle slot="media" differe locale={locale} label={t.videoPicco} poster="/assets/Picco-web.jpg" sources={[{ src: '/assets/Picco-web.webm', type: 'video/webm; codecs="vp9"' }, { src: '/assets/Picco-web.mp4', type: 'video/mp4' }]} />
 </InstrumentRangee>
 
 

@@ -1,4 +1,5 @@
 ---
+import { vignette } from '../../lib/vignette';
 // Page Blog de la refonte, commune au français et à l'anglais : article à la une,
 // filtres par rubrique, liste de tous les articles, puis deux outils interactifs mis en avant.
 import { getLocalizedCollection, getSlugWithoutLocale } from '../../lib/collections';
@@ -64,7 +65,7 @@ const t = en ? {
 {une && (
 	<div class="l3-rangee">
 		<a class="l3-case une-image" href={lien(`/blog/${slugDe(une.id)}/`)} tabindex="-1" aria-hidden="true">
-			{une.data.img && <img src={une.data.img} alt="" />}
+			{une.data.img && <img src={vignette(une.data.img, 1280)} alt="" />}
 		</a>
 		<div class="l3-case une-texte">
 			<div class="l3-rose corps">

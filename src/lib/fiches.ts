@@ -45,8 +45,8 @@ const mailPicco = (locale: Locale) => locale === 'en'
 	? 'mailto:la3emedim@gmail.com?subject=Picco%20Pre-order&body=Hello%2C%20I%20would%20like%20to%20be%20notified%20when%20Picco%20pre-orders%20open.'
 	: 'mailto:la3emedim@gmail.com?subject=Pr%C3%A9commande%20Picco&body=Bonjour%2C%20je%20souhaite%20%C3%AAtre%20inform%C3%A9(e)%20de%20l%27ouverture%20des%20pr%C3%A9commandes%20du%20Picco.';
 
-const logoLumi = { src: '/assets/refonte/logo-lumi.png', width: 1095, height: 579, largeur: 'min(100%, 230px)' };
-const logoSmallest = { src: '/assets/refonte/logo-smallest-jaune.png', width: 1059, height: 316, largeur: 'min(100%, 320px)' };
+const logoLumi = { src: '/assets/refonte/logo-lumi.webp', width: 1095, height: 579, largeur: 'min(100%, 230px)' };
+const logoSmallest = { src: '/assets/refonte/logo-smallest-jaune.webp', width: 1059, height: 316, largeur: 'min(100%, 320px)' };
 
 const fr: Record<string, Fiche> = {
 	lumi: {

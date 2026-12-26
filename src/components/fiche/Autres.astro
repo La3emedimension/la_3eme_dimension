@@ -1,4 +1,5 @@
 ---
+import { vignette } from '../../lib/vignette';
 // « Autour » : d'autres fiches de la boutique, en cartes photo comme sur la boutique.
 import { getLocalizedDataCollection, getSlugWithoutLocale } from '../../lib/collections';
 import { localePath, type Locale } from '../../i18n';
@@ -22,7 +23,7 @@ const couleurs = ['var(--rose)', 'var(--jaune)', 'var(--bleu-texte)'];
 				const img = p.data.shopImage?.src ?? h?.heroImage?.src;
 				return (
 					<a class="l3-case carte" href={localePath(`/product/${slug}/`, locale)}>
-						{img && <img src={img} alt={p.data.shopImage?.alt ?? h?.heroImage?.alt ?? ''} loading="lazy" />}
+						{img && <img src={vignette(img)} alt={p.data.shopImage?.alt ?? h?.heroImage?.alt ?? ''} loading="lazy" />}
 						<span class="txt">
 							<span class="l3-titre nom">{h?.title ?? slug}</span>
 							<span class="desc">{h?.shopTagline ?? h?.tagline}</span>

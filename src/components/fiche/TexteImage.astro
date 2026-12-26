@@ -1,4 +1,5 @@
 ---
+import { vignette } from '../../lib/vignette';
 // Photo d'un côté, texte de l'autre ; barre d'action facultative sous le texte.
 interface Props {
 	image?: { src: string; alt: string; position?: string; contenir?: boolean };
@@ -21,7 +22,7 @@ const fondAction = !action?.couleur || action.couleur === 'sombre' ? 'l3-barre--
 	{media && <div class="l3-case photo media"><slot name="media" /></div>}
 	{image && (
 		<div class:list={['l3-case', 'photo', { contenir: image.contenir }]}>
-			<img src={image.src} alt={image.alt} loading="lazy" decoding="async" style={image.position ? `object-position: ${image.position}` : undefined} class:list={{ 'lightbox-trigger': agrandir }} data-src={agrandir ? image.src : undefined} data-caption={agrandir ? image.alt : undefined} />
+			<img src={vignette(image.src, 1280)} alt={image.alt} loading="lazy" decoding="async" style={image.position ? `object-position: ${image.position}` : undefined} class:list={{ 'lightbox-trigger': agrandir }} data-src={agrandir ? image.src : undefined} data-caption={agrandir ? image.alt : undefined} />
 		</div>
 	)}
 	<div class="l3-case texte">

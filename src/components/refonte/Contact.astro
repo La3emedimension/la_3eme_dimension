@@ -1,4 +1,5 @@
 ---
+import { vignette } from '../../lib/vignette';
 // Page contact (conception sur mesure et atelier), commune au français et à l'anglais.
 import type { Locale } from '../../i18n';
 import EntetePage from './EntetePage.astro';
@@ -63,7 +64,7 @@ const photos = [['surmesure1.jpg', 1], ['surmesure2.jpg', 2], ['surmesure3.jpg',
 	<section>
 		<Bandeau titre={t.exemples} />
 		<div class="grille">
-			{photos.map(([f, n]) => <figure><img src={`/assets/${f}`} alt={`${t.alt} ${n}`} loading="lazy" class="lightbox-trigger" data-src={`/assets/${f}`} data-caption={`${t.alt} ${n}`} /></figure>)}
+			{photos.map(([f, n]) => <figure><img src={vignette(`/assets/${f}`, 1280)} alt={`${t.alt} ${n}`} loading="lazy" class="lightbox-trigger" data-src={`/assets/${f}`} data-caption={`${t.alt} ${n}`} /></figure>)}
 		</div>
 	</section>
 </main>

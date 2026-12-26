@@ -1,4 +1,5 @@
 ---
+import { vignette } from '../../lib/vignette';
 // Galerie : toutes les photos, en carrés séparés d'un trait, agrandissables.
 import Bandeau from '../refonte/Bandeau.astro';
 interface Props { titre: string; sousTitre?: string; images: { src: string; alt: string; caption?: string }[]; id?: string }
@@ -9,7 +10,7 @@ const { titre, sousTitre, images, id } = Astro.props;
 	<div class="grille">
 		{images.map((im) => (
 			<figure>
-				<img src={im.src} alt={im.alt} class="lightbox-trigger" data-src={im.src} data-caption={im.caption || im.alt} loading="lazy" decoding="async" />
+				<img src={vignette(im.src)} alt={im.alt} class="lightbox-trigger" data-src={im.src} data-caption={im.caption || im.alt} loading="lazy" decoding="async" />
 			</figure>
 		))}
 	</div>

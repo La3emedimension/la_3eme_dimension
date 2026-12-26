@@ -1,6 +1,7 @@
 ---
 import { getLocalizedDataCollection } from '../lib/collections';
 import type { Locale } from '../i18n';
+import { vignette } from '../lib/vignette';
 
 interface Props {
   title?: string;
@@ -24,6 +25,7 @@ const buildsJson = JSON.stringify(filteredBuilds.map(build => ({
   lat: build.data.latitude,
   lng: build.data.longitude,
   mainPhoto: build.data.mainPhoto,
+  thumb: vignette(build.data.mainPhoto),
   additionalPhotos: build.data.additionalPhotos || []
 })));
 
@@ -151,12 +153,25 @@ const mailtoHref = `mailto:la3emedim@gmail.com?subject=${encodeURIComponent(t.em
   </div>
 </section>
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<!-- Feuille de la carte chargée sans bloquer l'affichage de la page -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" /></noscript>
 
 <script>
-  import 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-  
-  document.addEventListener('DOMContentLoaded', function() {
+  // Leaflet (≈ 40 Ko) n'est chargé qu'à l'approche de la carte
+  const carteEl = document.getElementById('community-map');
+  if (carteEl) {
+    const obs = new IntersectionObserver(async (entrees) => {
+      if (!entrees.some((e) => e.isIntersecting)) return;
+      obs.disconnect();
+      // @ts-ignore : module distant
+      await import(/* @vite-ignore */ 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js');
+      initCarte();
+    }, { rootMargin: '800px 0px' });
+    obs.observe(carteEl);
+  }
+
+  function initCarte() {
     const mapElement = document.getElementById('community-map');
     if (!mapElement) return;
 
@@ -466,7 +481,7 @@ const mailtoHref = `mailto:la3emedim@gmail.com?subject=${encodeURIComponent(t.em
         // Ajouter tous les marqueurs à la carte plein écran
         buildsData.forEach(build => {
           const marker = L.marker([build.lat, build.lng], {
-            icon: createBuildIcon(build.mainPhoto)
+            icon: createBuildIcon(build.thumb)
           }).addTo(fullscreenMap);
           
           // Utiliser le modal même en plein écran
@@ -544,7 +559,7 @@ const mailtoHref = `mailto:la3emedim@gmail.com?subject=${encodeURIComponent(t.em
     // Ajouter les marqueurs pour chaque build
     buildsData.forEach(build => {
       const marker = L.marker([build.lat, build.lng], {
-        icon: createBuildIcon(build.mainPhoto)
+        icon: createBuildIcon(build.thumb)
       }).addTo(map);
       
       if (!isMobile) {
@@ -552,7 +567,7 @@ const mailtoHref = `mailto:la3emedim@gmail.com?subject=${encodeURIComponent(t.em
         let popupContent = `
           <div class="build-popup">
             <div class="build-popup-header">
-              <img src="${build.mainPhoto}" alt="${build.title}" class="build-popup-image" />
+              <img src="${build.thumb}" alt="${build.title}" class="build-popup-image" />
             </div>
             <div class="build-popup-content">
               <h3>${build.title}</h3>
@@ -622,7 +637,7 @@ const mailtoHref = `mailto:la3emedim@gmail.com?subject=${encodeURIComponent(t.em
     }
     
     // Plus d'instructions mobiles nécessaires
-  });
+  }
 </script>
 
 <style>
@@ -692,7 +707,8 @@ const mailtoHref = `mailto:la3emedim@gmail.com?subject=${encodeURIComponent(t.em
     margin-top: 1.25rem;
     padding: 0.7rem 1.5rem;
     background: var(--accent-regular);
-    color: var(--accent-text-over);
+    color: #111112;
+    font-weight: 700;
     border-radius: 0;
     text-decoration: none;
     font-weight: 600;

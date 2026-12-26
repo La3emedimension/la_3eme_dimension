@@ -1,4 +1,5 @@
 ---
+import { vignette, jeuVignettes } from '../../lib/vignette';
 // Boutique de la refonte, commune au français et à l'anglais.
 // Haut : les trois instruments sur leur couleur. juste dessous : les fiches accessoires et services,
 // tirées des fiches produits (les brouillons ne s'affichent qu'en local).
@@ -27,9 +28,9 @@ const prixDe = (slug: string) => {
 };
 
 const instruments = [
-	{ slug: 'lumi', c: 'rose', logo: { src: '/assets/refonte/logo-lumi.png', w: 1095, h: 579, largeur: '46%' }, img: { src: '/assets/refonte/lumi-detouree.webp', w: 959, h: 920 },
+	{ slug: 'lumi', c: 'rose', logo: { src: '/assets/refonte/logo-lumi.webp', w: 1095, h: 579, largeur: '46%' }, img: { src: '/assets/refonte/lumi-detouree.webp', w: 959, h: 920 },
 		lignes: en ? ['The educational telescope', 'Delivered in about 20 days'] : ['La lunette pédagogique', 'Livrée sous 20 jours environ'] },
-	{ slug: 'smallest', c: 'bleu', logo: { src: '/assets/refonte/logo-smallest-jaune.png', w: 1059, h: 316, largeur: '54%' }, img: { src: '/assets/refonte/smallest-detoure.webp', w: 1112, h: 736 },
+	{ slug: 'smallest', c: 'bleu', logo: { src: '/assets/refonte/logo-smallest-jaune.webp', w: 1059, h: 316, largeur: '54%' }, img: { src: '/assets/refonte/smallest-detoure.webp', w: 1112, h: 736 },
 		lignes: en ? ['The most portable 150/750', 'With optics'] : ['Le 150/750 le plus transportable', 'Avec les optiques'] },
 	{ slug: 'picco', c: 'jaune', logoTexte: 'Picco', img: { src: '/assets/refonte/picco-detoure.webp', w: 926, h: 1081 },
 		lignes: en ? ['The travel telescope', 'Pre-order 2027'] : ['Le télescope de voyage', 'Précommande 2027'] },
@@ -92,9 +93,9 @@ const t = en ? {
 		<a class:list={['l3-case', 'accessoire', 'instrument', `l3-${i.c}`]} href={lien(`/product/${i.slug}/`)}>
 			<span class="visuel">
 				{i.logo
-					? <img class="logo" src={i.logo.src} alt={heroDe(i.slug)?.title ?? i.slug} width={i.logo.w} height={i.logo.h} />
+					? <img class="logo" src={vignette(i.logo.src)} alt={heroDe(i.slug)?.title ?? i.slug} width={i.logo.w} height={i.logo.h} />
 					: <span class="l3-titre logo-texte">{i.logoTexte}</span>}
-				<img class="tele" src={i.img.src} alt="" width={i.img.w} height={i.img.h} />
+				<img class="tele" src={vignette(i.img.src, 1280)} srcset={jeuVignettes(i.img.src, i.img.w)} sizes="(max-width: 700px) 100vw, 45vw" alt="" width={i.img.w} height={i.img.h} />
 			</span>
 			<span class="texte">
 				<span class="desc lignes">{i.lignes.map((l) => <span>{l}</span>)}</span>
@@ -107,7 +108,7 @@ const t = en ? {
 <div class="l3-rangee">
 	{autour.map((a) => (
 		<a class="l3-case accessoire" href={lien(`/product/${a.slug}/`)}>
-			{a.img && <img src={a.img} alt={a.alt} loading="lazy" decoding="async" style={a.position ? `object-position: ${a.position}` : undefined} />}
+			{a.img && <img src={vignette(a.img)} alt={a.alt} loading="lazy" decoding="async" style={a.position ? `object-position: ${a.position}` : undefined} />}
 			<span class="texte">
 				<span class="l3-titre nom">{a.titre}{a.brouillon && <span class="brouillon"> DRAFT</span>}</span>
 				<span class="desc">{a.texte}</span>

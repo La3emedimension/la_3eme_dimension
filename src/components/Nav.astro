@@ -25,7 +25,7 @@ function isActivePath(href: string): boolean {
 <header class="entete l3-rangee">
 	<div class="l3-case case-logo">
 		<a href={localePath('/', locale)} class="logo" aria-label={locale === 'en' ? 'La 3ème Dimension, home' : 'La 3ème Dimension, accueil'}>
-			<img src="/assets/refonte/logo-la3emedimension.png" alt="La 3ème Dimension" width="168" height="38" />
+			<img src="/assets/refonte/logo-la3emedimension.webp" alt="La 3ème Dimension" width="168" height="38" />
 		</a>
 	</div>
 	<div class="l3-case case-liens">
@@ -74,6 +74,10 @@ function isActivePath(href: string): boolean {
 	}
 
 	nav a:not(.lang-toggle) {
+		/* zone cliquable d'au moins 24 px de haut */
+		display: inline-flex;
+		align-items: center;
+		min-height: 24px;
 		color: #FFFFFF;
 		text-decoration: none;
 		font-size: clamp(15px, 1.2vw, 17px);

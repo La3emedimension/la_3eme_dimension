@@ -1,4 +1,5 @@
 ---
+import { vignette } from '../../lib/vignette';
 // Vidéo en boucle, muette, avec bouton lecture / pause.
 // Elle ne tourne que lorsqu'elle est visible à l'écran. Si le visiteur a demandé
 // de réduire les animations, rien ne démarre seul : l'image d'aperçu s'affiche avec un bouton de lecture.
@@ -8,6 +9,8 @@ interface Props {
 	/** Sources dans l'ordre de préférence, par exemple webm puis mp4 */
 	sources: { src: string; type: string }[];
 	poster?: string;
+	/** Image d'attente chargée seulement à l'approche de la vidéo (vidéos sous la ligne de flottaison) */
+	differe?: boolean;
 	label: string;
 	locale?: Locale;
 	position?: string;
@@ -15,13 +18,13 @@ interface Props {
 	ajustement?: 'cover' | 'contain';
 }
 
-const { sources, poster, label, locale = 'fr', position = 'center', ajustement = 'cover' } = Astro.props;
+const { sources, poster, label, locale = 'fr', position = 'center', ajustement = 'cover', differe = false } = Astro.props;
 const t = locale === 'en'
 	? { play: 'Play the video', pause: 'Pause the video' }
 	: { play: 'Lire la vidéo', pause: 'Mettre la vidéo en pause' };
 ---
 <div class="video-boucle" data-video-boucle data-label-play={t.play} data-label-pause={t.pause}>
-	<video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster={poster} aria-label={label} style={`object-fit: ${ajustement}; object-position: ${position}`}>
+	<video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster={differe ? undefined : vignette(poster)} data-poster={differe ? vignette(poster) : undefined} aria-label={label} style={`object-fit: ${ajustement}; object-position: ${position}`}>
 		{sources.map((s) => <source src={s.src} type={s.type} />)}
 	</video>
 	<button type="button" class="bouton-lecture" data-video-toggle aria-label={t.play} aria-pressed="false">

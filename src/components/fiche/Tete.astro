@@ -1,4 +1,5 @@
 ---
+import { vignette, jeuVignettes } from '../../lib/vignette';
 // En-tête d'une fiche : logo ou nom sur la couleur de l'instrument, titre, texte,
 // barre de commande, télescope détouré (ou photo). L'animation éventuelle (la petite Lumi
 // qui saute) se pose sur la barre de commande, avec lecture et pause.
@@ -35,9 +36,9 @@ const fond = couleur === 'sombre' ? '' : `l3-${couleur}`;
 ---
 <header class:list={['tete', fond, `c-${couleur}`]}>
 	<div class="texte">
-		{logo && !logoDansTitre && <img class="logo" src={logo.src} alt="" width={logo.width} height={logo.height} style={logo.largeur ? `width: ${logo.largeur}` : undefined} />}
+		{logo && !logoDansTitre && <img class="logo" src={vignette(logo.src)} alt="" width={logo.width} height={logo.height} style={logo.largeur ? `width: ${logo.largeur}` : undefined} />}
 		{logoDansTitre && logo
-			? <h1 class="titre-logo"><img class="logo" src={logo.src} alt={titre} width={logo.width} height={logo.height} style={logo.largeur ? `width: ${logo.largeur}` : undefined} /></h1>
+			? <h1 class="titre-logo"><img class="logo" src={vignette(logo.src)} alt={titre} width={logo.width} height={logo.height} style={logo.largeur ? `width: ${logo.largeur}` : undefined} /></h1>
 			: <h1 class:list={['l3-titre', logoTexte ? 'logo-texte' : 'titre']}>{titre}</h1>}
 		{sousTitre && <p class="l3-titre sous-titre" set:html={sousTitre} />}
 		{texte && <p class="phrase" set:html={texte} />}
@@ -61,7 +62,7 @@ const fond = couleur === 'sombre' ? '' : `l3-${couleur}`;
 	)}
 	{!video && image && (
 		<div class:list={['visuel', { photo: !image.detoure }]}>
-			<img src={image.src} alt={image.alt} width={image.width} height={image.height} fetchpriority="high" />
+			<img src={image.src} srcset={jeuVignettes(image.src, image.width)} sizes="(max-width: 860px) 100vw, 50vw" alt={image.alt} width={image.width} height={image.height} fetchpriority="high" />
 		</div>
 	)}
 	{action && (

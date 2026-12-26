@@ -1,4 +1,5 @@
 ---
+import { vignette, jeuVignettes } from '../../lib/vignette';
 // Une rangée d'instrument : logo sur sa couleur, média (photo ou vidéo), puis texte,
 // caractéristiques et barre de prix.
 interface Props {
@@ -19,7 +20,7 @@ const { couleur, id, logo, logoTexte, titre, texte, specs, prix, action, href, f
 <div class="l3-rangee" id={id}>
 	<div class:list={['l3-case', 'case-logo', `l3-${couleur}`, couleur]}>
 		{logo
-			? <img class="logo" src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} style={`width: ${logo.largeur}`} loading="lazy" />
+			? <img class="logo" src={vignette(logo.src)} alt={logo.alt} width={logo.width} height={logo.height} style={`width: ${logo.largeur}`} loading="lazy" />
 			: <span class="l3-titre logo-texte">{logoTexte}</span>}
 	</div>
 	<div class:list={['l3-case', 'case-media', { 'l3-creme': fondMedia === 'creme' }]}>

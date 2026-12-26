@@ -4,6 +4,8 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://la3emedim.fr',
   base: '/',
+  // Styles intégrés à chaque page : aucune feuille externe ne bloque l'affichage
+  build: { inlineStylesheets: 'always' },
   redirects: {
     '/product/ert': '/product/lumi/',
     // Ancienne page projet (ex-ERT), son contenu est repris dans la fiche Lumi

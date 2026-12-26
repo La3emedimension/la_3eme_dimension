@@ -226,7 +226,7 @@ const { title = t.title, description = t.description } = Astro.props;
 </div>
 
 <!-- Overlay plein écran -->
-<div id="sm-fullscreen" class="sm-fullscreen-overlay" aria-hidden="true">
+<div id="sm-fullscreen" class="sm-fullscreen-overlay" aria-hidden="true" inert>
   <canvas id="sm-fs-canvas" aria-label={t.fsChart}></canvas>
 
   <!-- Toolbar Stellarium -->
@@ -2439,6 +2439,7 @@ document.addEventListener('DOMContentLoaded', () => {
     fsCanvas.height = window.innerHeight;
     overlay.classList.add('is-open');
     overlay.setAttribute('aria-hidden', 'false');
+    overlay.removeAttribute('inert');
     document.body.style.overflow = 'hidden';
     fsOpen = true;
     redrawFs();
@@ -2456,6 +2457,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('sm-fullscreen')!.classList.remove('is-open');
     document.getElementById('sm-fullscreen')!.setAttribute('aria-hidden', 'true');
+    document.getElementById('sm-fullscreen')!.setAttribute('inert', '');
     document.body.style.overflow = '';
     fsOpen = false;
     if (fsHideTimer) clearTimeout(fsHideTimer);
@@ -3048,7 +3050,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   .starmap-note {
     font-size: var(--text-xs, 0.75rem);
-    color: var(--gray-500);
+    color: #9A9AA2;
     text-align: center;
   }
 
